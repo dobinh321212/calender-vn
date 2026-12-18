@@ -2,7 +2,7 @@
 
 - **Ngày lập:** 2026-12-18
 - **Mục tiêu Phase S:** Hoàn thiện toàn bộ thiết kế kiến trúc hệ thống, thuật toán & quy ước lịch Việt Nam, data model, ERD & physical schema MySQL 8.x + Prisma, service/API contracts (OpenAPI 3.0.3), routing/SEO, clock/render/cache, và bảo mật/privacy/vận hành trước khi qua UI/UX & Design Gate `G02`.
-- **Trạng thái Phase S:** **`S01`–`S14` đã `DONE`; `S15` (Exit Gate Phase S) đã đạt Reviewer Agent `APPROVED` (vòng 1/3) và đang chờ Chủ dự án phê duyệt Exit Gate `S15`.**
+- **Trạng thái Phase S:** **`DONE` (`S01`–`S15` đều đã hoàn tất, Chủ dự án đã phê duyệt Exit Gate `S15` ngày `2026-12-18` và Reviewer Agent xác nhận đồng bộ `APPROVED`).**
 - **Ràng buộc thực thi:** **0** source code (`apps/`, `packages/`), **0** `prisma/schema.prisma`, **0** `Dockerfile` và **0** DB thật được tạo (tuân thủ trước `G02`).
 
 ---
@@ -25,7 +25,7 @@
 | `S12` | Thiết kế route, điều hướng & SEO | `DONE` | Reviewer `3e5ab7f2` (`APPROVED` 1/3) | [routing-seo.md](../design/routing-seo.md) |
 | `S13` | Thiết kế clock, render, state & cache | `DONE` | Reviewer `d6b0af2f` (`APPROVED` 1/3) | [render-cache.md](../design/render-cache.md) |
 | `S14` | Thiết kế bảo mật, privacy & vận hành | `DONE` | Reviewer `7ce28c8f` (`APPROVED` 1/3) | [security-operations.md](../design/security-operations.md) |
-| `S15` | Nghiệm thu System Design *(Exit Gate)* | **`IN_REVIEW`** *(Chờ Chủ dự án duyệt)* | Reviewer `4fce1ef2` (`APPROVED` 1/3) | [system-design-review.md](./system-design-review.md), [docs/adr/index.md](../adr/index.md) |
+| `S15` | Nghiệm thu System Design *(Exit Gate)* | **`DONE`** | **Chủ dự án duyệt Exit Gate `S15`** + Reviewer `4fce1ef2` (`APPROVED`) & `6369dd2d` (`APPROVED` đồng bộ) | [system-design-review.md](./system-design-review.md), [docs/adr/index.md](../adr/index.md) |
 
 ---
 
@@ -40,21 +40,12 @@
 
 ---
 
-## 3. Các Quyết định Cần Chủ Dự Án Phê Duyệt tại Exit Gate `S15` (Chi tiết tại [system-design-review.md §4 & §6](./system-design-review.md))
+## 3. Kết quả Phê Duyệt của Chủ Dự Án tại Exit Gate `S15` (`2026-12-18`)
 
-Để đóng **`S15` `DONE`** và chuyển sang **Phase U (`U01`–`U13`)**, đề nghị Chủ dự án xác nhận 4 nhóm quyết định (`BLK-S15-01`..`07`):
+Chủ dự án đã phê duyệt đầy đủ 4 nhóm quyết định (`BLK-S15-01`..`07`) và lịch xử lý `DEF-S15-01`..`08`:
+1. **`BLK-S15-01` / `BLK-S15-02`:** Chốt dải **`1901–2100` (Phương án A)**; đồng ý **hồi tố `UTC+7`** kèm ghi rõ đây là quy ước tính toán không cam kết tái hiện lịch sử; chọn **`astronomy-engine` (`4B`)** qua `AstronomyProvider`, pin version và lưu thông tin license (`F01`/`C01`); kiểm chứng độc lập (tháng nhuận, giao năm, biên nửa đêm, 2 đầu phạm vi) và **chỉ công bố phạm vi thực tế đã kiểm chứng**.
+2. **`BLK-S15-03`:** Chốt Can Chi **Hệ A (`vn-canchi-tet-lunar-v1`)**; Giờ Tý **`H1` (`Civil-day Lookup`, `13` segments)**; đồng ý lộ trình `solarTerm`, `canChi`, `auspiciousHours`, giữ **`unavailable`** cho từng thành phần chưa đạt gate (`C07`–`C09`).
+3. **`BLK-S15-04`:** Đồng ý `HolidayOverride`, `monthly-observance` (Mùng 1/Rằm), `annotate-swap`, và `15–25` mốc văn hóa (`F03`); bắt buộc kiểm tra hiệu lực văn bản, năm & đối tượng áp dụng; không đánh đồng ngày hoán đổi/kỷ niệm/nghỉ lễ; không suy đoán tương lai hay hồi tố luật.
+4. **`BLK-S15-05`–`07`:** Duyệt toàn bộ thiết kế `S03`–`S14` (Next.js Full-stack Modular Monolith, Pure TS Engine, MySQL 8.x + Prisma 7 bảng `DATA-REF`, đường dẫn tĩnh **`apps/web/data/calendar/`**, API v1, SEO 6 tầng, cache, rate limit 2 tầng, `lichviet_ro`/`lichviet_migrator`, **LKG tối đa `15 phút` chỉ dùng snapshot hợp lệ**) và lịch `DEF-S15-01`..`08`.
 
-1. **Dải năm & Phương pháp Âm lịch (`BLK-S15-01`, `BLK-S15-02`):**
-   - Chọn dải **`1901–2100` (Phương án A — 200 năm)** *(khuyến nghị vì khớp đồng thời 2 nguồn NASA + HKO)* hay `1900–2100` (B) / `1976–2100` (C)? *(Chỉ công bố dải nào pass 100% fixture ở `C03`–`Q01`).*
-   - Đồng ý quy ước **hồi tố `UTC+7` trước 1975** kèm giải thích minh bạch tại `/gioi-thieu`?
-   - Chọn **`astronomy-engine` (`MIT`, Phương án 4B)** sau port `AstronomyProvider` *(khuyến nghị)* hay tự cài đặt 100% Meeus (`4A`)?
-2. **Phạm vi & Quy ước `FR-07` (`BLK-S15-03`):**
-   - Chọn Can Chi **Hệ A (`vn-canchi-tet-lunar-v1` — theo Tết Âm & tháng âm)** *(khuyến nghị)* hay Hệ B (theo Lập Xuân & tiết khí)?
-   - Chọn Giờ Tý **H1 (`Civil-day Lookup` 13 segments)** *(khuyến nghị)* hay H2 (Next-day Dạ Tý)?
-   - Đồng ý lộ trình bật `solarTerm` + `canChi` + `auspiciousHours` sau khi pass `C07`–`C09` (mặc định giữ `unavailable` cho phần chưa đạt)?
-3. **Ngày lễ `FR-06` (`BLK-S15-04`):**
-   - Duyệt mô hình BLLĐ 2019 + `HolidayOverride` `chinhphu.vn`, Mùng 1/Rằm `lunar-monthly` (`monthly-observance`), hiển thị `annotate-swap` (`isOfficialDayOff: false`), và biên tập 15–25 mốc `commemoration`/`tradition` chốt danh sách trước `F03`?
-4. **Kiến trúc, DB vật lý, API, SEO, Cache & Security (`BLK-S15-05`–`07`):**
-   - Duyệt toàn bộ thiết kế `S03`–`S14` (Modular Monolith + `packages/calendar-engine` pure TS, 7 bảng `DATA-REF` MySQL 8.x + Prisma, thống nhất 1 đường dẫn nguồn tĩnh **`apps/web/data/calendar/`**, OpenAPI `v1`, `404` Out-of-Range SSR, `/ngay-le` canonical `/ngay-le/{currentVnYear}`, SEO chọn lọc 6 tầng, Cache nửa đêm VN + LKG `15 phút` + `/healthz` `degraded`, Rate limit 2 tầng, tách quyền `lichviet_ro`/`lichviet_migrator`) và ghi nhận `DEF-S15-01`..`08` chuyển tiếp đúng mốc?
-
-> Sau khi Chủ dự án duyệt Exit Gate `S15`, Coordinator sẽ cập nhật `S15` → `DONE` (`S15 Nghiệm thu System Design (done).md`), đồng bộ `decision-log.md` và mở **Phase U (`U01`–`U13`)** (lưu ý: theo quy tắc dự án, đến các task tạo ảnh/UI như `U02`, `U04`–`U10`, AI sẽ dừng hỏi và cung cấp prompt để bạn tạo/duyệt design).
+> **Kết thúc Phase S (`DONE`):** Toàn bộ 15/15 task Phase S đã `DONE`. Bước tiếp theo: khởi chạy **Phase U (`U01`–`U13`)** theo dependency, tự động review chéo các task thông thường và **dừng tại các task cần Chủ dự án tạo hoặc duyệt hình ảnh UI** (không viết production code trước `G02`).

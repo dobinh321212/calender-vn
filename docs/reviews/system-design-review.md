@@ -2,7 +2,7 @@
 
 - **Task ID:** `S15` (Exit Gate Phase S — System Design, Calendar Rules & Database Design)
 - **Ngày lập:** `2026-12-18`
-- **Trạng thái tài liệu:** **`IN_REVIEW`** *(Chờ Reviewer Agent kiểm định độc lập và **Chủ dự án phê duyệt Exit Gate `S15`** trước khi chuyển tiếp sang Phase U hoàn thiện / Design Gate `G02`.)*
+- **Trạng thái tài liệu:** **`IN_REVIEW` (Đã ghi nhận phê duyệt Exit Gate `S15` của Chủ dự án ngày `2026-12-18`; chờ Reviewer Agent xác nhận đồng bộ trước khi chuyển `S15` → `DONE`)**
 - **Ràng buộc Giai đoạn Design:** Tài liệu này tổng hợp kết quả thiết kế từ `S01`–`S14`. Hệ thống **chưa** scaffold source code (`apps/web/`, `packages/calendar-engine/`), **chưa** tạo `prisma/schema.prisma`, `Dockerfile` hay database thật, và **chưa** tuyên bố phạm vi năm `1900–2100` đã được kiểm chứng thực nghiệm trước `C03`–`C05` & `Q01`.
 - **Tài liệu gốc đối chiếu:**
   - [MASTER_DESIGN.md](../MASTER_DESIGN.md) (v1.2 — Next.js Full-stack + TypeScript + MySQL, §4–§7, §15, §18–§20, §23)
@@ -76,9 +76,9 @@ Chi tiết đầy đủ trạng thái, tài liệu nguồn, Owner và 48 quyết
 
 | Nhóm Trạng thái ADR | Số lượng | Danh sách ADR | Ghi chú Minh bạch |
 |---|---:|---|---|
-| **`Accepted` toàn phần** | `3` | `ADR-001`, `ADR-002`, `ADR-016` | Đã chốt tại `A01` và Exit Gate `A04`. |
-| **`Accepted` phần lõi / `Proposed` hoặc `TBD` phần chi tiết** | `11` | `ADR-003`, `ADR-005`, `ADR-006`, `ADR-009`, `ADR-010`, `ADR-011`, `ADR-012`, `ADR-013`, `ADR-015`, `ADR-DB-001`, `ADR-API-001` | Nền tảng (Next.js+TS+MySQL, Docker-first, UTC+7, Thứ Hai, SEO chọn lọc, Light Mode, tên "Lịch Việt", Chế độ B DB, `/api/v1` same-origin) đã `Accepted`; các tham số thiết kế/hạ tầng giữ nguyên trạng thái `Proposed` / `TBD` có Owner. |
-| **`Proposed` / `TBD` toàn phần** | `4` | `ADR-004`, `ADR-007`, `ADR-008`, `ADR-014` | Các quyết định kiến trúc Engine, phương pháp/nguồn lịch âm, quy ước `FR-07`, nguồn/danh mục ngày lễ `FR-06` — chờ Chủ dự án chốt tại **`S15`** / **`G02`**. |
+| **`Accepted` toàn phần** | `8` | `ADR-001`, `ADR-002`, `ADR-004`, `ADR-005`, `ADR-010`, `ADR-012`, `ADR-016`, `ADR-API-001` | Chốt tại `A01`, `A04` và Exit Gate `S15` (`2026-12-18`). |
+| **`Accepted` phần thiết kế/chính sách + Gate/TBD thực thi** | `10` | `ADR-003` (`TBD-10` pin `F01`), `ADR-006` (verify `C03`–`C05`/`Q01`), `ADR-007` (pin `F01`/`C01`, verify `C03`–`C05`), `ADR-008` (gate `C07`–`C09`), `ADR-009` (`U02`/`U13`), `ADR-011` (`U06`/`U13`), `ADR-013` (`R01`/`R05`), `ADR-014` (`F03`), `ADR-015` (`U02`/`R01`), `ADR-DB-001` (pin `F01`/`F03`) | Các quy ước & kiến trúc lõi đã chốt tại `S08`/`S15`; vẫn giữ rõ điều kiện kiểm chứng độc lập, pin version, danh mục biên tập `F03`, mockup UI và hạ tầng phát hành đúng gate. |
+| **`Proposed` / `TBD` chưa chốt kiến trúc** | `0` | — | Không còn hạng mục `Blocking` kiến trúc nào treo sau Exit Gate `S15`. |
 
 - **Ghi nhận cấu trúc file ADR:** `6` tài liệu ADR độc lập đã tồn tại trong `docs/adr/` (`ADR-001-002-016.md`, `ADR-003-004.md`, `ADR-005-006-007.md`, `ADR-008.md`, `ADR-014.md`, `ADR-DB-001.md`). Các `ADR-009`, `ADR-010`, `ADR-011`, `ADR-012`, `ADR-013`, `ADR-API-001` hiện được đặc tả tập trung trong `decision-log.md` và các tài liệu `S11`–`S14` (hoặc Phase `U` / `R01`), và đã được lập chỉ mục đầy đủ trong [docs/adr/index.md](../adr/index.md) (không tự chế trạng thái `Accepted`).
 
@@ -88,17 +88,17 @@ Chi tiết đầy đủ trạng thái, tài liệu nguồn, Owner và 48 quyết
 
 > Tuân thủ tiêu chí `S15`: **tuyệt đối không che giấu `TBD` hoặc tự động duyệt ngầm**. Mọi điểm chưa chốt được phân loại dứt khoát thành **Blocking** (cần quyết định tại `S15` / `G02`) hoặc **Deferred** (chuyển có điều kiện sang Phase `U`, `F`, `W`, hoặc `R`).
 
-### 4.1 Danh sách `Blocking` (Cần Chủ dự án quyết định tại `S15` hoặc trước/tại Design Gate `G02`)
+### 4.1 Danh sách `Blocking` (`BLK-S15-01`..`07` — Đã được Chủ dự án chốt tại Exit Gate `S15` `2026-12-18`)
 
-| Mã | Nguồn / ADR | Vấn đề Cần Quyết định | Phương án Đề xuất (`Proposed`) | Phương án Thay thế | Owner | Mốc Phải Chốt |
+| Mã | Nguồn / ADR | Vấn đề Cần Quyết định | Quyết định Đã Chốt (`2026-12-18`) | Điều kiện Thực thi / Gate Tiếp theo | Owner | Trạng thái |
 |---|---|---|---|---|---|---|
-| **`BLK-S15-01`** (`BLK-02`) | `ADR-006`, `D-S02-01`, `D-S02-02` | **Dải năm phát hành đề xuất & quy ước múi giờ lịch sử trước `1975`** *(chỉ công bố sau khi pass `C03`–`C05` & `Q01`)* | **Phương án A (`1901–2100`, `200` năm)** + hồi tố đồng nhất `UTC+7` kèm giải thích trên `/gioi-thieu`. | **Phương án B (`1900–2100`)** (thêm đối chiếu thủ công năm `1900`) hoặc **Phương án C (`1976–2100`)** (thuần sau `13/06/1975`). | Chủ dự án + System Designer | **`S15` / `G02`** |
-| **`BLK-S15-02`** (`BLK-02`) | `ADR-007`, `D-S02-04`, `D-S02-03` | **Nhân thiên văn trong kiến trúc Hybrid & chính sách biên `±2`** | **Phương án 4B (`astronomy-engine` `MIT`)** bọc sau `AstronomyProvider` + `Solar-Bounded Range ±2`. | **Phương án 4A:** Tự viết 100% Meeus + $\Delta T$ (0 dependency ngoài). | Chủ dự án + System Designer | **`S15` / `G02`** |
-| **`BLK-S15-03`** (`BLK-03`) | `ADR-008`, `ADR-016`, `D-S04-01`..`03` | **Quy ước `FR-07` & phạm vi bật ở MVP** *(mặc định `unavailable` trước `C07`–`C09`)* | Can Chi **Hệ A (`vn-canchi-tet-lunar-v1`)**, Tiết khí `UTC+7`, Giờ Tý **H1 Civil-day (`13` segments)**; ưu tiên bật `solarTerm` + `canChi` + xem xét `auspiciousHours` kèm disclaimer sau khi pass `C07`–`C09`. | Can Chi **Hệ B** (Lập Xuân); Giờ Tý **H2** (Next-day Dạ Tý); hoặc giữ một phần/toàn bộ `FR-07` ở `unavailable` nếu thiếu fixture. | Chủ dự án + System Designer | **`S15` / `G02`** |
-| **`BLK-S15-04`** (`BLK-04`) | `ADR-014`, `D-S05-01`..`04` | **Nguồn ngày lễ, Mùng 1/Rằm, danh mục Kỷ niệm/Truyền thống & ngày hoán đổi** | Nguồn BLLĐ 2019 + Thông báo `chinhphu.vn`; Mùng 1/Rằm mô hình `lunar-monthly` (`monthly-observance`); danh mục tự biên tập **15–25 mốc** chốt chi tiết trước `F03`; hiển thị `annotate-swap` với `isOfficialDayOff: false`. | Chỉ phát hành ~10 mốc lớn ban đầu hoặc ẩn `annotate-swap` trên lịch ngày. | Chủ dự án + System Designer | **`S15` / `G02`** *(danh sách chi tiết trước `F03`)* |
-| **`BLK-S15-05`** | `ADR-003`, `ADR-004`, `D-S06-01`..`04`, `D-S03-01`..`03` | **Xác nhận kiến trúc Modular Monolith, Pure TS Engine & Hybrid Render** | Duyệt mô hình 1 app Next.js + `packages/calendar-engine` pure TS + `CalendarService` chung cho SSR & `/api/v1` + `INVALID_DATE` trước `OUT_OF_SUPPORTED_RANGE`. | — *(bắt buộc chốt làm nền tảng code sau `G02`)* | Chủ dự án + System Designer | **`S15` / `G02`** |
-| **`BLK-S15-06`** | `ADR-DB-001`, `D-S07-01`, `D-S10-01`..`04` | **Chi tiết Schema Vật lý MySQL 8.x & Vị trí duy nhất file nguồn tĩnh** | Duyệt 7 bảng `DATA-REF` (`source_keys_json`), collation `utf8mb4_0900_ai_ci`, `UTC` session, `--create-only` + `CHECK`/`GRANT`, retention `>= 5` version. **Thống nhất 1 đường dẫn file tĩnh: `apps/web/data/calendar/`** (khớp `S06`/`S14`/`PLAN TASK.md` `F03`; `packages/calendar-engine` không giữ bản copy có `fs`). | Đặt ở `data/calendar/` tại root workspace (cần chú ý COPY vào Docker image `app`). | Chủ dự án + System Designer | **`S15` / `G02`** *(chốt đường dẫn trước `F01`/`F03`)* |
-| **`BLK-S15-07`** | `ADR-API-001`, `ADR-010`, `ADR-012`, `D-S11`..`D-S14` | **Chính sách API, Routing, SEO chọn lọc, Cache nửa đêm VN & Bảo mật/Healthz** | Duyệt OpenAPI `v1` (`{ data, meta }`, `isLeapMonth=0\|1`), `404` Out-of-Range SSR, `/ngay-le` `200` canonical `/ngay-le/{currentVnYear}`, SEO 6 tầng, TTL `<= secondsUntilVnMidnight`, LKG `15 phút` + `/healthz` `200 degraded` vs `503`, Rate limit 2 tầng & tách `lichviet_ro`/`lichviet_migrator`. | `/ngay-le` dùng `307` redirect (`S12` Phương án B); không dùng LKG grace window (rớt DB trả `503` ngay). | Chủ dự án + System Designer | **`S15` / `G02`** |
+| **`BLK-S15-01`** (`BLK-02`) | `ADR-006`, `D-S02-01`, `D-S02-02` | **Dải năm & quy ước múi giờ lịch sử trước `1975`** | Chốt **Phương án A (`1901–2100`)** + **hồi tố `UTC+7`**, ghi rõ đây là quy ước tính toán, không cam kết tái hiện lịch sử. | Kiểm chứng độc lập (tháng nhuận, giao năm, biên nửa đêm, 2 đầu phạm vi) & **chỉ công bố phạm vi thực tế đã kiểm chứng** (`C03`–`C05`, `Q01`). | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-02`** (`BLK-02`) | `ADR-007`, `D-S02-04`, `D-S02-03` | **Nhân thiên văn trong kiến trúc Hybrid & chính sách biên `±2`** | Chốt **Phương án 4B (`astronomy-engine`)** qua `AstronomyProvider` + `Solar-Bounded Range ±2`. | Pin phiên bản thư viện & lưu thông tin license (`F01`/`C01`); nghiệm thu đối chiếu 3 lớp (`C03`–`C05`, `Q01`). | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-03`** (`BLK-03`) | `ADR-008`, `ADR-016`, `D-S04-01`..`03` | **Quy ước `FR-07` & lộ trình bật ở MVP** | Chốt Can Chi **Hệ A (`vn-canchi-tet-lunar-v1`)**, Giờ Tý **`H1` (`Civil-day Lookup`, `13` segments)**, đồng ý lộ trình `solarTerm`, `canChi`, `auspiciousHours`. | Giữ **`unavailable`** cho từng thành phần chưa đạt gate (`C07`–`C09`); không hiển thị dữ liệu chưa kiểm chứng. | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-04`** (`BLK-04`) | `ADR-014`, `D-S05-01`..`04` | **Nguồn ngày lễ, Mùng 1/Rằm, mốc văn hóa & ngày hoán đổi** | Chốt `HolidayOverride`, `monthly-observance`, `annotate-swap` và hướng biên tập `15–25` mốc văn hóa. | Kiểm tra hiệu lực văn bản, năm & đối tượng áp dụng; không đánh đồng ngày hoán đổi/kỷ niệm/nghỉ lễ theo luật; không suy đoán tương lai hay hồi tố luật (`F03`). | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-05`** | `ADR-003`, `ADR-004`, `D-S06-01`..`04`, `D-S03-01`..`03` | **Kiến trúc Modular Monolith, Pure TS Engine & Hybrid Render** | Duyệt Next.js Full-stack Modular Monolith + `packages/calendar-engine` pure TS + `CalendarService` chung cho SSR & `/api/v1`. | Tuân thủ boundary & `INVALID_DATE` trước `OUT_OF_SUPPORTED_RANGE`; chưa code trước `G02`. | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-06`** | `ADR-DB-001`, `D-S07-01`, `D-S10-01`..`04` | **Schema vật lý MySQL 8.x & Vị trí file nguồn tĩnh** | Duyệt MySQL 8.x + Prisma với 7 bảng `DATA-REF` và chốt 1 đường dẫn nguồn tĩnh **`apps/web/data/calendar/`**. | Pin version MySQL/Prisma tại `F01`; tạo migration/seed tại `F01`/`F03` sau `G02`. | Chủ dự án + System Designer | **`Approved at S15`** |
+| **`BLK-S15-07`** | `ADR-API-001`, `ADR-010`, `ADR-012`, `D-S11`..`D-S14` | **API v1, Routing, SEO 6 tầng, Cache nửa đêm VN, LKG & Bảo mật** | Duyệt bộ thiết kế `S03`–`S14`: API v1, SEO 6 tầng, cache, rate limit 2 tầng, `lichviet_ro`/`lichviet_migrator`, **LKG tối đa `15 phút` chỉ dùng snapshot còn hợp lệ**. | Xử lý `DEF-S15-01`..`08` đúng lịch đã hẹn. | Chủ dự án + System Designer | **`Approved at S15`** |
 
 ### 4.2 Danh sách `Deferred` (Có chủ ý chuyển tiếp sang Phase U / F / W / R, không chặn kết thúc Phase S)
 
@@ -112,7 +112,7 @@ Chi tiết đầy đủ trạng thái, tài liệu nguồn, Owner và 48 quyết
 | **`DEF-S15-06`** | `S07`, `S12`, `S14` | Các chi tiết triển khai đã nhận diện sẵn ở `F03`/`W02`/`W15`:<br>1) 2 JSON Schemas còn lại (`holiday-override`, `cultural-rules` — minor `S07`)<br>2) Kiểm chứng `notFound()` status `404` cho `Out-of-Range` & `invalidDayQuery` (`W02`)<br>3) Đánh giá static CSP (`'unsafe-inline'`) vs dynamic nonce (`W15`) | Phụ thuộc version Next.js/validator thực tế sau `G02`; không làm thay đổi kiến trúc hoặc contract đã thiết kế. | Developer Agent | **`F03`**, **`W02`**, **`W15`** |
 | **`DEF-S15-07`** (`ADR-013`) | `ADR-013`, `D-S14-05` | Chọn nhà cung cấp VPS / Managed Hosting, cấu hình server, ngân sách, domain & CI/CD thực tế | Định hướng VPS + Docker + Nginx đã `Accepted`; ngân sách & deploy công khai thuộc Gate riêng sau `G02`. | Chủ dự án + DevOps | **`R01`**, **`R03`**, **`R05`** |
 | **`DEF-S15-08`** | `ADR-002`, `S09`, `S11`, `S14` | Toàn bộ tính năng `P1`–`P3` (`X01`–`X11`), `7` bảng DB mở rộng & `TRG-API-01..03` | Ngoài phạm vi MVP; bị khóa bởi 5 nhóm hàng rào bảo mật/pháp lý (`S14` §6) và chỉ mở khi Chủ dự án duyệt scope mới. | Chủ dự án | **Post-MVP (`X01`–`X11`)** |
-| **`DEF-S15-09`** *(Housekeeping)* | `TASK/` | File `TASK/S08 Đánh giá và quyết định nhu cầu database.md` còn tồn song song với bản `(done).md` | Tồn dư thao tác ở `S08`; không ảnh hưởng nội dung thiết kế; bàn giao Coordinator dọn khi đóng Phase S. | Coordinator | **Đóng Phase S (`S15`)** |
+| **`DEF-S15-09`** *(Housekeeping)* | `TASK/` | File trùng `TASK/S08 Đánh giá và quyết định nhu cầu database.md` | **Đã dọn:** đã xóa file trùng khi lập `S15`; trong `TASK/` hiện chỉ còn bản `(done).md`. | Coordinator | **Đã dọn (`S15`)** |
 
 ---
 
@@ -120,32 +120,18 @@ Chi tiết đầy đủ trạng thái, tài liệu nguồn, Owner và 48 quyết
 
 | Hạng mục Checklist (`MASTER_DESIGN.md` §23) | Mức độ Đáp ứng Hiện tại | Trạng thái Duyệt |
 |---|---|---|
-| 1. Architecture/module diagram, routes, interfaces, state/data/cache contracts được duyệt. | Đã hoàn thiện đầy đủ tại `S03`, `S06`, `S07`, `S09`–`S13` (kèm `calendar-v1.yaml` và `22` sơ đồ Mermaid). | **Chờ Chủ dự án duyệt tại `S15` / `G02`** |
-| 2. Nguồn lịch, license, phương pháp, phạm vi năm và fixture độc lập được xác nhận. | Đã khảo sát, kiểm tra license và lập kế hoạch 3 lớp + manifest tại `S01`–`S03`. Cần Chủ dự án chốt `BLK-S15-01` & `BLK-S15-02`. | **Chờ Chủ dự án duyệt tại `S15` / `G02`** |
-| 3. Quy ước timezone, Can Chi, tiết khí, giờ tốt, ngày lễ đã ghi rõ. | `UTC+7` & tuần Thứ Hai đã `Accepted`; quy ước Can Chi, Tiết khí, Giờ Tý (`S04`) và Ngày lễ/Override (`S05`) đã đặc tả rõ. Cần Chủ dự án chốt `BLK-S15-03` & `BLK-S15-04`. | **Chờ Chủ dự án duyệt tại `S15` / `G02`** |
-| 4. Security/privacy/SEO/performance/observability/release strategy có phương án test. | Đã phủ đầy đủ `TC-001`–`TC-023`, `T-DB-01`–`T-DB-07`, `RSK-01`–`RSK-14` và `S12`–`S14`. | **Chờ Chủ dự án duyệt tại `S15` / `G02`** *(phối hợp chốt Test Plan `G01`)* |
-| 5. ADR accepted được ghi rõ, TBD không ẩn. | Đã lập [docs/adr/index.md](../adr/index.md) phân tầng `Accepted` / `Proposed` / `TBD` cho cả `18` ADR và `48` mã `D-S*`, không che giấu bất kỳ `TBD` nào (§4). | **Chờ Reviewer xác nhận & Chủ dự án duyệt `S15`** |
+| 1. Architecture/module diagram, routes, interfaces, state/data/cache contracts được duyệt. | Đã hoàn thiện đầy đủ tại `S03`, `S06`, `S07`, `S09`–`S13` (kèm `calendar-v1.yaml` và `22` sơ đồ Mermaid). | **Approved tại Exit Gate `S15`** (`2026-12-18`) |
+| 2. Nguồn lịch, license, phương pháp, phạm vi năm và fixture độc lập được xác nhận. | Chốt `1901–2100` (A), hồi tố `UTC+7` tính toán, `astronomy-engine` (`4B`) qua `AstronomyProvider`; pin version/license ở `F01`/`C01`, verify độc lập tại `C03`–`C05`/`Q01`. | **Approved chính sách tại `S15`** *(verify tại `C03`–`C05`/`Q01`)* |
+| 3. Quy ước timezone, Can Chi, tiết khí, giờ tốt, ngày lễ đã ghi rõ. | Chốt Can Chi Hệ A, Giờ Tý `H1` (`13` segments), lộ trình `FR-07` (giữ `unavailable` tới khi pass `C07`–`C09`), `HolidayOverride` + `monthly-observance` + `annotate-swap` + `15–25` mốc văn hóa. | **Approved chính sách tại `S15`** *(seed `F03`, verify `C07`–`C09`)* |
+| 4. Security/privacy/SEO/performance/observability/release strategy có phương án test. | Đã phủ đầy đủ `TC-001`–`TC-023`, `T-DB-01`–`T-DB-07`, `RSK-01`–`RSK-14` và `S12`–`S14`; LKG max `15 phút` chỉ dùng snapshot hợp lệ. | **Approved tại Exit Gate `S15`** *(Test Plan chốt tại `G01`)* |
+| 5. ADR accepted được ghi rõ, TBD không ẩn. | Đã đồng bộ [docs/adr/index.md](../adr/index.md) và [decision-log.md](../project/decision-log.md) cho cả `18` ADR và `48` mã `D-S*` sau phê duyệt `S15`. | **Chờ Reviewer xác nhận đồng bộ** |
 
 ---
 
-## 6. Đề xuất Phê duyệt dành cho Chủ Dự án tại Exit Gate `S15`
+## 6. Kết quả Phê duyệt Exit Gate `S15` của Chủ Dự án (`2026-12-18`)
 
-Để hoàn tất **Exit Gate Phase S (`S15`)** và chuẩn bị cho **Design Gate `G02`** (sau khi hoàn tất Phase `U` `U01`–`U13` và `G01`), đề nghị Chủ dự án xem xét và xác nhận các quyết định sau:
-
-1. **Dải năm & Phương pháp Âm lịch (`BLK-S15-01`, `BLK-S15-02`):**
-   - Chọn **`1901–2100` (Phương án A)** *(khuyến nghị)* hay `1900–2100` (B) / `1976–2100` (C)?
-   - Đồng ý hồi tố `UTC+7` trước `1975` kèm giải thích trên `/gioi-thieu`?
-   - Chọn **`astronomy-engine` (`MIT`, `4B`)** *(khuyến nghị)* hay tự cài đặt Meeus `4A`?
-2. **Phạm vi & Quy ước `FR-07` (`BLK-S15-03`):**
-   - Chọn Can Chi **Hệ A (Mùng 1 Tết & tháng âm)** *(khuyến nghị)* hay Hệ B (Lập Xuân)?
-   - Chọn Giờ Tý **H1 (Civil-day Lookup)** *(khuyến nghị)* hay H2 (Next-day Dạ Tý)?
-   - Đồng ý lộ trình bật `solarTerm` + `canChi` + `auspiciousHours` sau khi pass `C07`–`C09` (giữ `unavailable` cho phần chưa đạt)?
-3. **Ngày lễ `FR-06` (`BLK-S15-04`):**
-   - Duyệt mô hình BLLĐ 2019 + `HolidayOverride` `chinhphu.vn`, Mùng 1/Rằm `lunar-monthly`, hiển thị `annotate-swap`, và hướng biên tập 15–25 mốc `commemoration`/`tradition` chốt danh sách trước `F03`?
-4. **Kiến trúc, DB vật lý, API, SEO, Cache & Security (`BLK-S15-05`, `BLK-S15-06`, `BLK-S15-07`):**
-   - Duyệt bộ đặc tả `S03`–`S14` (gồm OpenAPI `v1`, `404` Out-of-Range, `/ngay-le` canonical, SEO chọn lọc 6 tầng, Cache nửa đêm VN + LKG `15 phút`, `/healthz` `degraded`, Rate limit 2 tầng, và chốt 1 đường dẫn file nguồn tĩnh `apps/web/data/calendar/`)?
-   - Ghi nhận các mục `DEF-S15-01`..`DEF-S15-09` tiếp tục xử lý đúng mốc (`U02`–`U13`, `F01`/`F03`, `W02`/`W15`, `R01`–`R05`)?
+Chủ dự án đã chính thức phê duyệt **Exit Gate `S15`** với đầy đủ các quyết định cho `BLK-S15-01`..`07` và lịch xử lý `DEF-S15-01`..`08` (đã dọn `DEF-S15-09`).
 
 > **Bước tiếp theo theo quy trình (`workflow.md`):**
-> 1. Reviewer Agent kiểm tra độc lập `S15` (`docs/reviews/system-design-review.md` và `docs/adr/index.md`).
-> 2. Sau khi Reviewer `APPROVED` và Chủ dự án phê duyệt Exit Gate `S15`, Coordinator đánh dấu `S15` `DONE`, tạo `docs/reviews/phase-S-summary.md`, và triển khai/hoàn tất **Phase U (`U01`–`U13`)** → **`G01`** → **Design Gate `G02`** (vẫn không viết code production trước `G02`).
+> 1. Reviewer Agent kiểm tra độc lập toàn bộ bản cập nhật Exit Gate `S15` trên các ADR, `decision-log.md`, `MASTER_DESIGN.md`, `system-design-review.md`, `phase-S-summary.md` và `task-log.md`.
+> 2. Ngay sau khi Reviewer `APPROVED`, Coordinator đánh dấu `S15` → `DONE`, và khởi chạy **Phase U (`U01`–`U13`)** theo dependency, tự động review chéo các task thông thường và **dừng lại tại các task cần Chủ dự án tạo hoặc duyệt hình ảnh UI** (không viết production code trước `G02`).

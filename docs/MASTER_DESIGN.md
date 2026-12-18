@@ -3,12 +3,12 @@
 **Dự án:** Website Lịch Vạn Niên Việt Nam  
 **Tên tạm thời:** Lịch Việt (Lich Viet)  
 **Phiên bản tài liệu:** 1.2 — Next.js Full-stack + TypeScript + MySQL  
-**Ngày lập:** 16/12/2026; **cập nhật:** 17/12/2026  
-**Trạng thái:** Kiến trúc Next.js Full-stack + TypeScript + MySQL đã được chốt; các thiết kế chi tiết/ADR khác vẫn chờ duyệt  
+**Ngày lập:** 16/12/2026; **cập nhật:** 18/12/2026  
+**Trạng thái:** Kiến trúc Next.js Full-stack + TypeScript + MySQL, Chế độ DB (`S08`) và các quy ước System Design (`S15`) đã được Chủ dự án phê duyệt; đang nghiệm thu `S15` để chuẩn bị chuyển sang UI/UX Design (`Phase U`) và chưa qua Design Gate `G02`  
 **Đối tượng đọc:** Product Owner, System Designer, UI/UX Designer, Developer, QA, AI Coding Agent  
 **Ngôn ngữ sản phẩm:** Tiếng Việt | **Phạm vi nền tảng hiện tại:** Web responsive
 
-> **Changelog v1.2:** Chủ dự án chốt phương án 1: Next.js full-stack + TypeScript + MySQL, thay thế phương án Laravel API ở v1.1. Một ứng dụng Node.js, một Calendar Engine TypeScript; server services dùng trực tiếp từ Server Components, Route Handlers phục vụ client và mobile tương lai. Giữ MySQL reference data, các gate và phạm vi MVP.
+> **Changelog v1.2 (bổ sung Gate `S08` & `S15`, 18/12/2026):** Chủ dự án chốt phương án 1: Next.js full-stack + TypeScript + MySQL, thay thế phương án Laravel API ở v1.1. Tại Gate `S08` & `S15`, Chủ dự án phê duyệt MySQL 8.x + Prisma cho 7 bảng `DATA-REF` từ MVP, nguồn tĩnh `apps/web/data/calendar/`, dải năm mục tiêu `1901–2100` (chỉ công bố phần đã kiểm chứng), hồi tố `UTC+7` theo quy ước tính toán, `astronomy-engine` qua `AstronomyProvider`, Can Chi Hệ A + Giờ Tý `H1` (mặc định `unavailable` tới khi pass fixture), `HolidayOverride` + `monthly-observance` + `annotate-swap`, và bộ thiết kế `S03`–`S14`. Vẫn giữ nguyên các Gate (`C03`–`C09`, `U13`, `G02`) và tuyệt đối không viết production code trước `G02`.
 
 > Đây là tài liệu đầu vào thống nhất để thiết kế sản phẩm và giao việc cho AI. Bản này không khẳng định rằng bất kỳ chức năng, thuật toán, độ chính xác, hiệu năng hay thiết kế nào đã được triển khai hoặc kiểm chứng. Các quyết định đánh dấu **Đề xuất** có thể thay đổi sau review. Không bắt đầu triển khai production trước khi chốt các quyết định bắt buộc ở phần cuối.
 
@@ -1226,22 +1226,22 @@ Design tasks là công việc hiện tại. Dev tasks là backlog có điều ki
 |---|---|---|
 | ADR-001 | Web-first, bỏ native mobile trong phase hiện tại; web responsive | Đã xác định từ yêu cầu người dùng |
 | ADR-002 | Dự án là Lịch Vạn Niên, không phải app quản lý lịch meeting/todo | Đã xác định từ yêu cầu người dùng |
-| ADR-003 | Next.js full-stack + TypeScript + MySQL; một app modular monolith | Kiến trúc đã được chủ dự án chọn; chi tiết chờ review |
-| ADR-004 | Pure TypeScript Calendar Engine; SSR và API dùng chung server service | Đề xuất — duyệt |
-| ADR-005 | UTC+7 theo lịch Việt Nam, Asia/Ho_Chi_Minh cho “today” | Đề xuất — xác minh quy ước lịch |
-| ADR-006 | Target 1900–2100, actual range theo verification | TBD phạm vi thật |
-| ADR-007 | Chọn thuật toán/lunar library + nguồn/license + fixture | TBD bắt buộc trước engine code |
-| ADR-008 | Can Chi, tiết khí, giờ tốt: quy ước và provenance | TBD bắt buộc trước expose FR-07 |
-| ADR-009 | Header, light palette đỏ son/kem, font Việt | Đề xuất — duyệt mockup |
-| ADR-010 | URL canonical, prerender/cache có giới hạn, home dynamic | Đề xuất — chốt render/hosting |
-| ADR-011 | Tuần bắt đầu thứ Hai, logic selected day | Đề xuất — duyệt |
-| ADR-012 | Chỉ index URL đã xác minh và có nội dung hữu ích | Đề xuất — duyệt |
-| ADR-013 | Nền tảng hosting, domain, budget, CI | TBD trước deploy |
-| ADR-014 | Holiday/legal-calendar source và update process | TBD bắt buộc trước công bố lịch nghỉ |
-| ADR-015 | Tên sản phẩm và nhận diện | “Lịch Việt” chỉ là tên tạm; duyệt |
-| ADR-016 | FR-07 include/partial release nếu chưa có nguồn | Chủ dự án quyết định |
-| ADR-DB-001 | MySQL cho reviewed reference data; schema, import/publish và vận hành | Chốt MySQL; chi tiết ở S08–S10 |
-| ADR-API-001 | OpenAPI, /api/v1, same-origin gateway, error/cache/version contract | Đề xuất — review S11/S13 |
+| ADR-003 | Next.js full-stack + TypeScript + MySQL; Modular Monolith & Hybrid Render | Đã chốt kiến trúc tại `S15`; pin version thư viện hỗ trợ tại `F01` (`TBD-10`) |
+| ADR-004 | Pure TypeScript Calendar Engine; SSR và API dùng chung server service | Đã duyệt tại `S15` |
+| ADR-005 | UTC+7 (`Asia/Ho_Chi_Minh`), tuần Thứ Hai, hồi tố `UTC+7` theo quy ước tính toán | Đã duyệt tại `A01` & `S15` |
+| ADR-006 | Chọn dải mục tiêu `1901–2100` (Phương án A); chỉ công bố phạm vi đã kiểm chứng | Đã chốt phương án `A` tại `S15`; khóa số liệu sau `C03`–`C05`/`Q01` |
+| ADR-007 | Chọn `astronomy-engine` (`4B`) qua `AstronomyProvider` + đối chiếu 3 lớp | Đã duyệt tại `S15`; pin version/license tại `F01`/`C01`, verify `C03`–`C05` |
+| ADR-008 | Can Chi Hệ A (`vn-canchi-tet-lunar-v1`), Giờ Tý `H1` (`13` segments); `FR-07` `unavailable` tới khi pass gate | Đã duyệt quy ước tại `S15`; kiểm chứng độc lập tại `C07`–`C09` |
+| ADR-009 | Header, light palette đỏ son/kem, font Việt (`Be Vietnam Pro` self-hosted) | Light Mode & self-host font đã duyệt; mockup & tokens duyệt tại `U02`/`U13` |
+| ADR-010 | Canonical URL, Hybrid SSR/ISR, `404` Out-of-Range, TTL nửa đêm VN & LKG tối đa `15 phút` | Đã duyệt tại `S15` |
+| ADR-011 | Tuần bắt đầu thứ Hai; đề xuất logic `selectedDay` trên `SCR-03` | Thứ Hai đã duyệt `A01`; xác nhận `selectedDay` trên mockup `U06`/`U13` |
+| ADR-012 | Chính sách SEO chọn lọc 6 tầng & `/sitemap.xml` Sitemap Index | Đã duyệt tại `A01`, `A04` & `S15` |
+| ADR-013 | Hosting VPS + Docker + Nginx, Docker-first, bảo vệ Staging Edge Auth + `noindex` | Định hướng & Staging đã duyệt (`A04`/`S15`); domain/budget chốt tại `R01`/`R05` |
+| ADR-014 | Nguồn BLLĐ 2019 + `HolidayOverride` `chinhphu.vn`, `monthly-observance`, `annotate-swap`, `15–25` mốc văn hóa | Đã duyệt chính sách tại `S15`; chốt danh mục chi tiết tại `F03` |
+| ADR-015 | Tên sản phẩm **Lịch Việt**; `SITE_URL` env | Đã chốt tên `Lịch Việt` (`A01`); domain & logo chốt tại `U02`/`R01` |
+| ADR-016 | Chính sách phát hành & thiếu dữ liệu `FR-07` (Phương án A + `unavailable` khi thiếu xác minh) | Đã duyệt tại `A04` & `S15` |
+| ADR-DB-001 | MySQL 8.x + Prisma cho 7 bảng `DATA-REF`; nguồn JSON `apps/web/data/calendar/`; `lichviet_ro`/`lichviet_migrator` | Đã duyệt Chế độ B (`S08`) & thiết kế vật lý (`S15`); pin version tại `F01` |
+| ADR-API-001 | OpenAPI 3.0.3, `/api/v1` same-origin (`P0`), Rate limit 2 tầng, `/healthz` `degraded`/`503` | Đã duyệt tại `S15` |
 
 **Nguyên tắc:** Viết ADR theo mẫu Context → Options → Decision → Consequences → Validation. Không chuyển một đề xuất thành “accepted” chỉ vì AI thấy thuận tiện.
 

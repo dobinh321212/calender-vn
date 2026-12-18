@@ -308,7 +308,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S15 — Nghiệm thu System Design
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S03,S04,S05,S06,S10,S11,S12,S13,S14
 - **Công việc:** Tổng hợp system, data, DB, contracts, route, cache, security; kiểm tra sơ đồ và các ADR; review với chủ dự án.
 - **Đầu ra:** docs/reviews/system-design-review.md; docs/adr/index.md
@@ -322,7 +322,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U01 — Thiết kế sitemap và user flows
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** A03,A04,S12
 - **Công việc:** Vẽ information architecture, header/footer, luồng Hôm nay → tháng → ngày, năm → tháng, converter hai chiều, lễ → ngày, lỗi → recovery.
 - **Đầu ra:** docs/02-ui-ux-design.md; docs/design/flows.md
@@ -330,7 +330,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U02 — Thiết kế nhận diện và design tokens
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** U01
 - **Công việc:** Đề xuất 2–3 concept riêng, palette đỏ son/kem hoặc phương án khác, font tiếng Việt, spacing, grid, radius, logo/icon; review license/contrast.
 - **Đầu ra:** docs/design/design-system.md; docs/design/assets/manifest.md

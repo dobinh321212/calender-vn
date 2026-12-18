@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** S — System Design, Calendar Rules & Database Design (15 task)
 - **Mục tiêu Phase:** Thiết kế kiến trúc, thuật toán/nguồn, data model, DB và API/route/cache trước code.
-- **Status:** `inprogress` (`IN_REVIEW`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** S03,S04,S05,S06,S10,S11,S12,S13,S14
 
@@ -25,6 +25,6 @@
 - **Ràng buộc Giai đoạn Design:** Chỉ tạo tài liệu/mockup/prototype tách biệt; **KHÔNG** scaffold source code, không tạo DB thật trước khi `G02` được duyệt.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_REVIEW` (2026-12-18 — **Reviewer Agent `4fce1ef2` đã `APPROVED` vòng 1/3**; đang chờ Chủ dự án phê duyệt **Exit Gate `S15`**).
-- **Đầu ra đã tạo:** [docs/reviews/system-design-review.md](../docs/reviews/system-design-review.md), [docs/adr/index.md](../docs/adr/index.md), [docs/reviews/phase-S-summary.md](../docs/reviews/phase-S-summary.md).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt **Exit Gate `S15`**; Reviewer Agent độc lập đã `APPROVED` bản trước Gate [`4fce1ef2`] và xác nhận đồng bộ sau Gate [`6369dd2d`]).
+- **Đầu ra đã tạo:** [docs/reviews/system-design-review.md](../docs/reviews/system-design-review.md), [docs/adr/index.md](../docs/adr/index.md), [docs/reviews/phase-S-summary.md](../docs/reviews/phase-S-summary.md), [docs/project/decision-log.md](../docs/project/decision-log.md).
 - **Tóm tắt thực hiện:** Tổng hợp đầy đủ kết quả kiểm tra `S01`–`S14` (14/14 `DONE`, 22 sơ đồ Mermaid, OpenAPI 3.0.3 10 paths / 41 schemas, 0 broken links); lập chỉ mục 18 ADR (`ADR-001`–`ADR-016`, `ADR-DB-001`, `ADR-API-001`) kèm 48 quyết định con `D-S02-01`..`D-S14-05` và Owner rõ ràng; phân loại rành mạch `BLK-S15-01`..`07` (`Blocking`) vs `DEF-S15-01`..`09` (`Deferred`), không tự duyệt `Accepted` và không tạo code/DB trước `G02`.

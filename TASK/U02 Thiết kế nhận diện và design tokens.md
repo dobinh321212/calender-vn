@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS` — chờ Chủ dự án chọn concept & tạo/duyệt hình ảnh UI)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U01
 
@@ -41,4 +41,4 @@ Mobile UI component sheet for Vietnamese Perpetual Calendar (Lịch Việt), 390
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang tạm dừng (`IN_PROGRESS`) tại bước yêu cầu Chủ dự án chọn concept và tạo/cung cấp hoặc duyệt hình ảnh UI Desktop (`1440px`) & Mobile (`390px`) theo Mục 5 trước khi triển khai `docs/design/design-system.md` và `docs/design/assets/manifest.md`.*
