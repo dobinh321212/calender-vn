@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U03,S03,S12
 
@@ -16,9 +16,9 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Có đủ 12 tháng.
-- [ ] số ngày đọc được.
-- [ ] không tạo hàng trăm tab stop thừa, điều hướng rõ.
+- [x] Có đủ 12 tháng.
+- [x] số ngày đọc được.
+- [x] không tạo hàng trăm tab stop thừa, điều hướng rõ.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -41,7 +41,7 @@ Mobile web UI mockup 390px for 'Lịch Việt' Yearly Overview, 1-column or spac
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-04` theo 2 mockup Desktop & Mobile Web đính kèm; sẵn sàng cho Developer hoàn thiện `docs/design/screens/SCR-04-year.md`, `docs/design/mockups/SCR-04/README.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-04` theo 2 mockup Desktop & Mobile Web đính kèm; **Reviewer Agent [`d1689986`] đã kiểm tra độc lập vòng 1/3 và trả kết quả `APPROVED`**, đạt 3/3 AC, `163/163` liên kết hợp lệ, 0 findings và 0 code/DB trước `G02`).
 - **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U07` (`SCR-04`):**
   1. Tuân thủ Design System `U02` ([design-system.md](../docs/design/design-system.md)) và App Shell `U03` ([SCR-00-shell.md](../docs/design/screens/SCR-00-shell.md), [components.md](../docs/design/components.md)).
   2. **Lưới 12 tháng & Responsive:**

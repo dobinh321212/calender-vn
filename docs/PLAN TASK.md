@@ -370,7 +370,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U07 — Thiết kế SCR-04 Lịch năm
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S12
 - **Công việc:** Wireframe + hifi 12 mini months, năm trước/sau/picker, highlight today/lễ, link tới tháng, responsive 1–4 cột.
 - **Đầu ra:** docs/design/screens/SCR-04-year.md; docs/design/mockups/SCR-04/
@@ -378,7 +378,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U08 — Thiết kế SCR-05 Đổi ngày âm dương
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S11
 - **Công việc:** Wireframe + hifi hai tab/chiều, date inputs, tháng thường/nhuận, validation invalid/range, result/edit/reset/copy, link lịch ngày.
 - **Đầu ra:** docs/design/screens/SCR-05-converter.md; docs/design/mockups/SCR-05/
@@ -386,7 +386,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U09 — Thiết kế SCR-06 Ngày lễ
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S05,S12
 - **Công việc:** Wireframe + hifi năm, filter, nhóm tháng, card/list ngày, loại lễ, link chi tiết, empty, nguồn/ghi chú lịch nghỉ.
 - **Đầu ra:** docs/design/screens/SCR-06-holidays.md; docs/design/mockups/SCR-06/
