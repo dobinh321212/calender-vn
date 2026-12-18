@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_REVIEW`)
 - **Priority:** `P0` | **Size:** `S`
 - **Depends on:** U12
 
@@ -30,4 +30,11 @@
 - **Quy chuẩn màu & font (Proposed):** Nền kem `#F8F5EF`, card trắng `#FFFFFF`, đỏ son `#A52B33`, vàng đồng `#A77C3A`, chữ `#232522`, font `Be Vietnam Pro`, Light Mode, nhãn `"Minh họa"` nếu dùng ngày mẫu.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-18`): Tổng hợp kiểm định toàn bộ `U01`–`U12` (`SCR-00`–`SCR-07`, `18` assets trong `manifest.md`, `responsive-a11y.md`, `state-matrix.md`, `docs/design/prototype/`), xuất báo cáo `docs/reviews/ui-ux-review.md` ở trạng thái **`IN_REVIEW`** (vì `U13` là Exit Gate Phase U đòi hỏi Chủ dự án nghiệm thu cuối cùng trước `G01`/`G02`, tuyệt đối không tự duyệt `DONE`).*
+- *Bàn giao Developer (`IN_REVIEW`, `2026-12-18`):*
+  - **Deliverables đã tạo/cập nhật:**
+    - [docs/reviews/ui-ux-review.md](../docs/reviews/ui-ux-review.md) *(báo cáo tổng hợp kiểm định Phase U & danh sách `BLK-U13-01`..`03` / `DEF-U13-01`..`04`)*
+    - [docs/design/assets/manifest.md](../docs/design/assets/manifest.md) *(đồng bộ `U02`–`U13`, bổ sung `AST-PROTO-01`, sửa liên kết gãy)*
+    - [docs/design/responsive-a11y.md](../docs/design/responsive-a11y.md) *(sửa liên kết gãy tới `TASK/U11`)*
+  - **Kết quả Reviewer Agent (`IN_REVIEW`, `2026-12-18`):** **Reviewer Agent [`67f2c6ce`] đã kiểm tra độc lập vòng 1/3 `APPROVED` về mặt kỹ thuật & tài liệu** (`30/30` route prototype render chuẩn, `18/18` SHA-256 asset khớp, `50/50` CSS variables khớp, `690/690` links hợp lệ trên `38` file, `0` code/DB trước `G02`) và giữ nguyên `requires_owner_approval: true`. Đã lập [docs/reviews/phase-U-summary.md](../docs/reviews/phase-U-summary.md).
+  - **Chờ Chủ dự án phê duyệt Exit Gate `U13`:** Duyệt trực quan `docs/design/prototype/preview.html` và chốt `BLK-U13-01`..`BLK-U13-03` trước khi đóng `U13` → `DONE` và mở khóa `G01` → `G02`.

@@ -386,7 +386,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U09 — Thiết kế SCR-06 Ngày lễ
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S05,S12
 - **Công việc:** Wireframe + hifi năm, filter, nhóm tháng, card/list ngày, loại lễ, link chi tiết, empty, nguồn/ghi chú lịch nghỉ.
 - **Đầu ra:** docs/design/screens/SCR-06-holidays.md; docs/design/mockups/SCR-06/
@@ -394,7 +394,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U10 — Thiết kế SCR-07 Giới thiệu, nguồn, chính sách và lỗi
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S12,S14
 - **Công việc:** Thiết kế page phương pháp/nguồn, chính sách, 404, invalid date/out-of-range, server error/retry; phiên bản rule, kênh feedback nếu đã chốt.
 - **Đầu ra:** docs/design/screens/SCR-07-support.md; docs/design/mockups/SCR-07/
@@ -402,7 +402,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U11 — Thiết kế responsive, accessibility và state matrix
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U04,U05,U06,U07,U08,U09,U10
 - **Công việc:** Review toàn bộ mockup ở 360, 390, 768, 1024, 1440 px; 200% zoom, contrast, keyboard, focus, touch, reduced motion; loading, error, unavailable, empty, selected/today.
 - **Đầu ra:** docs/design/responsive-a11y.md; docs/design/state-matrix.md
@@ -410,7 +410,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U12 — Tạo prototype tương tác UI/UX
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U04,U05,U06,U07,U08,U09,U10,U11
 - **Công việc:** Dùng mockup đã chọn và prototype tách biệt (không production); nối các luồng chính, chuyển ngày, converter, tháng/năm, lỗi; dùng fixture đã verify hoặc nhãn minh họa.
 - **Đầu ra:** docs/design/prototype/; docs/design/prototype-guide.md
@@ -418,7 +418,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U13 — Review chất lượng mockup và duyệt UI/UX
 
-- **Status:** TODO | **Priority:** P0 | **Size:** S
+- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** S
 - **Depends on:** U12
 - **Công việc:** So sánh prototype với từng SCR/AC; review typography, bố cục, navigation, nguồn/license assets, data mapping; thu feedback và sửa các lỗi.
 - **Đầu ra:** docs/reviews/ui-ux-review.md

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lịch Việt — Desktop & Mobile Viewport Previewer (Task U12)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #232522;
+      color: #F8F5EF;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .pv-toolbar {
+      padding: 12px 20px;
+      background: #171614;
+      border-bottom: 1px solid #464943;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pv-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pv-badge {
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #FEF5E6;
+      color: #8A5300;
+      border: 1px dashed #A77C3A;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pv-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pv-btn, .pv-select {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #5F625B;
+      background: #333631;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pv-btn[aria-pressed="true"] {
+      background: #A52B33;
+      border-color: #A52B33;
+    }
+    .pv-stage {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      overflow-x: auto;
+    }
+    .pv-frame-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      max-width: 100%;
+    }
+    .pv-frame-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #E1DBD0;
+    }
+    .pv-iframe {
+      border: 4px solid #5F625B;
+      border-radius: 14px;
+      background: #F8F5EF;
+      height: 820px;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-toolbar">
+    <div class="pv-title">
+      <span>Lịch Việt — Trình xem Desktop & Mobile</span>
+      <span class="pv-badge">Prototype U12 · Minh họa Pre-G02</span>
+    </div>
+    <div class="pv-controls">
+      <select id="pv-route" class="pv-select" aria-label="Đồng bộ màn hình đang xem">
+        <option value="#/">SCR-01: Trang chủ Hôm nay (/)</option>
+        <option value="#/lich-ngay/1985-01-21">SCR-02: Lịch ngày (Fixture Tết 1985)</option>
+        <option value="#/lich-thang/2026/12?day=18">SCR-03: Lịch tháng (12/2026)</option>
+        <option value="#/lich-nam/2026">SCR-04: Lịch năm (2026)</option>
+        <option value="#/doi-ngay-am-duong">SCR-05: Đổi ngày âm dương</option>
+        <option value="#/ngay-le/2026">SCR-06: Ngày lễ & Sự kiện (2026)</option>
+        <option value="#/gioi-thieu">SCR-07A: Giới thiệu & Nguồn</option>
+        <option value="#/chinh-sach">SCR-07B: Chính sách</option>
+        <option value="#/lich-ngay/2026-02-31">SCR-07C: Lỗi 404 Ngày sai</option>
+        <option value="#/lich-nam/1900">SCR-07C: Lỗi 404 Ngoài phạm vi</option>
+      </select>
+      <button type="button" class="pv-btn" data-mode="split" aria-pressed="true">Desktop 1440 + Mobile 390</button>
+      <button type="button" class="pv-btn" data-mode="desktop-1440" aria-pressed="false">1440px</button>
+      <button type="button" class="pv-btn" data-mode="desktop-1024" aria-pressed="false">1024px</button>
+      <button type="button" class="pv-btn" data-mode="tablet-768" aria-pressed="false">768px</button>
+      <button type="button" class="pv-btn" data-mode="mobile-390" aria-pressed="false">390px</button>
+      <button type="button" class="pv-btn" data-mode="mobile-360" aria-pressed="false">360px</button>
+      <a class="pv-btn" href="./index.html">Mở toàn màn hình</a>
+    </div>
+  </header>
+  <main class="pv-stage" id="pv-stage"></main>
+
+  <script>
+    (function () {
+      var mode = 'split';
+      var currentHash = '#/';
+      var stage = document.getElementById('pv-stage');
+      var routeSel = document.getElementById('pv-route');
+
+      function renderStage() {
+        var configs = [];
+        if (mode === 'split') {
+          configs = [
+            { label: 'Desktop (1440 × 820 px)', width: 1440 },
+            { label: 'Mobile Web (390 × 820 px)', width: 390 }
+          ];
+        } else if (mode === 'desktop-1440') configs = [{ label: 'Desktop (1440 px)', width: 1440 }];
+        else if (mode === 'desktop-1024') configs = [{ label: 'Desktop nhỏ (1024 px)', width: 1024 }];
+        else if (mode === 'tablet-768') configs = [{ label: 'Tablet (768 px)', width: 768 }];
+        else if (mode === 'mobile-390') configs = [{ label: 'Mobile chuẩn (390 px)', width: 390 }];
+        else configs = [{ label: 'Mobile hẹp (360 px)', width: 360 }];
+
+        stage.innerHTML = configs
+          .map(function (c, i) {
+            return (
+              '<div class="pv-frame-wrap">' +
+              '<div class="pv-frame-label">' + c.label + '</div>' +
+              '<iframe class="pv-iframe" id="pv-frame-' + i + '" title="' + c.label + '" style="width:' + c.width + 'px" src="./index.html' + currentHash + '"></iframe>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('[data-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mode = btn.getAttribute('data-mode');
+          document.querySelectorAll('[data-mode]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          renderStage();
+        });
+      });
+
+      routeSel.addEventListener('change', function () {
+        currentHash = routeSel.value;
+        renderStage();
+      });
+
+      renderStage();
+    })();
+  </script>
+</body>
+</html>

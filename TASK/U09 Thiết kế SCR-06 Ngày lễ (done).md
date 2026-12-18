@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_REVIEW`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U03,S05,S12
 
@@ -41,7 +41,7 @@ Mobile web UI mockup 390px for 'Lịch Việt' Holidays Page, scrollable filter 
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_REVIEW` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-06` theo 2 mockup Desktop & Mobile Web đính kèm; Developer đã hoàn thiện [docs/design/screens/SCR-06-holidays.md](../docs/design/screens/SCR-06-holidays.md), [docs/design/mockups/SCR-06/README.md](../docs/design/mockups/SCR-06/README.md) và cập nhật [docs/design/assets/manifest.md](../docs/design/assets/manifest.md), chờ Reviewer Agent kiểm tra độc lập).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-06` theo 2 mockup Desktop & Mobile Web đính kèm; **Reviewer Agent [`32fb5150`] đã kiểm tra độc lập vòng 1/3 và trả kết quả `APPROVED`**, đạt 3/3 AC, `188/188` liên kết hợp lệ và 0 code/DB trước `G02`). *(Ghi chú minor: tiêu đề dòng 158 trong `SCR-06-holidays.md` ghi "5 biến thể Badge" thay vì "6 biến thể Badge" như dòng 254 — không ảnh hưởng đặc tả đủ 6 biến thể.)*
 - **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U09` (`SCR-06`):**
   1. Tuân thủ Design System `U02` ([design-system.md](../docs/design/design-system.md)) và App Shell `U03` ([SCR-00-shell.md](../docs/design/screens/SCR-00-shell.md), [components.md](../docs/design/components.md)).
   2. **YearNavigator & Phạm vi năm:** Hỗ trợ `YearNavigator` (`Năm trước`, `Chọn năm`, `Năm nay`, `Năm sau`) trong phạm vi năm đã kiểm chứng (`verifiedSolarRange` / `supportedSolarRange`, xử lý canonical `/ngay-le` → `/ngay-le/{currentVnYear}` theo `D-S12-03` và `404` Out-of-Range theo `D-S12-01`).
