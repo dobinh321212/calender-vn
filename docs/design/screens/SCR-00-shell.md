@@ -92,6 +92,7 @@
 Khớp theo `scr-00-shell-mobile.jpg` và quyết định `TASK/U03` §6.4–§6.7:
 
 1. **Mobile Top Bar (`Menu đóng`):**
+   - *(Tinh chỉnh từ phác thảo `U01` theo mockup `scr-00-shell-mobile.jpg` & quyết định `TASK/U03` §6.4: Top Bar giữ gọn 2 đầu `[BrandLogo]` + `[☰ Menu]` để tránh chật tại `360px`; mục `Đổi ngày` nằm ngay trong Slide-over Drawer ở vị trí dễ chạm).*
    - Bố cục ngang 2 đầu (`justify-content: space-between; align-items: center; min-height: 60px`):
      - Trái: `BrandLogo` (`<a href="/">`, chạm `>= 44×44px`).
      - Phải: `<button type="button" id="lv-mobile-menu-trigger" aria-expanded={isOpen} aria-controls="lv-mobile-drawer" aria-label="Mở menu điều hướng">` kích thước `44×44px`, bo góc `8px`, viền `1px solid #8C857A` (đạt `>= 3.0:1`), icon Hamburger `24×24px` màu `#232522`.
@@ -153,7 +154,7 @@ Khớp `scr-00-shell-desktop.jpg`, `scr-00-shell-mobile.jpg`, `02-ui-ux-design.m
      - **Quy tắc xuống dòng Mobile (`360px`–`639px`):** Dùng `display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px`, mỗi `<a>` có `min-height: 44px; display: inline-flex; align-items: center`, tuyệt đối không gây tràn ngang.
    - **Hàng phụ (Metadata & Disclaimer động từ `CalendarMetaDto`):**
      - Ghi chú ngắn: *"Nội dung văn hóa dân gian (Can Chi, tiết khí, giờ tốt) chỉ mang tính tham khảo."*
-     - Hiển thị động `Phiên bản quy tắc: {meta.rulesVersion}` và `Phạm vi: {meta.verifiedRange ? `${min}–${max}` : `${supported.min}–${supported.max} (đang kiểm chứng)`}`, tránh mọi dòng chữ bịa đặt `"chính xác 100%"`.
+     - Hiển thị động `Phiên bản quy tắc: {meta.rulesVersion}` và `Phạm vi: {meta.verifiedSolarRange ? `${meta.verifiedSolarRange.minSolarYear}–${meta.verifiedSolarRange.maxSolarYear}` : `${meta.supportedSolarRange.minSolarYear}–${meta.supportedSolarRange.maxSolarYear} (đang kiểm chứng)`}`, tránh mọi dòng chữ bịa đặt `"chính xác 100%"`.
 2. **Kiểm soát Anti-Filler:** Cấm `href="#"`, cấm link mạng xã hội giả, cấm menu `P1`–`P3`.
 
 ---

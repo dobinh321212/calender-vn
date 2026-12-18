@@ -130,7 +130,7 @@ export type CalendarGridVariant = "full" | "compact" | "mini-year";
 
 export interface CalendarGridProps {
   readonly variant: CalendarGridVariant;
-  readonly grid: MonthGrid;                 // Hoặc YearMonthSummary cho mini-year
+  readonly grid: MonthGrid | (YearMonthSummary & { readonly year: number });
   readonly todaySolar: SolarDate;
   readonly selectedSolar?: SolarDate;       // Có ở SCR-03 / SCR-01
   readonly onSelectCell?: (cell: MonthCell) => void; // SCR-03: router.replace(?day=DD) nếu cùng tháng
@@ -177,6 +177,7 @@ export type DayHeroVariant = "home" | "detail";
 
 export interface DayHeroProps {
   readonly variant: DayHeroVariant;
+  readonly headingLevel?: 1 | 2;            // SCR-01: <h2> (dưới <h1> trang); SCR-02: <h1> hoặc <h2> tùy vị trí tiêu đề ngày
   readonly dayInfo: DayInfo;                // SolarDate, LunarDate, Weekday, isToday, holidays
   readonly lunarLabelVi: string;            // Từ formatter Engine (ghi rõ "nhuận" khi isLeapMonth)
   readonly canonicalUrl?: string;           // Dùng cho nút Sao chép liên kết ở SCR-02
@@ -274,7 +275,7 @@ export interface HolidayItemProps {
     - `public-holiday`: `"Ngày lễ"` (`#A52B33` / `#F9E9E8`) — chỉ gán `"Ngày nghỉ chính thức"` khi `occurrence.isOfficialDayOff === true` (có `HolidayRule` / `HolidayOverride` đã publish).
     - `commemoration`: `"Ngày kỷ niệm"` (`#5F625B` / `#F4EFE7`).
     - `tradition`: `"Truyền thống"` (`#7B5822` / `#F7F0E2`).
-  - Nếu là `annotate-swap` (`occurrence.isOfficialDayOff === false` nhưng ghi chú làm bù theo công văn `D-S05-04`), hiển thị badge phụ `"Làm việc bù / Hoán đổi"` kèm `notes` nguồn công văn — không hiển thị nhầm là ngày nghỉ.
+  - Nếu là `annotate-swap` (`occurrence.isOfficialDayOff === false` nhưng ghi chú làm bù theo công văn `D-S05-04`), hiển thị badge phụ `"Làm việc bù / Hoán đổi"` kèm `shortNote` / `announcementRef` nguồn công văn — không hiển thị nhầm là ngày nghỉ.
   - Mỗi `HolidayItem` dùng `<li>` bên trong `<ul>`, chứa liên kết `<a href="/lich-ngay/YYYY-MM-DD">` vùng chạm `min-height: 44px`, hiển thị đồng thời **ngày dương**, **ngày âm** (ghi rõ `"nhuận"` nếu có) và **tên sự kiện**.
   - Khi bộ lọc trả mảng rỗng → render `EmptyState` (*"Không có sự kiện thuộc nhóm này."*) kèm nút **`Xóa bộ lọc`**.
 
@@ -329,7 +330,10 @@ export interface ButtonProps {
   readonly disabled?: boolean;
   readonly isLoading?: boolean;
   readonly type?: "button" | "submit" | "reset";
+  readonly href?: string;                  // Render <Link> khi là điều hướng thực tế
+  readonly onClick?: () => void;
   readonly ariaLabel?: string;
+  readonly children: React.ReactNode;
 }
 
 export interface StatusBannerProps {
@@ -345,6 +349,7 @@ export interface ErrorStateProps {
   readonly kind: "not-found-404" | "invalid-date-404" | "out-of-range-404" | "service-unavailable-503" | "unexpected-500";
   readonly title: string;                   // <h1> của trang lỗi
   readonly message: string;                 // Tiếng Việt thân thiện, 0 stack trace/SQL
+  readonly currentMonthHref?: string;       // "/lich-thang/YYYY/MM" cho CTA [Lịch tháng hiện tại]
   readonly supportedRange?: SolarRange;     // Bắt buộc với kind="out-of-range-404" để render DatePicker phục hồi
   readonly requestId?: string;              // Chỉ hiện mã tham chiếu ngắn cho 500/503 nếu có
   readonly showRetry?: boolean;

@@ -1,13 +1,14 @@
 # Asset Manifest & Quản lý Bản quyền Tài nguyên UI — Lịch Việt
 
-- **Task ID:** `U02` — Thiết kế nhận diện và design tokens *(Phase U: `U01`–`U13`)*
+- **Task ID:** `U02` (khởi tạo) → `U03` (cập nhật tài sản `SCR-00`) *(Phase U: `U01`–`U13`)*
 - **Ngày lập:** `2026-12-18`
-- **Trạng thái:** **`IN_REVIEW`** *(Đồng đầu ra với [docs/design/design-system.md](../design-system.md); ghi nhận 2 ảnh moodboard đã lưu & phê duyệt cho `U02`, đồng thời đăng ký kế hoạch tài sản cho `U03`–`U13` và `W01`)*
+- **Trạng thái:** **`IN_REVIEW` (`U03`)** *(Đã nghiệm thu `U02` [`DONE`] với 2 ảnh moodboard `AST-U02-01`–`02`; đã bổ sung 2 ảnh mockup `SCR-00` đã duyệt `AST-U03-01`–`02` và đặc tả SVG nguyên bản `AST-BRAND-01` cho `U03`)*
 - **Tham chiếu bắt buộc:**
-  - [design-system.md](../design-system.md) (`U02`)
+  - [design-system.md](../design-system.md) (`U02` — `DONE`)
+  - [SCR-00-shell.md](../screens/SCR-00-shell.md) & [components.md](../components.md) (`U03` — `IN_REVIEW`)
   - [ADR-009.md](../../adr/ADR-009.md) (`Palette, Font CSP & Nhận diện`)
   - [security-operations.md](../security-operations.md) (`D-S14-01`: CSP `font-src 'self'`, `img-src 'self' data:`)
-  - [TASK/U02](../../../TASK/U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens.md)
+  - [TASK/U02](../../../TASK/U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens%20(done).md) · [TASK/U03](../../../TASK/U03%20Thi%E1%BA%BFt%20k%E1%BA%BF%20App%20Shell%20v%C3%A0%20component%20shared.md)
 
 ---
 
@@ -23,12 +24,14 @@
 
 ---
 
-## 2. Danh mục Tài nguyên Hiện có (`U02` — Đã lưu & Kiểm tra SHA-256)
+## 2. Danh mục Tài nguyên Hiện có (`U02`–`U03` — Đã lưu & Kiểm tra SHA-256)
 
 | Asset ID | Đường dẫn trong Repo | Kích thước / Dung lượng | SHA-256 Checksum | Nguồn gốc & Giấy phép | Trạng thái & Quy tắc sử dụng |
 |---|---|---|---|---|---|
 | **`AST-U02-01`** | [moodboard-desktop.jpg](./moodboard-desktop.jpg) | `1008 × 703 px` · `145,794 bytes` (`image/jpeg`) | `a95c2a1ae5c21fa938e1668c3161b8c4101698cfe6b25ae43d566354abd47da8` | Ảnh moodboard AI do Chủ dự án cung cấp & phê duyệt tại `U02` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Chỉ dùng làm tham chiếu cho `U02`–`U12`; **nguồn chuẩn cho hình khối Logo** (tờ lịch + trăng khuyết). *Lưu ý sửa lỗi:* lưới tháng trong ảnh thiếu ngày `31/03`; ngày mẫu chỉ mang tính minh họa. |
 | **`AST-U02-02`** | [moodboard-mobile.jpg](./moodboard-mobile.jpg) | `517 × 693 px` · `57,824 bytes` (`image/jpeg`) | `3ab914f20f92e3a99509ec59cd19c220b4af466630f8865e63b2238a1d3ba18f` | Ảnh moodboard AI do Chủ dự án cung cấp & phê duyệt tại `U02` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Chỉ dùng làm tham chiếu bố cục mobile `390px` & nút/input lỗi. *Lưu ý sửa lỗi:* **không dùng logo trăng+mây** trong ảnh (dùng thống nhất logo từ `AST-U02-01`), và thay bottom bar 3 mục bằng **Mobile Top Bar + Accessible Drawer 5 mục MVP** (`U01`). |
+| **`AST-U03-01`** | [scr-00-shell-desktop.jpg](./scr-00-shell-desktop.jpg) | `1075 × 771 px` · `69,421 bytes` (`image/jpeg`) | `1acf1cfc10d6f95da0218036625605aff5d0c72b4be29c5ac0c302ef677e4d1d` | Ảnh mockup `SCR-00` Desktop do Chủ dự án cung cấp & phê duyệt tại `U03` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục Desktop Header 5 mục MVP, Breadcrumb, thanh `DateNavigator` và Footer 4 link. Nhãn `"Minh họa"` và chuỗi `"Tháng 3 năm 2025"` trong ảnh **chỉ dùng minh họa**, không đưa vào production/fixture. |
+| **`AST-U03-02`** | [scr-00-shell-mobile.jpg](./scr-00-shell-mobile.jpg) | `1145 × 764 px` · `102,535 bytes` (`image/jpeg`) | `6feb977138284ca111cd9dadc29c235408ddd0ecfb12a4343f0e8c9a78042d1a` | Ảnh mockup `SCR-00` Mobile (`Menu đóng` & `Menu mở`) do Chủ dự án cung cấp & phê duyệt tại `U03` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu Mobile Top Bar thống nhất logo `AST-U02-01`, nút `☰ Menu` và Slide-over Drawer (5 mục MVP + `Giới thiệu`, `Chính sách`), hỗ trợ `Escape`/focus trap/focus return/touch `>= 44px`. Nhãn `"Minh họa"` và `"Tháng 3 năm 2025"` không đưa vào production. |
 
 ---
 
@@ -40,7 +43,7 @@
 |---|---|---|---|---|---|
 | **`AST-FONT-01`** | `Be Vietnam Pro` (`next/font/google` self-hosted WOFF2) | Web Font (`vietnamese`, `latin`; weights `400, 500, 600, 700`) | Google Fonts — **SIL Open Font License 1.1** (tự đóng gói khi build, không gọi CDN ngoài lúc runtime) | Toàn bộ giao diện `SCR-00`–`SCR-07` | `W01` |
 | **`AST-ICON-01`** | `lucide-react` (chỉ import các icon dùng thật, tree-shaken SVG) | Icon System (`1.75px` stroke, `20px`/`24px`) | **ISC License** (pin version tại `F01`) | Điều hướng, `DateNavigator`, `StatusBanner`, `ConverterForm`, Mobile Menu | `F01` / `W01` |
-| **`AST-BRAND-01`** | `lv-logo-mark.svg` *(thiết kế vector theo `AST-U02-01`: tờ lịch + trăng khuyết)* | SVG Logo nguyên bản (`viewBox="0 0 32 32"`) | Tự tạo cho dự án *Lịch Việt* (100% nguyên bản) | Header Desktop & Mobile (`SCR-00`), Prototype (`U12`) | `U03` (spec/SVG) · `W01` (app) |
+| **`AST-BRAND-01`** | `lv-logo-mark.svg` *(đã đặc tả vector tại [SCR-00-shell.md §4.1](../screens/SCR-00-shell.md#41-logo-thống-nhất-lv-logo-marksvg-ast-brand-01))* | SVG Logo nguyên bản (`viewBox="0 0 32 32"`) | Tự tạo cho dự án *Lịch Việt* (100% nguyên bản) | Header Desktop & Mobile (`SCR-00`), Prototype (`U12`) | `U03` (spec SVG) · `W01` (app) |
 | **`AST-BRAND-02`** | `favicon.ico`, `icon.svg`, `apple-touch-icon.png` | App Icons & Metadata | Xuất từ `AST-BRAND-01` | Next.js App Router metadata (`SCR-00`) | `W01` |
 | **`AST-MOTIF-01`** | `lv-motif-corner.svg`, `lv-motif-divider.svg` *(họa tiết Việt tiết chế)* | SVG trang trí (`aria-hidden="true"`, opacity `<= 15%`) | Tự tạo cho dự án *Lịch Việt* (nét kỷ hà tối giản, không dùng ảnh raster nặng) | Điểm nhấn nhẹ góc `DayHero` Desktop / đường chia mục (ẩn nếu làm rối Mobile `360px`) | `U03`/`U04` (spec) · `W01` (app) |
 | **`AST-MOCK-01..07`** | `docs/design/mockups/SCR-01/` .. `SCR-07/` | Screen Mockup Images (`1440px` & `390px`) | Chủ dự án duyệt qua từng task `U04`–`U10` | Nghiệm thu `U11`–`U13` trước `G02` | `U04`–`U10` |

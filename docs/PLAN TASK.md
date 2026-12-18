@@ -338,7 +338,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U03 — Thiết kế App Shell và component shared
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U02,S11
 - **Công việc:** Header desktop, mobile menu, footer, breadcrumbs, DateNavigator, date picker, calendar cells, day hero, info card, result/error; quy tắc aria/focus, trạng thái.
 - **Đầu ra:** docs/design/screens/SCR-00-shell.md; docs/design/components.md
@@ -346,7 +346,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U04 — Thiết kế SCR-01 Trang chủ Hôm nay
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S13
 - **Công việc:** Wireframe + high-fidelity desktop/mobile: hero ngày dương/âm, thứ, nguồn, tháng rút gọn, navigation, lễ; nội dung cập nhật lúc đổi ngày; trạng thái unavailable.
 - **Đầu ra:** docs/design/screens/SCR-01-home.md; docs/design/mockups/SCR-01/

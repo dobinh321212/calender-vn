@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U02,S11
 
@@ -16,8 +16,8 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Component matrix rõ props/variants/usage, responsive 360–1440px, touch/keyboard, heading hierarchy.
-- [ ] không thêm filler.
+- [x] Component matrix rõ props/variants/usage, responsive 360–1440px, touch/keyboard, heading hierarchy.
+- [x] không thêm filler.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -40,7 +40,7 @@ Mobile web UI 390px header and slide-over accessible menu drawer for 'Lịch Vi�
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng UI `SCR-00` theo 2 ảnh mockup Desktop & Mobile Web đính kèm; sẵn sàng cho Developer triển khai `docs/design/screens/SCR-00-shell.md`, `docs/design/components.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng UI `SCR-00` theo 2 ảnh mockup `scr-00-shell-desktop.jpg` & `scr-00-shell-mobile.jpg`; **Reviewer Agent [`2831be57`] đã kiểm tra độc lập vòng 1/3 và trả kết quả `APPROVED`**, đạt 2/2 AC, `116/116` liên kết hợp lệ, 0 findings và 0 production code trước `G02`). *(Lưu ý chuyển tiếp `U10`: giữ đúng các anchor `#nguon-du-lieu`, `#van-hoa`, `#lien-he` trên `/gioi-thieu` như đã tham chiếu ở Footer.)*
 - **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U03` (`SCR-00`):**
   1. Giữ nguyên Design System `U02` ([design-system.md](../docs/design/design-system.md)).
   2. **Logo thống nhất:** Tờ lịch kết hợp trăng khuyết trên cả Desktop và Mobile.
