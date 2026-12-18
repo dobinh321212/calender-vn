@@ -1,0 +1,34 @@
+{
+  "$schema": "./schemas/manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "activeVersion": "v2026.1",
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "versions": [
+    {
+      "version": "v2026.1",
+      "schemaVersion": "1.0.0",
+      "engineCompatibility": ">=1.0.0 <2.0.0",
+      "status": "published",
+      "checksum": "sha256:a7fefb2e88bb734dba9c760112beb6a9ee7b4b155c5742d3257b41e901e10da8",
+      "files": {
+        "cultural-rules.json": "sha256:c1dfa555559e2d282ce9c85183f920645eb51376f8f8e680b867f3e390edcf94",
+        "holiday-rules.json": "sha256:71163a387215e178d9e319575d5a30fe9bdeb89df9dfbd57b088ff681e11527e",
+        "overrides/2026.json": "sha256:941d640f89473b461310a84c3800c92fe8022094856df87b7e99f48e98974d4a",
+        "sources.json": "sha256:215859b3b078fc2bb2f2a161d0e51ab95bc371bbb6787ac4bd9bca489789b1ab"
+      },
+      "supportedSolarRange": {
+        "minSolarYear": 1901,
+        "maxSolarYear": 2100
+      },
+      "verifiedSolarRange": null,
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "changelog": "Khởi tạo bộ dữ liệu nguồn MVP v2026.1 theo BLLĐ 2019 (45/2019/QH14), Thông báo 9441/TB-BNV (lịch nghỉ 2026), Mùng 1/Rằm âm lịch, 18 mốc kỷ niệm/truyền thống chọn lọc (ADR-014) và cấu hình FR-07 mặc định unavailable chờ gate C07–C09 (ADR-008/ADR-016).",
+      "sourceIds": [
+        "src-vn-bnv-2026-9441",
+        "src-vn-editorial-commemorations",
+        "src-vn-historical-labor-laws",
+        "src-vn-labor-code-2019"
+      ]
+    }
+  ]
+}

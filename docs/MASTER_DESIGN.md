@@ -4,7 +4,7 @@
 **Tên tạm thời:** Lịch Việt (Lich Viet)  
 **Phiên bản tài liệu:** 1.2 — Next.js Full-stack + TypeScript + MySQL  
 **Ngày lập:** 16/12/2026; **cập nhật:** 18/12/2026  
-**Trạng thái:** Kiến trúc Next.js Full-stack + TypeScript + MySQL, Chế độ DB (`S08`), System Design (`S15`) và UI/UX Design (`U13`) đã được Chủ dự án phê duyệt; đang triển khai Phase G (`G01` Test Plan → Design Gate `G02`) trước khi khởi tạo code (`F01`)  
+**Trạng thái:** **Design Gate `G02` đã được Chủ dự án phê duyệt ngày `2026-12-18`** (hoàn tất `34/34` task thiết kế `A01`–`G02`: Next.js Full-stack + TypeScript strict + MySQL 8.x/Prisma Chế độ B, System Design `S15`, UI/UX Design `U13`, Test Plan `G01`, Design Gate `G02`); sẵn sàng khởi chạy **Phase F (`F01`–`F04`)**  
 **Đối tượng đọc:** Product Owner, System Designer, UI/UX Designer, Developer, QA, AI Coding Agent  
 **Ngôn ngữ sản phẩm:** Tiếng Việt | **Phạm vi nền tảng hiện tại:** Web responsive
 
@@ -1238,7 +1238,7 @@ Design tasks là công việc hiện tại. Dev tasks là backlog có điều ki
 | ADR-012 | Chính sách SEO chọn lọc 6 tầng & `/sitemap.xml` Sitemap Index | Đã duyệt tại `A01`, `A04` & `S15` |
 | ADR-013 | Hosting VPS + Docker + Nginx, Docker-first, bảo vệ Staging Edge Auth + `noindex` | Định hướng & Staging đã duyệt (`A04`/`S15`); domain/budget chốt tại `R01`/`R05` |
 | ADR-014 | Nguồn BLLĐ 2019 + `HolidayOverride` `chinhphu.vn`, `monthly-observance`, `annotate-swap`, `15–25` mốc văn hóa | Đã duyệt chính sách tại `S15`; chốt danh mục chi tiết tại `F03` |
-| ADR-015 | Tên sản phẩm **Lịch Việt**; `SITE_URL` env | Đã chốt tên `Lịch Việt` (`A01`); domain & logo chốt tại `U02`/`R01` |
+| ADR-015 | Tên sản phẩm **Lịch Việt**, logo `AST-BRAND-01` & `SITE_URL` env | Đã chốt tên `Lịch Việt` (`A01`) & logo `AST-BRAND-01` (`U02`/`U13`); domain `SITE_URL` chốt tại `R01` |
 | ADR-016 | Chính sách phát hành & thiếu dữ liệu `FR-07` (Phương án A + `unavailable` khi thiếu xác minh) | Đã duyệt tại `A04` & `S15` |
 | ADR-DB-001 | MySQL 8.x + Prisma cho 7 bảng `DATA-REF`; nguồn JSON `apps/web/data/calendar/`; `lichviet_ro`/`lichviet_migrator` | Đã duyệt Chế độ B (`S08`) & thiết kế vật lý (`S15`); pin version tại `F01` |
 | ADR-API-001 | OpenAPI 3.0.3, `/api/v1` same-origin (`P0`), Rate limit 2 tầng, `/healthz` `degraded`/`503` | Đã duyệt tại `S15` |

@@ -1,0 +1,95 @@
+name: CI Quality & Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, Format, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      TZ: UTC
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Guard against committed .env files and unsafe NEXT_PUBLIC_ secret names
+        shell: bash
+        run: |
+          set -euo pipefail
+          tracked_env=$(git ls-files -- '.env' '.env.*' ':!.env.example')
+          if [ -n "$tracked_env" ]; then
+            echo "ERROR: Tracked environment secret file(s) detected:"
+            echo "$tracked_env"
+            exit 1
+          fi
+
+          if grep -E '^NEXT_PUBLIC_.*(SECRET|PASSWORD|PASSWD|TOKEN|PRIVATE|DATABASE|DB_URL|CREDENTIAL|API_KEY|AUTH_KEY|SIGNING_KEY|PASSPHRASE)' .env.example; then
+            echo "ERROR: Unsafe NEXT_PUBLIC_ secret variable name found in .env.example."
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Prisma CLI readiness
+        run: pnpm --filter @lich-viet/web exec prisma --version
+
+      - name: Validate versioned calendar data & JSON Schemas (Draft 2020-12)
+        run: pnpm calendar:validate
+
+      - name: Run ESLint & Architecture Boundary checks
+        run: pnpm lint
+
+      - name: Run Prettier format check
+        run: pnpm format:check
+
+      - name: Run TypeScript strict typecheck
+        run: pnpm typecheck
+
+      - name: Run unit tests and generate baseline coverage (TZ=UTC)
+        run: pnpm test:coverage
+
+      - name: Verify Calendar Engine timezone invariance (TZ=Asia/Ho_Chi_Minh)
+        env:
+          TZ: Asia/Ho_Chi_Minh
+        run: pnpm --filter @lich-viet/calendar-engine test
+
+      - name: Run production build
+        env:
+          NODE_ENV: production
+        run: pnpm build
+
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-reports
+          path: |
+            packages/calendar-engine/coverage
+            apps/web/coverage
+          retention-days: 14
+          if-no-files-found: warn

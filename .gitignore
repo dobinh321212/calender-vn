@@ -1,0 +1,42 @@
+# Environment files (NEVER commit secrets)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+.pnpm-store/
+**/.pnpm-store/
+
+# Build & TypeScript outputs (incl. Next.js 16 auto-generated files)
+.next/
+**/.next/
+apps/web/AGENTS.md
+apps/web/next-env.d.ts
+apps/web/cache/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Test & coverage outputs
+coverage/
+**/coverage/
+playwright-report/
+**/playwright-report/
+test-results/
+**/test-results/
+
+# Logs & OS metadata
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

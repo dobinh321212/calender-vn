@@ -2,7 +2,7 @@
 
 - **Ngày lập:** `2026-12-18`
 - **Mục tiêu Phase G:** Hoàn thiện Kế hoạch Kiểm thử Tổng thể & Ma trận Truy vết Nghiệm thu (`G01`), đối chiếu 100% Design Gate Checklist (`MASTER_DESIGN.md` §23), chốt phạm vi / nhánh DB / ADR / `Blocked & Deferred Register`, và trình Chủ dự án phê duyệt Design Gate `G02` trước khi viết production code (`F01`+).
-- **Trạng thái Phase G:** **`IN_REVIEW` (`G01` đã `DONE` sau kiểm định độc lập Reviewer `3d22a429`; `G02` đã đạt Reviewer Agent `d8ca24c8` `APPROVED` kỹ thuật vòng 1/3 và đang chờ Chủ dự án phê duyệt tường minh Design Gate `G02` — `BLK-G02-01`..`04`).**
+- **Trạng thái Phase G:** **`DONE` (`2/2` task `G01`–`G02` đã hoàn tất; Reviewer Agent `d8ca24c8` xác nhận `APPROVED` kỹ thuật và Chủ dự án đã chính thức phê duyệt Design Gate `G02` ngày `2026-12-18`, mở khóa Phase F: `F01`–`F04`).**
 - **Ràng buộc Pre-`G02`:** **0** source code production (`apps/`, `packages/`), **0** `prisma/schema.prisma`, **0** `Dockerfile`, **0** `docker-compose.yml`, **0** `package.json`, **0** `.env` và **0** database thật được tạo. Không khởi chạy `F01` cho tới khi `G02` được Chủ dự án phê duyệt chính thức.
 
 ---
@@ -12,7 +12,7 @@
 | Task ID | Tiêu đề | Trạng thái | Reviewer Agent & Gate | Tài liệu Đầu ra Chính |
 |---|---|---|---|---|
 | `G01` | Thiết kế test plan và ma trận nghiệm thu | **`DONE`** | Reviewer `3d22a429` (`APPROVED` vòng 1/3, 0 findings; trình Chủ dự án duyệt kèm gói `G02` tại `BLK-G02-01`) | [docs/04-testing-and-release.md](../04-testing-and-release.md), [docs/test/traceability.md](../test/traceability.md), [TASK/G01... (done).md](../../TASK/G01%20Thi%E1%BA%BFt%20k%E1%BA%BF%20test%20plan%20v%C3%A0%20ma%20tr%E1%BA%ADn%20nghi%E1%BB%87m%20thu%20%28done%29.md) |
-| `G02` | Design Gate – phê duyệt trước code *(Exit Gate toàn bộ Giai đoạn Thiết kế)* | **`IN_REVIEW`** *(Chờ Chủ dự án duyệt)* | Reviewer `d8ca24c8` (`APPROVED` kỹ thuật 1/3, `273/273` links hợp lệ, `0` code/DB trước `G02`); đang chờ **Chủ dự án phê duyệt `BLK-G02-01`..`04`** | [docs/reviews/design-gate.md](./design-gate.md), [docs/project/decision-log.md](../project/decision-log.md), [docs/reviews/phase-G-summary.md](./phase-G-summary.md), [TASK/G02...md](../../TASK/G02%20Design%20Gate%20%E2%80%93%20ph%C3%AA%20duy%E1%BB%87t%20tr%C6%B0%E1%BB%9Bc%20code.md) |
+| `G02` | Design Gate – phê duyệt trước code *(Exit Gate toàn bộ Giai đoạn Thiết kế)* | **`DONE`** | **Chủ dự án phê duyệt Design Gate `G02` (`BLK-G02-01`..`04`, 2026-12-18)** + Reviewer `d8ca24c8` (`APPROVED` 1/3, `273/273` links hợp lệ) | [docs/reviews/design-gate.md](./design-gate.md), [docs/project/decision-log.md](../project/decision-log.md), [docs/reviews/phase-G-summary.md](./phase-G-summary.md), [TASK/G02... (done).md](../../TASK/G02%20Design%20Gate%20%E2%80%93%20ph%C3%AA%20duy%E1%BB%87t%20tr%C6%B0%E1%BB%9Bc%20code%20%28done%29.md) |
 
 ---
 
@@ -30,16 +30,13 @@
 
 ---
 
-## 3. Các Điểm `Blocking` Cần Chủ Dự Án Phê duyệt để Đóng Phase G (`G02`) & Mở khóa Phase F (`F01`–`F04`)
+## 3. Kết quả Phê duyệt Design Gate `G02` của Chủ Dự Án (`2026-12-18`)
 
-Chi tiết đầy đủ xem tại [docs/reviews/design-gate.md §5](./design-gate.md#5-danh-sách-blocking-tại-design-gate-g02--blocked--deferred-register):
+Chi tiết đầy đủ xem tại [docs/reviews/design-gate.md §5 & §7](./design-gate.md):
 
-1. **`BLK-G02-01`:** Phê duyệt Test Plan & Ma trận Nghiệm thu (`G01`: [04-testing-and-release.md](../04-testing-and-release.md), [test/traceability.md](../test/traceability.md)) cùng 8 Quality Gates (`C03`–`C09`, `C12`, `Q01`–`Q09`, `R03`, `R05`).
-2. **`BLK-G02-02`:** Xác nhận cuối cùng **`Accepted Scope`** (`P0`, `P0*` `FR-07`, Out-of-scope `P1`–`P3`) và **Nhánh triển khai DB MVP (`ADR-DB-001` Chế độ B — 7 bảng `DATA-REF` trên MySQL 8.x + Prisma Docker-first trong `F01`/`F03`, 7 bảng `P1`/`P2` giữ ở future)**.
-3. **`BLK-G02-03`:** Xác nhận **`Blocked / Deferred Register`** (`DEF-G02-01`..`08`: pin version `F01`/`C01`, danh mục lễ & 2 schemas `F03`, kiểm chứng độc lập & `verifiedSolarRange` `C03`–`C05`/`Q01`, cổng `FR-07` `C07`–`C09`, đồng bộ minor notes `DEF-U13-03`/`DEF-S15-06`, email hỗ trợ `TBD-09`, domain `SITE_URL` & VPS/ngân sách `R01`/`R05`, Playwright/axe-core/Perf `Q05`–`Q08`).
-4. **`BLK-G02-04`:** Cấp lệnh phê duyệt chính thức **Design Gate `G02`** mở khóa **Phase F (`F01`–`F04`)** (vẫn bảo toàn các Gate kiểm soát phía sau: `C12`/`Q01`, `Q09`, `R01`, `R03`, `R05`).
+1. **`BLK-G02-01` (`Approved`):** Phê duyệt Test Plan & Ma trận Nghiệm thu (`G01`: [04-testing-and-release.md](../04-testing-and-release.md), [test/traceability.md](../test/traceability.md)) cùng 8 Quality Gates (`C03`–`C09`, `C12`, `Q01`–`Q09`, `R03`, `R05`).
+2. **`BLK-G02-02` (`Approved`):** Xác nhận cuối cùng **`Accepted Scope`** (`P0`, `P0*` `FR-07`, Out-of-scope `P1`–`P3`) và **Nhánh triển khai DB MVP (`ADR-DB-001` Chế độ B — 7 bảng `DATA-REF` trên MySQL 8.x + Prisma Docker-first trong `F01`/`F03`, 7 bảng `P1`/`P2` giữ ở future)**.
+3. **`BLK-G02-03` (`Approved`):** Xác nhận **`Blocked / Deferred Register`** (`DEF-G02-01`..`08`).
+4. **`BLK-G02-04` (`Approved`):** Cấp lệnh phê duyệt chính thức **Design Gate `G02`**, mở khóa **Phase F (`F01`–`F04`)** (vẫn bảo toàn các Gate kiểm soát phía sau: `C12`/`Q01`, `Q09`, `R01`, `R03`, `R05`).
 
-> **Bước tiếp theo theo quy trình ([workflow.md](../project/workflow.md)):**
-> 1. **Reviewer Agent** kiểm định kỹ thuật độc lập toàn bộ hồ sơ `G02` (`design-gate.md`, `decision-log.md`, `phase-G-summary.md`, `TASK/G02...md`) và kiểm tra ranh giới Pre-`G02`.
-> 2. Sau khi Reviewer trả `APPROVED`, Coordinator trình **Chủ dự án phê duyệt tường minh `BLK-G02-01`..`04`**.
-> 3. Chỉ sau khi có lệnh phê duyệt chính thức của Chủ dự án, Coordinator mới chuyển `G02` → `DONE`, đóng Phase G và khởi chạy **`F01` — Khởi tạo repository và workspace**.
+> **Kết thúc Giai đoạn Thiết kế (`Phase A + S + U + G = 34/34 DONE`):** Toàn bộ Phase G đã hoàn tất (`G02 Design Gate – phê duyệt trước code (done).md`). Bước tiếp theo: khởi chạy **Phase F (`F01` — Khởi tạo repository và workspace Docker-first)**.

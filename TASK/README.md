@@ -42,5 +42,10 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [U12 Tạo prototype tương tác UI-UX (done).md](./U12%20T%E1%BA%A1o%20prototype%20t%C6%B0%C6%A1ng%20t%C3%A1c%20UI-UX%20(done).md)
   - [U13 Review chất lượng mockup và duyệt UI-UX (done).md](./U13%20Review%20ch%E1%BA%A5t%20l%C6%B0%E1%BB%A3ng%20mockup%20v%C3%A0%20duy%E1%BB%87t%20UI-UX%20(done).md)
   - [G01 Thiết kế test plan và ma trận nghiệm thu (done).md](./G01%20Thi%E1%BA%BFt%20k%E1%BA%BF%20test%20plan%20v%C3%A0%20ma%20tr%E1%BA%ADn%20nghi%E1%BB%87m%20thu%20(done).md)
-- `inprogress`: [G02 Design Gate – phê duyệt trước code.md](./G02%20Design%20Gate%20%E2%80%93%20ph%C3%AA%20duy%E1%BB%87t%20tr%C6%B0%E1%BB%9Bc%20code.md) (`IN_REVIEW` — Reviewer `d8ca24c8` `APPROVED` kỹ thuật; chờ Chủ dự án phê duyệt Design Gate `G02`)
-- `open`: `F01` – `X11` (57 task còn lại)
+  - [G02 Design Gate – phê duyệt trước code (done).md](./G02%20Design%20Gate%20%E2%80%93%20ph%C3%AA%20duy%E1%BB%87t%20tr%C6%B0%E1%BB%9Bc%20code%20(done).md)
+  - [F01 Khởi tạo repository và workspace (done).md](./F01%20Kh%E1%BB%9Fi%20t%E1%BA%A1o%20repository%20v%C3%A0%20workspace%20(done).md)
+  - [F02 Thiết lập code quality và test infrastructure (done).md](./F02%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20code%20quality%20v%C3%A0%20test%20infrastructure%20(done).md)
+  - [F03 Thiết lập schema và dữ liệu nguồn MVP (done).md](./F03%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20schema%20v%C3%A0%20d%E1%BB%AF%20li%E1%BB%87u%20ngu%E1%BB%93n%20MVP%20(done).md)
+  - [F04 Thiết lập môi trường và rule AI triển khai (done).md](./F04%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20m%C3%B4i%20tr%C6%B0%E1%BB%9Dng%20v%C3%A0%20rule%20AI%20tri%E1%BB%83n%20khai%20(done).md)
+- `inprogress`: *(Chưa có — hoàn tất Phase F `4/4`, sẵn sàng khởi chạy `C01`)*
+- `open`: `C01` – `X11` (53 task còn lại)

@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum RuleLifecycleStatus {
+  draft
+  published
+  retired
+}
+
+enum RuleSourceType {
+  legal_statute          @map("legal-statute")
+  gov_announcement       @map("gov-announcement")
+  astronomical_ephemeris @map("astronomical-ephemeris")
+  editorial_reference    @map("editorial-reference")
+}
+
+enum HolidayRuleBasis {
+  solar
+  lunar
+}
+
+enum HolidayRecurrence {
+  annual
+  lunar_monthly @map("lunar-monthly")
+}
+
+enum HolidayCategory {
+  public_holiday @map("public-holiday")
+  commemoration
+  tradition
+}
+
+enum LeapMonthPolicy {
+  regular_only @map("regular-only")
+  leap_only    @map("leap-only")
+  both
+}
+
+enum HolidaySignificance {
+  major
+  standard
+  monthly_observance @map("monthly-observance")
+}
+
+enum HolidayOverrideType {
+  add_day_off   @map("add-day-off")
+  replace_rule  @map("replace-rule")
+  cancel
+  annotate_swap @map("annotate-swap")
+}
+
+enum OfficialDayOffScope {
+  all
+  public_sector   @map("public-sector")
+  note_enterprise @map("note-enterprise")
+}
+
+enum CalendarRuleSetType {
+  cultural_bundle  @map("cultural-bundle")
+  can_chi          @map("can-chi")
+  solar_term       @map("solar-term")
+  auspicious_hours @map("auspicious-hours")
+}
+
+model RuleVersion {
+  id                   BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  version              String              @unique(map: "uq_rule_versions_version") @db.VarChar(64)
+  schemaVersion        String              @map("schema_version") @db.VarChar(32)
+  engineCompatibility  String              @map("engine_compatibility") @db.VarChar(64)
+  status               RuleLifecycleStatus @default(draft)
+  checksumSha256       String              @map("checksum_sha256") @db.Char(71)
+  filesManifestJson    Json                @map("files_manifest_json")
+  minSolarYear         Int                 @map("min_solar_year") @db.UnsignedSmallInt
+  maxSolarYear         Int                 @map("max_solar_year") @db.UnsignedSmallInt
+  verifiedMinSolarYear Int?                @map("verified_min_solar_year") @db.UnsignedSmallInt
+  verifiedMaxSolarYear Int?                @map("verified_max_solar_year") @db.UnsignedSmallInt
+  changelog            String              @db.Text
+  publishedAt          DateTime?           @map("published_at") @db.DateTime(3)
+  retiredAt            DateTime?           @map("retired_at") @db.DateTime(3)
+  createdAt            DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+
+  versionSources       RuleVersionSource[]
+  holidayRules         HolidayRule[]
+  holidayOverrides     HolidayOverride[]
+  calendarRuleSets     CalendarRuleSet[]
+  activePointer        ActiveRuleVersion?  @relation("ActiveRuleVersionCurrent")
+  previousOfActive     ActiveRuleVersion[] @relation("ActiveRuleVersionPrevious")
+
+  @@index([status, publishedAt], map: "idx_rule_versions_status_published")
+  @@map("rule_versions")
+}
+
+model RuleSource {
+  id           BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  sourceKey    String              @unique(map: "uq_rule_sources_key") @map("source_key") @db.VarChar(96)
+  title        String              @db.VarChar(255)
+  publisher    String              @db.VarChar(191)
+  sourceType   RuleSourceType      @map("source_type")
+  version      String              @db.VarChar(64)
+  license      String              @db.VarChar(191)
+  referenceUrl String?             @map("reference_url") @db.VarChar(512)
+  accessedOn   DateTime            @map("accessed_on") @db.Date
+  reviewedOn   DateTime?           @map("reviewed_on") @db.Date
+  reviewedBy   String?             @map("reviewed_by") @db.VarChar(128)
+  status       RuleLifecycleStatus @default(draft)
+  createdAt    DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt    DateTime            @updatedAt @map("updated_at") @db.DateTime(3)
+
+  versionSources   RuleVersionSource[]
+  primaryOverrides HolidayOverride[]
+
+  @@index([status, sourceType], map: "idx_rule_sources_status_type")
+  @@map("rule_sources")
+}
+
+model RuleVersionSource {
+  ruleVersionId BigInt  @map("rule_version_id") @db.UnsignedBigInt
+  ruleSourceId  BigInt  @map("rule_source_id") @db.UnsignedBigInt
+  isPrimary     Boolean @default(false) @map("is_primary")
+
+  ruleVersion RuleVersion @relation(fields: [ruleVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_rvs_version")
+  ruleSource  RuleSource  @relation(fields: [ruleSourceId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_rvs_source")
+
+  @@id([ruleVersionId, ruleSourceId])
+  @@index([ruleSourceId], map: "idx_rvs_source_id")
+  @@map("rule_version_sources")
+}
+
+model HolidayRule {
+  id                BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  ruleVersionId     BigInt              @map("rule_version_id") @db.UnsignedBigInt
+  ruleKey           String              @map("rule_key") @db.VarChar(96)
+  title             String              @db.VarChar(191)
+  shortNote         String?             @map("short_note") @db.VarChar(512)
+  basis             HolidayRuleBasis
+  recurrence        HolidayRecurrence   @default(annual)
+  month             Int?                @db.UnsignedTinyInt
+  day               Int                 @db.UnsignedTinyInt
+  category          HolidayCategory
+  leapMonthPolicy   LeapMonthPolicy     @default(regular_only) @map("leap_month_policy")
+  significance      HolidaySignificance @default(standard)
+  isOfficialDayOff  Boolean             @default(false) @map("is_official_day_off")
+  effectiveFromYear Int?                @map("effective_from_year") @db.UnsignedSmallInt
+  effectiveToYear   Int?                @map("effective_to_year") @db.UnsignedSmallInt
+  sourceKeysJson    Json                @map("source_keys_json")
+  status            RuleLifecycleStatus @default(draft)
+  createdAt         DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+
+  ruleVersion RuleVersion @relation(fields: [ruleVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_hr_version")
+
+  @@unique([ruleVersionId, ruleKey], map: "uq_holiday_rules_ver_key")
+  @@index([ruleVersionId, status], map: "idx_holiday_rules_ver_status")
+  @@map("holiday_rules")
+}
+
+model HolidayOverride {
+  id               BigInt               @id @default(autoincrement()) @db.UnsignedBigInt
+  ruleVersionId    BigInt               @map("rule_version_id") @db.UnsignedBigInt
+  primarySourceId  BigInt               @map("primary_source_id") @db.UnsignedBigInt
+  overrideKey      String               @map("override_key") @db.VarChar(96)
+  targetYear       Int                  @map("target_year") @db.UnsignedSmallInt
+  overrideType     HolidayOverrideType  @map("override_type")
+  targetRuleKey    String?              @map("target_rule_key") @db.VarChar(96)
+  title            String               @db.VarChar(191)
+  solarDate        DateTime             @map("solar_date") @db.Date
+  category         HolidayCategory      @default(public_holiday)
+  significance     HolidaySignificance  @default(major)
+  isOfficialDayOff Boolean              @default(false) @map("is_official_day_off")
+  appliesTo        OfficialDayOffScope? @map("applies_to")
+  announcementRef  String               @map("announcement_ref") @db.VarChar(128)
+  sourceKeysJson   Json                 @map("source_keys_json")
+  status           RuleLifecycleStatus  @default(draft)
+  createdAt        DateTime             @default(now()) @map("created_at") @db.DateTime(3)
+
+  ruleVersion   RuleVersion @relation(fields: [ruleVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ho_version")
+  primarySource RuleSource  @relation(fields: [primarySourceId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ho_primary_source")
+
+  @@unique([ruleVersionId, overrideKey], map: "uq_holiday_overrides_ver_key")
+  @@index([ruleVersionId, targetYear, status], map: "idx_holiday_overrides_ver_year_status")
+  @@index([ruleVersionId, solarDate], map: "idx_holiday_overrides_ver_date")
+  @@index([primarySourceId], map: "idx_holiday_overrides_source")
+  @@map("holiday_overrides")
+}
+
+model CalendarRuleSet {
+  id             BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  ruleVersionId  BigInt              @map("rule_version_id") @db.UnsignedBigInt
+  ruleType       CalendarRuleSetType @default(cultural_bundle) @map("rule_type")
+  status         RuleLifecycleStatus @default(draft)
+  payloadJson    Json                @map("payload_json")
+  checksumSha256 String              @map("checksum_sha256") @db.Char(71)
+  sourceKeysJson Json                @map("source_keys_json")
+  createdAt      DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+
+  ruleVersion RuleVersion @relation(fields: [ruleVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_crs_version")
+
+  @@unique([ruleVersionId, ruleType], map: "uq_calendar_rule_sets_ver_type")
+  @@map("calendar_rule_sets")
+}
+
+model ActiveRuleVersion {
+  singletonKey      Int      @id @default(1) @map("singleton_key") @db.UnsignedTinyInt
+  ruleVersionId     BigInt   @unique(map: "uq_active_rule_version_rv") @map("rule_version_id") @db.UnsignedBigInt
+  previousVersionId BigInt?  @map("previous_version_id") @db.UnsignedBigInt
+  activatedAt       DateTime @default(now()) @map("activated_at") @db.DateTime(3)
+  activatedBy       String   @map("activated_by") @db.VarChar(128)
+
+  ruleVersion     RuleVersion  @relation("ActiveRuleVersionCurrent", fields: [ruleVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_arv_active")
+  previousVersion RuleVersion? @relation("ActiveRuleVersionPrevious", fields: [previousVersionId], references: [id], onDelete: SetNull, onUpdate: Restrict, map: "fk_arv_previous")
+
+  @@index([previousVersionId], map: "idx_arv_prev_version")
+  @@map("active_rule_version")
+}

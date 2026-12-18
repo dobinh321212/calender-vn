@@ -1,0 +1,65 @@
+{
+  "$schema": "../schemas/sources.schema.json",
+  "rulesVersion": "v2026.1",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18",
+  "description": "Danh mục nguồn dữ liệu pháp lý, thông báo Nhà nước và biên tập chuẩn hóa cho phiên bản v2026.1.",
+  "sources": [
+    {
+      "id": "src-vn-bnv-2026-9441",
+      "sourceKey": "src-vn-bnv-2026-9441",
+      "title": "Thông báo lịch nghỉ Tết Âm lịch và Quốc khánh năm 2026 đối với cán bộ, công chức, viên chức và người lao động",
+      "publisher": "Bộ Nội vụ (thừa ủy quyền Thủ tướng Chính phủ)",
+      "sourceType": "gov-announcement",
+      "version": "9441/TB-BNV",
+      "license": "Thông báo hành chính công khai của cơ quan Nhà nước CHXHCN Việt Nam",
+      "referenceUrl": "https://chinhphu.vn",
+      "accessedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
+      "reviewedBy": "Design Gate G02 / F03",
+      "status": "published"
+    },
+    {
+      "id": "src-vn-editorial-commemorations",
+      "sourceKey": "src-vn-editorial-commemorations",
+      "title": "Danh mục ngày kỷ niệm và ngày truyền thống phổ biến tại Việt Nam (Biên tập Lịch Việt)",
+      "publisher": "Nhóm biên tập dự án Lịch Việt",
+      "sourceType": "editorial-reference",
+      "version": "2026.1",
+      "license": "Nội dung tự biên tập thuộc dự án Lịch Việt (không sao chép bên thứ ba)",
+      "referenceUrl": "https://chinhphu.vn",
+      "accessedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
+      "reviewedBy": "Design Gate G02 / F03",
+      "status": "published"
+    },
+    {
+      "id": "src-vn-historical-labor-laws",
+      "sourceKey": "src-vn-historical-labor-laws",
+      "title": "Bộ luật Lao động 1994, Luật số 74/2006/QH11 (bổ sung Giỗ Tổ Hùng Vương từ 2007) và Bộ luật Lao động 2012",
+      "publisher": "Quốc hội nước CHXHCN Việt Nam",
+      "sourceType": "legal-statute",
+      "version": "74/2006/QH11 & 10/2012/QH13",
+      "license": "Văn bản quy phạm pháp luật công khai (Điều 15 Luật Sở hữu trí tuệ VN)",
+      "referenceUrl": "https://vbpl.vn",
+      "accessedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
+      "reviewedBy": "Design Gate G02 / F03",
+      "status": "published"
+    },
+    {
+      "id": "src-vn-labor-code-2019",
+      "sourceKey": "src-vn-labor-code-2019",
+      "title": "Bộ luật Lao động năm 2019 (Điều 112 — Nghỉ lễ, tết)",
+      "publisher": "Quốc hội nước CHXHCN Việt Nam",
+      "sourceType": "legal-statute",
+      "version": "45/2019/QH14",
+      "license": "Văn bản quy phạm pháp luật công khai (Điều 15 Luật Sở hữu trí tuệ VN)",
+      "referenceUrl": "https://chinhphu.vn",
+      "accessedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
+      "reviewedBy": "Design Gate G02 / F03",
+      "status": "published"
+    }
+  ]
+}

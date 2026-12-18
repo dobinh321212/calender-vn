@@ -440,7 +440,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### G02 — Design Gate – phê duyệt trước code
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** S
+- **Status:** DONE | **Priority:** P0 | **Size:** S
 - **Depends on:** A04,S15,U13,G01
 - **Công việc:** Đối chiếu Design Gate checklist trong Master Design, ADR và thiết kế DB; chốt scope/range/nguồn/culture/tech/visuals; xác nhận DB chỉ future hoặc branch triển khai.
 - **Đầu ra:** docs/reviews/design-gate.md; docs/project/decision-log.md
@@ -454,7 +454,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### F01 — Khởi tạo repository và workspace
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** G02
 - **Công việc:** Thiết lập **Docker-first Development** (`Dockerfile`, `docker-compose.yml` với container `app` port 3000 + `mysql` port nội bộ 3306 + volume, `Makefile` để chạy `make up` / `docker compose up -d`, migration, test, build trong container); chọn version stable theo ADR, workspace Next.js/TS strict, pnpm, `.gitignore`, `.env.example`.
 - **Đầu ra:** Dockerfile; docker-compose.yml; Makefile; package.json; pnpm-workspace.yaml; lockfile; apps/web/; packages/calendar-engine/; README.md
@@ -462,7 +462,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### F02 — Thiết lập code quality và test infrastructure
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** F01
 - **Công việc:** Cấu hình lint, format, typecheck, unit/integration/E2E runner, coverage, CI build; kiểm tra boundaries package.
 - **Đầu ra:** eslint/prettier/tsconfig; test config; scripts; CI quality workflow
@@ -470,7 +470,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### F03 — Thiết lập schema và dữ liệu nguồn MVP
 
-- **Status:** TODO | **Priority:** P0 | **Size:** S
+- **Status:** DONE | **Priority:** P0 | **Size:** S
 - **Depends on:** F01,S07
 - **Công việc:** Tạo thư mục versioned JSON/TS/schema (`data/calendar/`), source registry, draft/published policy, validate 6 bước; triển khai nhánh MySQL + Prisma theo `ADR-DB-001` Chế độ B (schema 7 bảng `DATA-REF`, migrations, permissions `lichviet_ro`/`lichviet_migrator`, idempotent seed/import & publish/rollback CLI, integration test trong Docker).
 - **Đầu ra:** apps/web/prisma/; apps/web/data/calendar/; packages/calendar-engine/src/data/; schema validator; import/publish/rollback CLI; provenance manifest
@@ -478,7 +478,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### F04 — Thiết lập môi trường và rule AI triển khai
 
-- **Status:** TODO | **Priority:** P0 | **Size:** S
+- **Status:** DONE | **Priority:** P0 | **Size:** S
 - **Depends on:** F01,F02
 - **Công việc:** Cập nhật quy ước sau Design Gate, lệnh test thật, code boundaries, branch per task, ghi evidence, cách dùng /plan nếu hỗ trợ; bảo vệ credentials.
 - **Đầu ra:** AGENTS.md; docs/project/commands.md; docs/project/task-log.md

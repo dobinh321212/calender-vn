@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+build
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+.pnpm-store
+apps/web/next-env.d.ts
+*.tsbuildinfo
+docs/design/prototype
+contracts/openapi
+**/*.md

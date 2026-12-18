@@ -1,0 +1,47 @@
+{
+  "name": "@lich-viet/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "build": "prisma generate && NODE_ENV=production next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "postinstall": "if [ -f prisma/schema.prisma ]; then prisma generate; fi",
+    "prisma:generate": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "lint": "pnpm --dir ../.. exec eslint apps/web",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:db": "vitest run --config vitest.db.config.ts",
+    "test:e2e": "playwright test",
+    "migrate": "prisma migrate deploy",
+    "db:setup-roles": "tsx scripts/setup-db-roles.ts",
+    "calendar:validate": "tsx scripts/validate-calendar-data.ts",
+    "calendar:import": "tsx scripts/import-calendar-data.ts",
+    "calendar:publish": "tsx scripts/publish-calendar-version.ts",
+    "calendar:rollback": "tsx scripts/rollback-calendar-version.ts",
+    "db:backup-drill": "tsx scripts/backup-restore-drill.ts"
+  },
+  "dependencies": {
+    "@lich-viet/calendar-engine": "workspace:*",
+    "@prisma/adapter-mariadb": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "lucide-react": "^0.511.0",
+    "next": "^16.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prisma": "^7.0.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.2"
+  }
+}

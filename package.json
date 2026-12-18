@@ -1,0 +1,51 @@
+{
+  "name": "lich-viet",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22.0.0 <23.0.0",
+    "pnpm": ">=10.0.0 <11.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lich-viet/web dev",
+    "build": "pnpm --filter @lich-viet/calendar-engine typecheck && pnpm --filter @lich-viet/web build",
+    "start": "pnpm --filter @lich-viet/web start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage",
+    "test:db": "pnpm --filter @lich-viet/web test:db",
+    "test:e2e": "pnpm --filter @lich-viet/web test:e2e",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm build",
+    "migrate": "pnpm --filter @lich-viet/web migrate",
+    "db:setup-roles": "pnpm --filter @lich-viet/web db:setup-roles",
+    "db:backup-drill": "pnpm --filter @lich-viet/web db:backup-drill",
+    "calendar:validate": "pnpm --filter @lich-viet/web calendar:validate",
+    "calendar:import": "pnpm --filter @lich-viet/web calendar:import",
+    "calendar:publish": "pnpm --filter @lich-viet/web calendar:publish",
+    "calendar:rollback": "pnpm --filter @lich-viet/web calendar:rollback"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.1.2",
+    "eslint": "^9.25.0",
+    "eslint-config-prettier": "^10.1.5",
+    "prettier": "^3.5.3",
+    "typescript-eslint": "^8.31.0",
+    "vitest": "^3.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/cultural-rules.schema.json",
+  "rulesVersion": "v2026.1",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18",
+  "description": "Cấu hình FR-07 mặc định unavailable cho cả 3 domain (can-chi, solar-terms, auspicious-hours) tới khi đạt gate kiểm chứng fixture độc lập C07–C09 theo ADR-008 & ADR-016.",
+  "status": "published",
+  "canChi": {
+    "domain": "can-chi",
+    "enabled": false,
+    "availability": "unavailable",
+    "conventionId": "vn-canchi-tet-lunar-v1",
+    "sourceIds": [],
+    "reason": "Chờ hoàn tất kiểm chứng fixture độc lập Can Chi tại C07 theo ADR-008 và ADR-016."
+  },
+  "solarTerm": {
+    "domain": "solar-terms",
+    "enabled": false,
+    "availability": "unavailable",
+    "astronomyProviderId": "astronomy-engine-2.1.19",
+    "sourceIds": [],
+    "reason": "Chờ hoàn tất kiểm chứng fixture độc lập 24 Tiết khí tại C08 theo ADR-008 và ADR-016."
+  },
+  "auspiciousHours": {
+    "domain": "auspicious-hours",
+    "enabled": false,
+    "availability": "unavailable",
+    "midnightConvention": "H1-civil-day",
+    "disclaimer": "Thông tin ngày tốt, giờ tốt dựa trên quan niệm văn hóa dân gian, chỉ mang tính tham khảo.",
+    "sourceIds": [],
+    "reason": "Chờ hoàn tất kiểm chứng fixture độc lập 12 Giờ Hoàng đạo/Hắc đạo tại C09 theo ADR-008 và ADR-016."
+  }
+}

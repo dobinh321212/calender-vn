@@ -1,0 +1,38 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Dependencies & build outputs
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+.next
+**/.next
+apps/web/AGENTS.md
+apps/web/next-env.d.ts
+apps/web/cache
+out
+dist
+coverage
+*.tsbuildinfo
+
+# Environment secrets (keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# Non-runtime design assets & test artifacts
+docs/design/assets
+docs/design/mockups
+docs/design/prototype
+playwright-report
+test-results
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+pnpm-debug.log*

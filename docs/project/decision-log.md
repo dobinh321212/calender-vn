@@ -1,8 +1,8 @@
 # Decision Log, Danh sách Câu hỏi Mở & Blockers — Lịch Việt
 
-- **Task ID:** `G02 (IN_REVIEW)` *(cập nhật hồ sơ trình duyệt Design Gate `G02` sau khi hoàn tất `33/33` task thiết kế `A01`–`G01` — tham chiếu đầy đủ tại [docs/adr/index.md](../adr/index.md) và [docs/reviews/design-gate.md](../reviews/design-gate.md))*
+- **Task ID:** `G02 (DONE)` *(Design Gate `G02` đã được Chủ dự án chính thức phê duyệt ngày `2026-12-18`, hoàn tất `34/34` task thiết kế `A01`–`G02` và mở khóa Phase F — tham chiếu đầy đủ tại [docs/adr/index.md](../adr/index.md) và [docs/reviews/design-gate.md](../reviews/design-gate.md))*
 - **Ngày cập nhật:** 2026-12-18
-- **Nguyên tắc:** Không tự mặc định `Accepted` cho các đề xuất (`Proposed`) hoặc câu hỏi mở (`TBD`). Chỉ các nội dung đã được Chủ dự án phê duyệt tường minh (tại Review `A01`, `MASTER_DESIGN.md` v1.2, Exit Gate `A04`, Gate `S08`, Exit Gate `S15`, và Exit Gate `U13`) mới ghi `Accepted`. Test Plan & Ma trận Nghiệm thu (`G01`, đã `DONE` sau kiểm định độc lập Reviewer `3d22a429`) được trình Chủ dự án phê duyệt cùng gói **Design Gate `G02` (`BLK-G02-01`..`04`)** trước khi khởi tạo bất kỳ mã nguồn hay database thật nào (`F01`+). Các gate kiểm chứng dữ liệu (`C03`–`C09`, `C12`, `Q01`) và hạ tầng phát hành (`Q09`, `R01`, `R03`, `R05`) vẫn giữ nguyên điều kiện nghiệm thu độc lập.
+- **Nguyên tắc:** Không tự mặc định `Accepted` cho các đề xuất (`Proposed`) hoặc câu hỏi mở (`TBD`). Chỉ các nội dung đã được Chủ dự án phê duyệt tường minh (tại Review `A01`, `MASTER_DESIGN.md` v1.2, Exit Gate `A04`, Gate `S08`, Exit Gate `S15`, Exit Gate `U13`, và **Design Gate `G02`**) mới ghi `Accepted`. Các gate kiểm chứng dữ liệu (`C03`–`C09`, `C12`, `Q01`) và hạ tầng phát hành (`Q09`, `R01`, `R03`, `R05`) vẫn giữ nguyên điều kiện nghiệm thu độc lập.
 - **Tài liệu liên quan:**
   - [MASTER_DESIGN.md](../MASTER_DESIGN.md) (v1.2, §18–§19, §23)
   - [00-product-brief.md](../00-product-brief.md) (`A01`)
@@ -116,9 +116,9 @@ Chủ dự án đã chính thức phê duyệt **Exit Gate `U13`** (hoàn tất 
 
 ---
 
-## 8. Tóm tắt Hồ sơ Trình Duyệt Design Gate `G02` (`IN_REVIEW` — Chờ Chủ dự án phê duyệt)
+## 8. Kết quả Phê duyệt Design Gate `G02` (`APPROVED` — `2026-12-18`, Mở khóa Phase F)
 
-Hồ sơ đầy đủ được tổng hợp tại [docs/reviews/design-gate.md](../reviews/design-gate.md) (đối chiếu `33/33` task thiết kế đã `DONE` từ `A01`–`G01`, `18/18` mục Design Gate Checklist [MASTER_DESIGN.md §23](../MASTER_DESIGN.md#23-design-gate-checklist) và `18/18` ADR). Tuyệt đối **chưa** khởi tạo code/DB trước khi Chủ dự án phê duyệt `G02`:
+Hồ sơ đầy đủ tại [docs/reviews/design-gate.md](../reviews/design-gate.md) đã qua kiểm định kỹ thuật độc lập của **Reviewer Agent (`d8ca24c8`)** (`APPROVED`, `273/273` links hợp lệ, `0` code/DB trước `G02`) và được **Chủ dự án chính thức phê duyệt ngày `2026-12-18`**, mở khóa **Phase F (`F01`–`F04`)**:
 
 ### 8.1 Xác nhận `Accepted Scope` & Nhánh Triển khai Database MVP
 - **MVP Core (`P0`):** `FR-01`–`FR-06`, `FR-12` (Light Mode), `SCR-00`–`SCR-07`, `/api/v1/calendar/*` same-origin (`10` paths OpenAPI 3.0.3 gồm `/healthz`), Next.js Full-stack (Modular Monolith) + TypeScript strict + Pure TS `packages/calendar-engine`, Docker-first, tuần Thứ Hai, `Asia/Ho_Chi_Minh` (`UTC+7`), cấm `month = 13`, dải mục tiêu `1901–2100` (chỉ công bố `verifiedSolarRange` đã kiểm chứng 3 lớp), SEO chọn lọc 6 tầng, Design System v1.0 (`Modern Vietnamese Calendar`, `Be Vietnam Pro` self-hosted, logo `AST-BRAND-01`).
@@ -126,14 +126,14 @@ Hồ sơ đầy đủ được tổng hợp tại [docs/reviews/design-gate.md](
 - **Nhánh Database MVP (`ADR-DB-001` — Chế độ B đã duyệt tại `S08`/`S15`):** Triển khai **MySQL 8.x + Prisma ORM cho 7 bảng `DATA-REF`** ngay trong nhánh `F01`/`F03` (Docker-first, `lichviet_ro` chỉ `SELECT` vs `lichviet_migrator`, nguồn JSON versioned `apps/web/data/calendar/` + fallback `RULE_REPO_MODE=file`, không lưu 73k ngày); **7 bảng `P1`/`P2` giữ nguyên ở thiết kế tương lai** (không tạo migration ở MVP).
 - **Out-of-Scope MVP (`P1`/`P2`/`P3` / `X01`–`X11`):** Việc nên làm/kiêng kỵ, xem ngày tốt, đếm ngược, văn khấn, phong tục mở rộng, Dark Mode/cỡ chữ, user/auth/CMS/reminder, Redis/queue, native mobile, public 3rd-party API, AI chatbot, todo/meeting/habit.
 
-### 8.2 Danh sách `Blocking` Cần Chủ Dự án Phê duyệt tại `G02` (`BLK-G02-01`..`04`)
+### 8.2 Kết quả Phê duyệt Các Hạng mục `Blocking` tại `G02` (`BLK-G02-01`..`04`)
 
-| Mã Blocker | Nội dung Cần Phê duyệt | Trạng thái |
+| Mã Blocker | Nội dung Đã Phê duyệt | Trạng thái |
 |---|---|---|
-| **`BLK-G02-01`** | Phê duyệt Test Plan & Ma trận Nghiệm thu (`G01`: [04-testing-and-release.md](../04-testing-and-release.md), [test/traceability.md](../test/traceability.md)) cùng 8 Quality Gates (`C03`–`C09`, `C12`, `Q01`–`Q09`, `R03`, `R05`). | `Pending PO Approval` |
-| **`BLK-G02-02`** | Xác nhận cuối cùng `Accepted Scope` & Nhánh triển khai DB MVP (**`ADR-DB-001` Chế độ B** — 7 bảng `DATA-REF` trên MySQL 8.x + Prisma Docker-first trong `F01`/`F03`; giữ 7 bảng `P1`/`P2` ở future). | `Pending Final Confirmation` |
-| **`BLK-G02-03`** | Xác nhận `Blocked / Deferred Register` (`DEF-G02-01`..`08`) ở §8.3. | `Pending PO Approval` |
-| **`BLK-G02-04`** | Cấp lệnh phê duyệt chính thức **Design Gate `G02`** để mở khóa **Phase F (`F01`–`F04`)** (khởi tạo repo, Docker local, Next.js + TS strict, Prisma schema/migration & seed — vẫn giữ nguyên các Gate phía sau `C12`/`Q01`, `Q09`, `R01`, `R03`, `R05`). | `Pending PO Approval` *(Chặn cứng `F01`+)* |
+| **`BLK-G02-01`** | Phê duyệt Test Plan & Ma trận Nghiệm thu (`G01`: [04-testing-and-release.md](../04-testing-and-release.md), [test/traceability.md](../test/traceability.md)) cùng 8 Quality Gates (`C03`–`C09`, `C12`, `Q01`–`Q09`, `R03`, `R05`). | **`Approved at G02` (`2026-12-18`)** |
+| **`BLK-G02-02`** | Xác nhận cuối cùng `Accepted Scope` & Nhánh triển khai DB MVP (**`ADR-DB-001` Chế độ B** — 7 bảng `DATA-REF` trên MySQL 8.x + Prisma Docker-first trong `F01`/`F03`; giữ 7 bảng `P1`/`P2` ở future). | **`Approved at G02` (`2026-12-18`)** |
+| **`BLK-G02-03`** | Xác nhận `Blocked / Deferred Register` (`DEF-G02-01`..`08`) ở §8.3. | **`Approved at G02` (`2026-12-18`)** |
+| **`BLK-G02-04`** | Cấp lệnh phê duyệt chính thức **Design Gate `G02`** mở khóa **Phase F (`F01`–`F04`)** (khởi tạo repo, Docker local, Next.js + TS strict, Prisma schema/migration & seed — vẫn giữ nguyên các Gate phía sau `C12`/`Q01`, `Q09`, `R01`, `R03`, `R05`). | **`Approved at G02` (`2026-12-18`)** |
 
 ### 8.3 Danh sách `Blocked / Deferred Register` Chuyển tiếp Sau `G02` (`DEF-G02-01`..`08`)
 
