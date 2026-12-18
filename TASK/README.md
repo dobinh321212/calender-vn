@@ -31,5 +31,6 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [U01 Thiết kế sitemap và user flows (done).md](./U01%20Thi%E1%BA%BFt%20k%E1%BA%BF%20sitemap%20v%C3%A0%20user%20flows%20(done).md)
   - [U02 Thiết kế nhận diện và design tokens (done).md](./U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens%20(done).md)
   - [U03 Thiết kế App Shell và component shared (done).md](./U03%20Thi%E1%BA%BFt%20k%E1%BA%BF%20App%20Shell%20v%C3%A0%20component%20shared%20(done).md)
-- `inprogress`: [U04 Thiết kế SCR-01 Trang chủ Hôm nay.md](./U04%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-01%20Trang%20ch%E1%BB%A7%20H%C3%B4m%20nay.md) (`IN_PROGRESS` — chờ Chủ dự án tạo/duyệt ảnh UI `SCR-01`)
-- `open`: `U05` – `X11` (68 task còn lại)
+  - [U04 Thiết kế SCR-01 Trang chủ Hôm nay (done).md](./U04%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-01%20Trang%20ch%E1%BB%A7%20H%C3%B4m%20nay%20(done).md)
+- `inprogress`: [U05 Thiết kế SCR-02 Lịch ngày.md](./U05%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-02%20L%E1%BB%8Bch%20ng%C3%A0y.md) (`IN_PROGRESS` — chờ Chủ dự án tạo/duyệt ảnh UI `SCR-02`)
+- `open`: `U06` – `X11` (67 task còn lại)

@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U03,S03,S04
 
@@ -41,4 +41,23 @@ Mobile web UI mockup 390px for 'Lịch Việt' Day Detail Page, vertical stack: 
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-02` theo 2 mockup Desktop & Mobile Web đính kèm; sẵn sàng cho Developer hoàn thiện `docs/design/screens/SCR-02-day.md`, `docs/design/mockups/SCR-02/README.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U05` (`SCR-02`):**
+  1. Tuân thủ Design System `U02` ([design-system.md](../docs/design/design-system.md)) và App Shell `U03` ([SCR-00-shell.md](../docs/design/screens/SCR-00-shell.md), [components.md](../docs/design/components.md)).
+  2. **Layout:** Desktop bố cục **2 cột**, Mobile bố cục **1 cột** (`360px`–`1440px+`, không tràn ngang trên Mobile Web).
+  3. **DateNavigator:** Hỗ trợ `Ngày trước`, `Ngày sau`, `Chọn ngày` (date picker) và `Hôm nay` (disabled đúng quy tắc tại biên dải năm `supportedSolarRange`).
+  4. **Dữ liệu cốt lõi & Sao chép liên kết:** Hiển thị rõ **ngày dương, ngày âm và tháng nhuận nếu có** (`isLeapMonth: boolean`, cấm `month = 13`); nút sao chép **canonical URL** của ngày đang xem (`/lich-ngay/YYYY-MM-DD`).
+  5. **Phân biệt ngày lễ & sự kiện:** Phân biệt rành mạch ngày lễ chính thức (`public-holiday` / `isOfficialDayOff`), kỷ niệm (`commemoration`), truyền thống (`tradition`), Mùng 1/Rằm (`monthly-observance`), và ngày hoán đổi (`annotate-swap`).
+  6. **Can Chi, Tiết khí & 12 Giờ Hoàng đạo (`ADR-016` + `H1`):**
+     - Can Chi và Tiết khí tuân thủ `ADR-016` (chỉ hiển thị khi `verified` kèm `sourceIds`, mặc định `unavailable`).
+     - Áp dụng **`H1` Civil-day Lookup với đủ `13` segments**, tách riêng giờ **Tý đầu ngày (`00:00–01:00`)** và **Tý cuối ngày (`23:00–24:00`)**.
+     - **Không** phân loại hoàng đạo/hắc đạo khi chưa xác minh; khi `unavailable`, hiển thị trạng thái phù hợp hoặc ẩn phần chưa xác minh theo `ADR-016`; khi `verified`, hiển thị nhãn trạng thái **bằng chữ** (không chỉ dựa vào màu sắc).
+     - Luôn có nguồn dữ liệu cụ thể (`sourceIds` / link `/gioi-thieu#nguon-du-lieu`, `/gioi-thieu#van-hoa`) và **disclaimer văn hóa dân gian**.
+  7. **Không hardcode & Hiệu chỉnh mockup AI:**
+     - **Không hardcode** ngày tháng hoặc dữ liệu từ mockup (`25/12/2026`, `Giáng sinh · Sự kiện`, `"Âm lịch – Ngày ... tháng ..."` chỉ là minh họa).
+     - **Khắc phục lỗi mockup Desktop AI:** Không tự đánh dấu menu **`Hôm nay`** ở Header là active (`aria-current="page"`) khi đang xem một ngày cố định khác ngày hôm nay theo `Asia/Ho_Chi_Minh`.
+     - **Footer:** Kế thừa đầy đủ component Footer của `U03` (logo/brand + 4 link thật + metadata `rulesVersion`/`verifiedSolarRange`).
+  8. **Ràng buộc Pre-G02:** Không triển khai production code trước `G02`.
+- **Mockup tham chiếu đã lưu & kiểm tra checksum:**
+  - Desktop (`1440px` ref): [docs/design/mockups/SCR-02/scr-02-day-desktop.jpg](../docs/design/mockups/SCR-02/scr-02-day-desktop.jpg) (`719×778 px`, `101,376` / `99K`, `sha256: 5be21da689a9fc94c57a0c4cd7429080c9bc34441de1fe611a7c5ce162108064`)
+  - Mobile (`390px` ref): [docs/design/mockups/SCR-02/scr-02-day-mobile.jpg](../docs/design/mockups/SCR-02/scr-02-day-mobile.jpg) (`513×761 px`, `sha256: 89ee09f05c110991e4feec9e8a38882cbad512297af4d6f64cfd1368bd36cdc6`)

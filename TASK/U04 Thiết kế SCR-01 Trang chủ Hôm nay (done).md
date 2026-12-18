@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U03,S13
 
@@ -16,8 +16,8 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Ngày âm/dương nổi bật, đúng thứ tự đọc, flow chọn ngày/CTA, 360/390/768/1024/1440 không tràn.
-- [ ] mock data ghi rõ minh họa.
+- [x] Ngày âm/dương nổi bật, đúng thứ tự đọc, flow chọn ngày/CTA, 360/390/768/1024/1440 không tràn.
+- [x] mock data ghi rõ minh họa.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -40,7 +40,7 @@ Mobile web UI mockup 390px for 'Lịch Việt' Home Page (Hôm nay), single-colu
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-01` theo 2 mockup Desktop & Mobile đính kèm; sẵn sàng cho Developer hoàn thiện `docs/design/screens/SCR-01-home.md`, `docs/design/mockups/SCR-01/README.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-01` theo 2 mockup Desktop & Mobile đính kèm; **Reviewer Agent [`4efbe62b`] đã kiểm tra độc lập vòng 2/3 và trả kết quả `APPROVED`** sau khi Developer đồng bộ `MonthGrid.weeks`, `cell.isCurrentMonth`, `HolidayOccurrence.title`, `{YYYY}/{MM}` zero-pad và bổ sung đủ 8 hiệu chỉnh mockup AI; `130/130` liên kết hợp lệ, 0 findings, 0 code/DB trước `G02`).
 - **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U04` (`SCR-01`):**
   1. Giữ nguyên Design System `U02` ([design-system.md](../docs/design/design-system.md)) và App Shell `U03` ([SCR-00-shell.md](../docs/design/screens/SCR-00-shell.md), [components.md](../docs/design/components.md)).
   2. **Layout:** Desktop bố cục **2 cột**, Mobile bố cục **1 cột** (`360px`–`1440px+`, không tràn ngang).

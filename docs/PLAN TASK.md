@@ -346,7 +346,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U04 — Thiết kế SCR-01 Trang chủ Hôm nay
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S13
 - **Công việc:** Wireframe + high-fidelity desktop/mobile: hero ngày dương/âm, thứ, nguồn, tháng rút gọn, navigation, lễ; nội dung cập nhật lúc đổi ngày; trạng thái unavailable.
 - **Đầu ra:** docs/design/screens/SCR-01-home.md; docs/design/mockups/SCR-01/
@@ -354,7 +354,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U05 — Thiết kế SCR-02 Lịch ngày
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S04
 - **Công việc:** Wireframe + hifi: hero, ngày trước/sau, date picker, copy link, Can Chi/tiết khí/giờ tốt, lễ, disclaimer, nút biên range, unavailable/empty.
 - **Đầu ra:** docs/design/screens/SCR-02-day.md; docs/design/mockups/SCR-02/
