@@ -2,7 +2,7 @@
 
 - **Ngày lập:** 2026-12-18
 - **Mục tiêu Phase U:** Thiết kế đầy đủ UI/UX cho từng màn hình MVP (`SCR-00`–`SCR-07`) trên cả Desktop và Mobile Web (`360px`–`1440px+`), hoàn thiện Design System, Component Matrix, State Matrix, Responsive/Accessibility audit và Interactive Clickable Prototype trước khi qua Phase G (`G01` Test Plan → Design Gate `G02`).
-- **Trạng thái Phase U:** **`U01`–`U12` đã `DONE`; `U13` (Exit Gate Phase U) đã đạt Reviewer Agent `67f2c6ce` `APPROVED` (về mặt kiểm định kỹ thuật & đồng bộ tài liệu) và đang chờ Chủ dự án phê duyệt Exit Gate `U13` (`BLK-U13-01`..`BLK-U13-03`) trước khi đóng `DONE` và chuyển sang `G01` → `G02`.**
+- **Trạng thái Phase U:** **`DONE` (`13/13` task `U01`–`U13` đã hoàn tất; Reviewer Agent `67f2c6ce` xác nhận `APPROVED` kỹ thuật và Chủ dự án đã phê duyệt Exit Gate `U13` ngày `2026-12-18`, mở khóa Phase G: `G01` → `G02`).**
 - **Ràng buộc Pre-`G02`:** **0** source code production (`apps/`, `packages/`), **0** `prisma/schema.prisma`, **0** `Dockerfile` và **0** database thật được tạo. Toàn bộ prototype trong `docs/design/prototype/` là tài liệu thiết kế tĩnh tách biệt.
 
 ---
@@ -23,7 +23,7 @@
 | `U10` | Thiết kế `SCR-07` Giới thiệu, nguồn, chính sách và lỗi | `DONE` | **Chủ dự án duyệt 2 mockup** + Reviewer `3c69925b` (`APPROVED` 1/3) | [SCR-07-support.md](../design/screens/SCR-07-support.md), [mockups/SCR-07/README.md](../design/mockups/SCR-07/README.md), `AST-U10-01`–`02` |
 | `U11` | Thiết kế responsive, accessibility và state matrix | `DONE` | Reviewer `d8199169` (`APPROVED` 1/3) | [responsive-a11y.md](../design/responsive-a11y.md), [state-matrix.md](../design/state-matrix.md) |
 | `U12` | Tạo prototype tương tác UI/UX | `DONE` | Reviewer `1c75f06d` (`APPROVED` 1/3) *(chờ duyệt trực quan tại `U13`)* | [docs/design/prototype/](../design/prototype/index.html), [preview.html](../design/prototype/preview.html), [prototype-guide.md](../design/prototype-guide.md) |
-| `U13` | Review chất lượng mockup và duyệt UI/UX *(Exit Gate)* | **`IN_REVIEW`** *(Chờ Chủ dự án duyệt)* | Reviewer `67f2c6ce` (`APPROVED` kỹ thuật 1/3) | [ui-ux-review.md](./ui-ux-review.md), [manifest.md](../design/assets/manifest.md) |
+| `U13` | Review chất lượng mockup và duyệt UI/UX *(Exit Gate)* | **`DONE`** | **Chủ dự án duyệt Exit Gate `U13`** + Reviewer `67f2c6ce` (`APPROVED` 1/3) | [ui-ux-review.md](./ui-ux-review.md), [manifest.md](../design/assets/manifest.md) |
 
 ---
 
@@ -41,15 +41,12 @@
 
 ---
 
-## 3. Các Điểm Cần Chủ Dự Án Nghiệm Thu tại Exit Gate `U13` (Trước khi sang `G01` → `G02`)
+## 3. Kết quả Phê duyệt của Chủ Dự Án tại Exit Gate `U13` (`2026-12-18`)
 
 Chi tiết đầy đủ xem tại [docs/reviews/ui-ux-review.md §6](./ui-ux-review.md):
 
-1. **`BLK-U13-01` — Duyệt trực quan Interactive Prototype & Tổng thể `18` Mockup (`SCR-00`–`SCR-07`):**
-   - Mở trực tiếp [docs/design/prototype/preview.html](../design/prototype/preview.html) (hoặc [index.html](../design/prototype/index.html)) trên trình duyệt để kiểm tra trực quan ở `1440px`, `1024px`, `768px`, `390px`, `360px` và các luồng `UX-F01`–`UX-F08`.
-2. **`BLK-U13-02` — Chốt hành vi `selectedDay` khi chuyển tháng trên `SCR-03` (`TBD-04` / `ADR-011`):**
-   - Xác nhận phương án đã chạy thử trong prototype: chuyển tháng bằng `‹`/`›`/picker đặt `selectedDay = 1` (trừ nút `Hôm nay` chọn đúng ngày hôm nay), đồng bộ URL `?day=DD` qua `router.replace`.
-3. **`BLK-U13-03` — Chốt UI Design System v1.0 & Asset Manifest (`ADR-009`, `U02`–`U13`):**
-   - Xác nhận khóa bộ design tokens (`Modern Vietnamese Calendar`, Light Mode `P0`, `#A52B33` / `#F8F5EF` / `#7B5822`, `Be Vietnam Pro` self-hosted, logo `AST-BRAND-01`) để mở khóa `G01` (Test Plan) và `G02` (Design Gate trước code).
+1. **`BLK-U13-01` (`Approved`):** Phê duyệt trực quan Interactive Prototype ([preview.html](../design/prototype/preview.html) / [index.html](../design/prototype/index.html)) và tổng thể `18` mockup + quy tắc hiệu chỉnh (`SCR-00`–`SCR-07`).
+2. **`BLK-U13-02` (`Approved` — `TBD-04` / `ADR-011`):** Chốt hành vi `selectedDay` khi chuyển tháng trên `SCR-03`: đặt `selectedDay = 1` (trừ nút `Hôm nay` chọn đúng ngày hôm nay), đồng bộ URL `?day=DD` qua `router.replace`.
+3. **`BLK-U13-03` (`Approved` — `ADR-009`):** Chốt khóa UI Design System v1.0 & Asset Manifest (`Modern Vietnamese Calendar`, Light Mode `P0`, `#A52B33` / `#F8F5EF` / `#7B5822`, `Be Vietnam Pro` self-hosted, logo `AST-BRAND-01`).
 
-> Sau khi Chủ dự án phê duyệt Exit Gate **`U13`**, Coordinator sẽ đánh dấu `U13` → `DONE` (`U13 Review chất lượng mockup và duyệt UI-UX (done).md`), triển khai **`G01` — Thiết kế test plan và ma trận nghiệm thu**, và dừng tại **Design Gate `G02`** để Chủ dự án nghiệm thu cuối cùng trước khi bắt đầu viết production code (`F01`+).
+> **Kết thúc Phase U (`DONE`):** Toàn bộ `13/13` task Phase U đã hoàn tất (`U13 Review chất lượng mockup và duyệt UI-UX (done).md`). Bước tiếp theo: triển khai **`G01` — Thiết kế test plan và ma trận nghiệm thu**, sau đó dừng tại **Design Gate `G02`** để Chủ dự án phê duyệt trước khi khởi tạo production code (`F01`+).

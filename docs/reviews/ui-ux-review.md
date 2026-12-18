@@ -2,7 +2,7 @@
 
 - **Task ID:** `U13` — Review chất lượng mockup và duyệt UI/UX *(Exit Gate Phase U)*
 - **Ngày lập:** `2026-12-18`
-- **Trạng thái:** **`IN_REVIEW`** *(Đã tổng hợp kiểm định toàn bộ Phase U `U01`–`U12`, đối chiếu prototype với từng `SCR-00`–`SCR-07` & AC, đồng bộ Asset Manifest; **chờ Reviewer Agent kiểm định độc lập và Chủ dự án phê duyệt Exit Gate `U13` trước khi chuyển sang `G01` & `G02`** — tuyệt đối không tự duyệt `DONE`)*
+- **Trạng thái:** **`DONE` (`APPROVED` — Đã qua kiểm định kỹ thuật độc lập của Reviewer Agent `67f2c6ce` và được Chủ dự án chính thức phê duyệt Exit Gate `U13` ngày `2026-12-18`)** *(Mở khóa Phase G: `G01` Test Plan → `G02` Design Gate trước code)*
 - **Ràng buộc Giai đoạn Design (Pre-`G02`):** Hệ thống **chưa** scaffold source code (`apps/web/`, `packages/calendar-engine/`), **chưa** tạo `prisma/schema.prisma`, `Dockerfile` hay database thật, và **chưa** trích xuất ngày mẫu trong ảnh mockup hay prototype (`"Minh họa"`) làm dữ liệu thật hoặc fixture kiểm thử.
 - **Tài liệu gốc đối chiếu:**
   - [MASTER_DESIGN.md](../MASTER_DESIGN.md) (v1.2 — Phần C §10–§14, §21, §23 *Design Gate Checklist — UI/UX Design*)
@@ -121,13 +121,13 @@ Quá trình hash và đọc header JPEG trực tiếp trên toàn bộ file ản
 
 > Tuân thủ tiêu chí `U13` (`AC 2`): **tuyệt đối không tự duyệt thay Chủ dự án và không che giấu điểm mở**.
 
-### 6.1 `Blocking` tại Exit Gate `U13` (Cần Chủ dự án Phê duyệt Trước khi Chuyển `G01` / `G02`)
+### 6.1 `Blocking` tại Exit Gate `U13` (Đã Được Chủ Dự Án Phê Duyệt Ngày `2026-12-18`)
 
 | Mã Blocker | Tham chiếu | Nội dung Cần Chủ dự án Quyết định / Duyệt | Điều kiện Gỡ Block (`Exit Phase U`) | Owner | Trạng thái |
 |---|---|---|---|---|---|
-| **`BLK-U13-01`** | `TASK/U12`, `TASK/U13` AC 1, `MASTER_DESIGN.md` §14 & §23 | **Phê duyệt trực quan Interactive Prototype (`preview.html` / `index.html`) và tổng thể `18` mockup + quy tắc hiệu chỉnh (`SCR-00`–`SCR-07`)** | Chủ dự án mở `docs/design/prototype/preview.html` (Desktop `1440px`/`1024px`, Tablet `768px`, Mobile `390px`/`360px`), duyệt flow `UX-F01`–`UX-F08` và xác nhận `Approved` (hoặc phản hồi điểm cần chỉnh sửa). | **Chủ dự án** | **`Pending PO Approval`** |
-| **`BLK-U13-02`** | `TBD-04`, `ADR-011`, `SCR-03`, `DEF-S15-03` | **Chốt hành vi `selectedDay` khi chuyển tháng trên `SCR-03`** | Xác nhận chốt phương án đã thiết kế & chạy thử trong prototype: đặt về ngày `1` (nếu chuyển về tháng hiện tại thì chọn `Hôm nay`) và đồng bộ URL `?day=DD` bằng `router.replace`. | **Chủ dự án** | **`Pending PO Approval`** |
-| **`BLK-U13-03`** | `ADR-009`, `design-system.md`, `manifest.md` | **Chốt UI Design System v1.0 & Asset Manifest (`U02`–`U13`)** | Xác nhận chốt bộ tokens `Modern Vietnamese Calendar` (Light Mode `P0`, `#A52B33`/`#F8F5EF`/`#7B5822`, `Be Vietnam Pro` self-hosted, `AST-BRAND-01`) để mở khóa `G01`/`G02`. | **Chủ dự án** | **`Pending PO Approval`** |
+| **`BLK-U13-01`** | `TASK/U12`, `TASK/U13` AC 1, `MASTER_DESIGN.md` §14 & §23 | **Phê duyệt trực quan Interactive Prototype (`preview.html` / `index.html`) và tổng thể `18` mockup + quy tắc hiệu chỉnh (`SCR-00`–`SCR-07`)** | Chủ dự án mở `docs/design/prototype/preview.html` (Desktop `1440px`/`1024px`, Tablet `768px`, Mobile `390px`/`360px`), duyệt flow `UX-F01`–`UX-F08` và xác nhận `Approved`. | **Chủ dự án** | **`Approved at U13` (`2026-12-18`)** |
+| **`BLK-U13-02`** | `TBD-04`, `ADR-011`, `SCR-03`, `DEF-S15-03` | **Chốt hành vi `selectedDay` khi chuyển tháng trên `SCR-03`** | Xác nhận chốt phương án đã thiết kế & chạy thử trong prototype: đặt về ngày `1` (nếu chuyển về tháng hiện tại thì chọn `Hôm nay`) và đồng bộ URL `?day=DD` bằng `router.replace`. | **Chủ dự án** | **`Approved at U13` (`2026-12-18`)** |
+| **`BLK-U13-03`** | `ADR-009`, `design-system.md`, `manifest.md` | **Chốt UI Design System v1.0 & Asset Manifest (`U02`–`U13`)** | Xác nhận chốt bộ tokens `Modern Vietnamese Calendar` (Light Mode `P0`, `#A52B33`/`#F8F5EF`/`#7B5822`, `Be Vietnam Pro` self-hosted, `AST-BRAND-01`) để mở khóa `G01`/`G02`. | **Chủ dự án** | **`Approved at U13` (`2026-12-18`)** |
 
 ### 6.2 `Deferred` (Đã Ghi nhận Rõ, Không Chặn `U13`, Chuyển sang Phase `W` / `Q` / `R`)
 
@@ -144,18 +144,17 @@ Quá trình hash và đọc header JPEG trực tiếp trên toàn bộ file ản
 
 | Hạng mục Checklist (`MASTER_DESIGN.md` §23) | Mức độ Đáp ứng Hiện tại | Trạng thái |
 |---|---|---|
-| 1. Wireframe và hifi mockup `SCR-01`–`07`, desktop + mobile web | Đầy đủ `SCR-00`–`SCR-07` kèm `18/18` ảnh `AST-U02-01`..`AST-U10-02` đã duyệt từng task tại `U02`–`U10`. | **Đạt (chờ chốt tổng thể `BLK-U13-01`)** |
+| 1. Wireframe và hifi mockup `SCR-01`–`07`, desktop + mobile web | Đầy đủ `SCR-00`–`SCR-07` kèm `18/18` ảnh `AST-U02-01`..`AST-U10-02` đã duyệt từng task tại `U02`–`U10` và duyệt tổng thể tại `U13`. | **Đạt (`Approved at U13`)** |
 | 2. Navigation và flows hoàn chỉnh, không link/nút rỗng | `UX-F01`–`UX-F08` đầy đủ; prototype chạy `30/30` route với `171` hrefs, `0` `href="#"`, không menu `P1`–`P3`. | **Đạt** |
-| 3. Tokens, typography tiếng Việt, component variants và state matrix | `design-system.md`, `components.md` (`20` components), `state-matrix.md` (`G-01`–`10`, `CELL-01`–`09`, `CONV-01`–`06`, `HOL-01`–`07`, `COPY-01`–`02`), `Be Vietnam Pro` self-hosted. | **Đạt (chờ chốt `BLK-U13-02` & `BLK-U13-03`)** |
-| 4. Responsive, accessibility, contrast, keyboard, touch được review | `responsive-a11y.md` chứng minh `360–1440px` (`0` overflow, `>= 44×44px`), `200%` zoom, `23` cặp contrast WCAG 2.2 AA, roving tabindex & Drawer focus trap. | **Đạt (chờ verify trình duyệt `BLK-U13-01` & `Q05`/`Q06`)** |
+| 3. Tokens, typography tiếng Việt, component variants và state matrix | `design-system.md`, `components.md` (`20` components), `state-matrix.md` (`G-01`–`10`, `CELL-01`–`09`, `CONV-01`–`06`, `HOL-01`–`07`, `COPY-01`–`02`), `Be Vietnam Pro` self-hosted. | **Đạt (`Approved at U13`)** |
+| 4. Responsive, accessibility, contrast, keyboard, touch được review | `responsive-a11y.md` chứng minh `360–1440px` (`0` overflow, `>= 44×44px`), `200%` zoom, `23` cặp contrast WCAG 2.2 AA, roving tabindex & Drawer focus trap. | **Đạt (kiểm định tự động sau code tại `Q05`/`Q06`)** |
 | 5. Cultural content separation, source/disclaimer và unavailable states | Tách rạch ròi `DATA-CORE`/`DATA-REF`/`DATA-CULT`, `FR-07` mặc định `unavailable`, không `month = 13`, nhãn `"Minh họa"` tách khỏi fixture/production. | **Đạt** |
-| 6. Asset license/manifest được duyệt | `docs/design/assets/manifest.md` đã đồng bộ đầy đủ `U02`–`U13`, SHA-256 `18/18` khớp `100%`, license hợp lệ (`SIL OFL 1.1`, `ISC`, tự tạo), `0` link gãy. | **Đạt (chờ chốt tại `U13`)** |
+| 6. Asset license/manifest được duyệt | `docs/design/assets/manifest.md` đã đồng bộ đầy đủ `U02`–`U13`, SHA-256 `18/18` khớp `100%`, license hợp lệ (`SIL OFL 1.1`, `ISC`, tự tạo), `0` link gãy. | **Đạt (`Approved at U13`)** |
 
 ---
 
-## 8. Kết luận & Đề xuất Bước Tiếp theo (`IN_REVIEW`)
+## 8. Kết luận & Trạng thái Đóng Gate (`DONE`)
 
-1. **Tài liệu & Prototype Phase U** đã hoàn thiện, đồng bộ và đạt `0` lỗi liên kết nội bộ, `0` vi phạm Pre-`G02`, `0` dữ liệu bịa.
-2. **Đề nghị dành cho Reviewer Agent & Chủ dự án:**
-   - **Reviewer Agent:** Kiểm định độc lập tài liệu này, `manifest.md`, `responsive-a11y.md` và đối chiếu chứng cứ trước khi chuyển lên Chủ dự án.
-   - **Chủ dự án:** Mở kiểm tra trực quan [docs/design/prototype/preview.html](../design/prototype/preview.html) và phê duyệt `3` mục **`BLK-U13-01`..`BLK-U13-03`** để chính thức đóng **Exit Gate `U13` (`Phase U DONE`)** và mở khóa **`G01` (Test Plan)** → **`G02` (Design Gate trước code)**.
+1. **Tài liệu & Prototype Phase U** đã hoàn thiện, được **Reviewer Agent `67f2c6ce` xác nhận `APPROVED` kỹ thuật** (`0` lỗi liên kết nội bộ, `0` vi phạm Pre-`G02`, `0` dữ liệu bịa).
+2. **Kết quả Phê duyệt của Chủ dự án (`2026-12-18`):** Chủ dự án đã chính thức phê duyệt Exit Gate **`U13`** (`BLK-U13-01`, `BLK-U13-02`, `BLK-U13-03`).
+3. **Bước tiếp theo:** Chuyển `U13` → **`DONE`** (hoàn tất Phase U `13/13`), triển khai **`G01` (Test Plan & Ma trận Nghiệm thu)** và trình Chủ dự án nghiệm thu **Design Gate `G02`** trước khi khởi tạo code (`F01`).

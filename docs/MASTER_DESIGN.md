@@ -4,7 +4,7 @@
 **Tên tạm thời:** Lịch Việt (Lich Viet)  
 **Phiên bản tài liệu:** 1.2 — Next.js Full-stack + TypeScript + MySQL  
 **Ngày lập:** 16/12/2026; **cập nhật:** 18/12/2026  
-**Trạng thái:** Kiến trúc Next.js Full-stack + TypeScript + MySQL, Chế độ DB (`S08`) và các quy ước System Design (`S15`) đã được Chủ dự án phê duyệt; đang nghiệm thu `S15` để chuẩn bị chuyển sang UI/UX Design (`Phase U`) và chưa qua Design Gate `G02`  
+**Trạng thái:** Kiến trúc Next.js Full-stack + TypeScript + MySQL, Chế độ DB (`S08`), System Design (`S15`) và UI/UX Design (`U13`) đã được Chủ dự án phê duyệt; đang triển khai Phase G (`G01` Test Plan → Design Gate `G02`) trước khi khởi tạo code (`F01`)  
 **Đối tượng đọc:** Product Owner, System Designer, UI/UX Designer, Developer, QA, AI Coding Agent  
 **Ngôn ngữ sản phẩm:** Tiếng Việt | **Phạm vi nền tảng hiện tại:** Web responsive
 
@@ -1232,9 +1232,9 @@ Design tasks là công việc hiện tại. Dev tasks là backlog có điều ki
 | ADR-006 | Chọn dải mục tiêu `1901–2100` (Phương án A); chỉ công bố phạm vi đã kiểm chứng | Đã chốt phương án `A` tại `S15`; khóa số liệu sau `C03`–`C05`/`Q01` |
 | ADR-007 | Chọn `astronomy-engine` (`4B`) qua `AstronomyProvider` + đối chiếu 3 lớp | Đã duyệt tại `S15`; pin version/license tại `F01`/`C01`, verify `C03`–`C05` |
 | ADR-008 | Can Chi Hệ A (`vn-canchi-tet-lunar-v1`), Giờ Tý `H1` (`13` segments); `FR-07` `unavailable` tới khi pass gate | Đã duyệt quy ước tại `S15`; kiểm chứng độc lập tại `C07`–`C09` |
-| ADR-009 | Header, light palette đỏ son/kem, font Việt (`Be Vietnam Pro` self-hosted) | Light Mode & self-host font đã duyệt; mockup & tokens duyệt tại `U02`/`U13` |
+| ADR-009 | Header, light palette đỏ son/kem, font Việt (`Be Vietnam Pro` self-hosted) | Đã duyệt đầy đủ Design System v1.0, `18` mockup & prototype tại `U02` & `U13` |
 | ADR-010 | Canonical URL, Hybrid SSR/ISR, `404` Out-of-Range, TTL nửa đêm VN & LKG tối đa `15 phút` | Đã duyệt tại `S15` |
-| ADR-011 | Tuần bắt đầu thứ Hai; đề xuất logic `selectedDay` trên `SCR-03` | Thứ Hai đã duyệt `A01`; xác nhận `selectedDay` trên mockup `U06`/`U13` |
+| ADR-011 | Tuần bắt đầu thứ Hai; `selectedDay` reset ngày `1` (trừ `Hôm nay`) & `router.replace ?day=DD` trên `SCR-03` | Đã duyệt tại `A01` & `U13` |
 | ADR-012 | Chính sách SEO chọn lọc 6 tầng & `/sitemap.xml` Sitemap Index | Đã duyệt tại `A01`, `A04` & `S15` |
 | ADR-013 | Hosting VPS + Docker + Nginx, Docker-first, bảo vệ Staging Edge Auth + `noindex` | Định hướng & Staging đã duyệt (`A04`/`S15`); domain/budget chốt tại `R01`/`R05` |
 | ADR-014 | Nguồn BLLĐ 2019 + `HolidayOverride` `chinhphu.vn`, `monthly-observance`, `annotate-swap`, `15–25` mốc văn hóa | Đã duyệt chính sách tại `S15`; chốt danh mục chi tiết tại `F03` |

@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_REVIEW`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `S`
 - **Depends on:** U12
 
@@ -16,8 +16,8 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Chủ dự án duyệt phiên bản mockup.
-- [ ] asset manifest và screen specs đồng bộ, vấn đề chưa duyệt thành blocker rõ.
+- [x] Chủ dự án duyệt phiên bản mockup.
+- [x] asset manifest và screen specs đồng bộ, vấn đề chưa duyệt thành blocker rõ.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -37,4 +37,4 @@
     - [docs/design/assets/manifest.md](../docs/design/assets/manifest.md) *(đồng bộ `U02`–`U13`, bổ sung `AST-PROTO-01`, sửa liên kết gãy)*
     - [docs/design/responsive-a11y.md](../docs/design/responsive-a11y.md) *(sửa liên kết gãy tới `TASK/U11`)*
   - **Kết quả Reviewer Agent (`IN_REVIEW`, `2026-12-18`):** **Reviewer Agent [`67f2c6ce`] đã kiểm tra độc lập vòng 1/3 `APPROVED` về mặt kỹ thuật & tài liệu** (`30/30` route prototype render chuẩn, `18/18` SHA-256 asset khớp, `50/50` CSS variables khớp, `690/690` links hợp lệ trên `38` file, `0` code/DB trước `G02`) và giữ nguyên `requires_owner_approval: true`. Đã lập [docs/reviews/phase-U-summary.md](../docs/reviews/phase-U-summary.md).
-  - **Chờ Chủ dự án phê duyệt Exit Gate `U13`:** Duyệt trực quan `docs/design/prototype/preview.html` và chốt `BLK-U13-01`..`BLK-U13-03` trước khi đóng `U13` → `DONE` và mở khóa `G01` → `G02`.
+  - **Phê duyệt Exit Gate `U13` (`DONE`, `2026-12-18`):** Chủ dự án đã chính thức phê duyệt Exit Gate `U13` (`BLK-U13-01`, `BLK-U13-02`, `BLK-U13-03`). Đã đồng bộ `docs/reviews/ui-ux-review.md`, `docs/reviews/phase-U-summary.md`, `docs/design/assets/manifest.md`, `docs/adr/ADR-009.md`, `docs/adr/index.md`, `docs/project/decision-log.md`, `docs/MASTER_DESIGN.md`, `docs/PLAN TASK.md`, `docs/project/task-log.md`, `TASK/README.md`, và chuyển `U13` → `DONE` để mở khóa `G01` → `G02`.

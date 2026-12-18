@@ -418,7 +418,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U13 — Review chất lượng mockup và duyệt UI/UX
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** S
+- **Status:** DONE | **Priority:** P0 | **Size:** S
 - **Depends on:** U12
 - **Công việc:** So sánh prototype với từng SCR/AC; review typography, bố cục, navigation, nguồn/license assets, data mapping; thu feedback và sửa các lỗi.
 - **Đầu ra:** docs/reviews/ui-ux-review.md
@@ -432,7 +432,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### G01 — Thiết kế test plan và ma trận nghiệm thu
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S15,U13
 - **Công việc:** Map FR/AC/NFR với fixture, unit/integration/E2E/SEO/QA, môi trường, timezone, viewport và tiêu chí pass; định nghĩa severity và evidence.
 - **Đầu ra:** docs/04-testing-and-release.md; docs/test/traceability.md
@@ -440,7 +440,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### G02 — Design Gate – phê duyệt trước code
 
-- **Status:** TODO | **Priority:** P0 | **Size:** S
+- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** S
 - **Depends on:** A04,S15,U13,G01
 - **Công việc:** Đối chiếu Design Gate checklist trong Master Design, ADR và thiết kế DB; chốt scope/range/nguồn/culture/tech/visuals; xác nhận DB chỉ future hoặc branch triển khai.
 - **Đầu ra:** docs/reviews/design-gate.md; docs/project/decision-log.md
