@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** S — System Design, Calendar Rules & Database Design (15 task)
 - **Mục tiêu Phase:** Thiết kế kiến trúc, thuật toán/nguồn, data model, DB và API/route/cache trước code.
-- **Status:** `inprogress` (`IN_REVIEW`)
+- **Status:** `done` (Chủ dự án đã phê duyệt Chế độ B & Reviewer Agent `APPROVED` — 2026-12-18)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** S06,S07
 
@@ -17,7 +17,7 @@
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
 - [x] ADR nêu lựa chọn, điều kiện kích hoạt DB, impact bảo mật, cách chuyển đổi. Default đề xuất MVP stateless.
-- [ ] chờ chủ dự án duyệt.
+- [x] chờ chủ dự án duyệt (Chủ dự án đã phê duyệt **Chế độ B: MySQL 8.x + Prisma cho 7 bảng `DATA-REF` ngay từ MVP** ngày `2026-12-18`).
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -25,5 +25,7 @@
 - **Ràng buộc Giai đoạn Design:** Chỉ tạo tài liệu/mockup/prototype tách biệt; **KHÔNG** scaffold source code, không tạo DB thật trước khi `G02` được duyệt.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_REVIEW` (2026-12-17) — Developer đã hoàn thiện [docs/adr/ADR-DB-001.md](../docs/adr/ADR-DB-001.md) (trạng thái `Proposed`, chưa tự duyệt Gate `S08`), bàn giao Reviewer Agent kiểm định độc lập trước khi trình Chủ dự án phê duyệt.
-- **Đầu ra:** [docs/adr/ADR-DB-001.md](../docs/adr/ADR-DB-001.md)
+- **Trạng thái:** `done` (2026-12-18)
+- **Phê duyệt Chủ dự án (Gate `S08`):** Chọn **Chế độ B** — dùng **MySQL 8.x + Prisma** ngay từ MVP cho 7 bảng `DATA-REF`, Engine tính động, JSON versioned là nguồn import/audit, Docker-first, thiết kế đầy đủ migration/seed/index/constraint/backup/restore/rollback ở `S09`–`S10`, chưa triển khai tài khoản/CMS/Redis/queue, chưa tạo DB thật trước `G02`.
+- **Xác nhận Reviewer Agent (`c6068cc9`):** `APPROVED` — đạt 100% AC và ranh giới Design Phase trước `G02`.
+- **Đầu ra & Bằng chứng:** [docs/adr/ADR-DB-001.md](../docs/adr/ADR-DB-001.md), [docs/project/decision-log.md](../docs/project/decision-log.md), [docs/project/task-log.md](../docs/project/task-log.md)

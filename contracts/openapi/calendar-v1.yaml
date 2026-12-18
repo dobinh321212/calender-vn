@@ -1,0 +1,1404 @@
+openapi: 3.0.3
+info:
+  title: Lịch Việt — Calendar Internal/Same-Origin API v1
+  version: 1.0.0-draft
+  description: |
+    Hợp đồng OpenAPI 3.0.3 cho Next.js Route Handlers `/api/v1/calendar/*` và `/healthz` của dự án Lịch Việt (`Task S11`).
+
+    **Nguyên tắc kiến trúc & phạm vi (`MASTER_DESIGN.md` v1.2, `ADR-API-001`, `ADR-DB-001`):**
+    - Endpoint `/api/v1/calendar/*` là **same-origin read-only API thuộc MVP (`P0`)**, phục vụ tương tác browser client (đặc biệt `SCR-05` Đổi ngày âm dương và đồng bộ "Hôm nay" qua nửa đêm VN).
+    - Server Components của Next.js **KHÔNG** gọi HTTP vào các endpoint này mà gọi trực tiếp `CalendarService` (chung một `packages/calendar-engine` và `RuleRepository`).
+    - Mở API public cho bên thứ ba hoặc Native Mobile (`P3` / `X10`) là **đề xuất có điều kiện ngoài MVP**, chỉ kích hoạt sau khi có ADR bảo mật/auth/rate-limit/SLA được Chủ dự án phê duyệt.
+    - **Cấm bịa dữ liệu & chuẩn lịch:** Tháng âm lịch dùng `month` (`1..12`) + `isLeapMonth: boolean` (cấm `month = 13`). `FR-07` (`canChi`, `solarTerm`, `auspiciousHours`) mặc định trả `status: "unavailable"` trước Gate `C07`–`C09`/`G02`.
+    - **Nhãn dữ liệu ví dụ:** Mọi ví dụ ngày/âm lịch dựa trên mốc đã trích dẫn có nguồn ở `S01`/`S05`/`S07` hoặc gắn nhãn `[Minh họa cấu trúc]`.
+  license:
+    name: Project Internal Specification (Pre-G02 Design Artifact)
+
+servers:
+  - url: /
+    description: Same-origin Next.js App Router deployment
+
+tags:
+  - name: Calendar
+    description: Tra cứu ngày, tháng, năm, đổi ngày âm-dương và ngày lễ Việt Nam
+  - name: Metadata
+    description: Thông tin phiên bản quy tắc, phạm vi năm và nguồn dữ liệu đã kiểm duyệt
+  - name: Operations
+    description: Kiểm tra sức khỏe dịch vụ (liveness/readiness), không lộ secrets
+
+paths:
+  /api/v1/calendar/today:
+    get:
+      tags: [Calendar]
+      summary: Lấy thông tin ngày hôm nay theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
+      description: |
+        Dùng Server `ClockAdapter` (`Asia/Ho_Chi_Minh`, UTC+7) để xác định `SolarDate` hôm nay rồi gọi `CalendarService.getDayView(todaySolar)`.
+        Không cache vượt quá `23:59:59 Asia/Ho_Chi_Minh`.
+      operationId: getCalendarToday
+      responses:
+        '200':
+          description: Thông tin ngày hôm nay tại Việt Nam
+          headers:
+            Cache-Control:
+              description: Không cache vượt qua nửa đêm Asia/Ho_Chi_Minh (chi tiết TTL tại S13)
+              schema:
+                type: string
+                example: public, max-age=0, s-maxage=3600, must-revalidate
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DayInfoSuccessResponse'
+              examples:
+                minhHoaToday:
+                  summary: Ví dụ cấu trúc phản hồi /today (FR-07 unavailable mặc định trước G02)
+                  value:
+                    data:
+                      solar: { year: 2026, month: 2, day: 16 }
+                      lunar: { year: 2025, month: 12, day: 29, isLeapMonth: false }
+                      weekday: 1
+                      isToday: true
+                      canChi:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      solarTerm:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      auspiciousHours:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      holidays:
+                        - id: occ-2026-vn-2026-tet-29-chap
+                          ruleKey: vn-2026-tet-29-chap
+                          title: Nghỉ Tết Âm lịch Bính Ngọ (29 tháng Chạp Ất Tỵ)
+                          solarDate: { year: 2026, month: 2, day: 16 }
+                          lunarDate: { year: 2025, month: 12, day: 29, isLeapMonth: false }
+                          category: public-holiday
+                          dateBasis: official-announcement
+                          significance: major
+                          isOfficialDayOff: true
+                          appliesTo: public-sector
+                          announcementRef: Thông báo 9441/TB-BNV
+                          isLeapMonthOccurrence: false
+                          sourceIds: [src-vn-bnv-2026-9441]
+                          rulesVersion: vn-cal-2026.0-draft
+                      rulesVersion: vn-cal-2026.0-draft
+                    meta:
+                      rulesVersion: vn-cal-2026.0-draft
+                      engineVersion: 1.0.0-draft
+                      timezone: Asia/Ho_Chi_Minh
+                      supportedRange: { minSolarYear: 1901, maxSolarYear: 2100 }
+                      verifiedRange: null
+                      requestId: req-today-example-01
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/days/{date}:
+    get:
+      tags: [Calendar]
+      summary: Lấy thông tin chi tiết của một ngày dương lịch
+      operationId: getCalendarDayByDate
+      parameters:
+        - name: date
+          in: path
+          required: true
+          description: Ngày dương lịch chuẩn ISO Civil Date `YYYY-MM-DD`
+          schema:
+            $ref: '#/components/schemas/IsoCivilDateString'
+          example: '2007-02-17'
+      responses:
+        '200':
+          description: Thông tin chi tiết ngày dương/âm, lễ và văn hóa (nếu verified)
+          headers:
+            Cache-Control:
+              description: Cache deterministic theo `(date, rulesVersion)`
+              schema:
+                type: string
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DayInfoSuccessResponse'
+              examples:
+                tet2007:
+                  summary: Mùng 1 Tết Đinh Hợi 2007 (mốc đối chiếu S01, FR-07 unavailable mặc định)
+                  value:
+                    data:
+                      solar: { year: 2007, month: 2, day: 17 }
+                      lunar: { year: 2007, month: 1, day: 1, isLeapMonth: false }
+                      weekday: 6
+                      isToday: false
+                      canChi:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      solarTerm:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      auspiciousHours:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      holidays: []
+                      rulesVersion: vn-cal-2026.0-draft
+                    meta:
+                      rulesVersion: vn-cal-2026.0-draft
+                      engineVersion: 1.0.0-draft
+                      timezone: Asia/Ho_Chi_Minh
+                      supportedRange: { minSolarYear: 1901, maxSolarYear: 2100 }
+                      verifiedRange: null
+                      requestId: req-day-example-01
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/months/{year}/{month}:
+    get:
+      tags: [Calendar]
+      summary: Lấy lưới lịch tháng 7 cột (tuần bắt đầu Thứ Hai)
+      operationId: getCalendarMonthGrid
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Năm dương lịch 4 chữ số
+          schema:
+            type: string
+            pattern: '^\d{4}$'
+          example: '2026'
+        - name: month
+          in: path
+          required: true
+          description: Tháng dương lịch 2 chữ số (`01`..`12`)
+          schema:
+            type: string
+            pattern: '^(0[1-9]|1[0-2])$'
+          example: '02'
+      responses:
+        '200':
+          description: Lưới lịch tháng 4..6 tuần (28..42 ô)
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthGridSuccessResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/years/{year}:
+    get:
+      tags: [Calendar]
+      summary: Lấy tổng quan lịch năm gồm 12 tháng tối thiểu (zero N+1)
+      operationId: getCalendarYearOverview
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Năm dương lịch 4 chữ số
+          schema:
+            type: string
+            pattern: '^\d{4}$'
+          example: '2026'
+      responses:
+        '200':
+          description: Tổng quan 12 tháng dương lịch và danh sách lễ chính trong năm
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearOverviewSuccessResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/convert/solar-to-lunar:
+    get:
+      tags: [Calendar]
+      summary: Đổi ngày Dương lịch sang Âm lịch Việt Nam
+      operationId: convertSolarToLunar
+      parameters:
+        - name: date
+          in: query
+          required: true
+          description: Ngày dương lịch chuẩn `YYYY-MM-DD` (không normalize ngày sai như `2026-02-31`)
+          schema:
+            $ref: '#/components/schemas/IsoCivilDateString'
+          example: '1985-01-21'
+      responses:
+        '200':
+          description: Kết quả chuyển đổi Dương sang Âm
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolarToLunarSuccessResponse'
+              examples:
+                tet1985:
+                  summary: 1985-01-21 -> Mùng 1 Tết Ất Sửu (mốc đối chiếu S01)
+                  value:
+                    data:
+                      solar: { year: 1985, month: 1, day: 21 }
+                      lunar: { year: 1985, month: 1, day: 1, isLeapMonth: false }
+                      weekday: 1
+                      lunarLabelVi: Mùng 1 tháng Giêng năm 1985
+                      canChi:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      holidays: []
+                      dayDetailPath: /lich-ngay/1985-01-21
+                      rulesVersion: vn-cal-2026.0-draft
+                    meta:
+                      rulesVersion: vn-cal-2026.0-draft
+                      engineVersion: 1.0.0-draft
+                      timezone: Asia/Ho_Chi_Minh
+                      supportedRange: { minSolarYear: 1901, maxSolarYear: 2100 }
+                      verifiedRange: null
+                      requestId: req-conv-s2l-01
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/convert/lunar-to-solar:
+    get:
+      tags: [Calendar]
+      summary: Đổi ngày Âm lịch Việt Nam sang Dương lịch
+      operationId: convertLunarToSolar
+      parameters:
+        - name: year
+          in: query
+          required: true
+          description: Năm âm lịch (số nguyên)
+          schema:
+            type: integer
+          example: 2033
+        - name: month
+          in: query
+          required: true
+          description: Tháng âm lịch (`1..12`, tuyệt đối cấm `13`)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+          example: 11
+        - name: day
+          in: query
+          required: true
+          description: Ngày âm lịch (`1..30`)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 30
+          example: 1
+        - name: isLeapMonth
+          in: query
+          required: true
+          description: Cờ tháng nhuận bắt buộc (`"0"` = tháng thường, `"1"` = tháng nhuận)
+          schema:
+            type: string
+            enum: ['0', '1']
+          example: '1'
+      responses:
+        '200':
+          description: Kết quả chuyển đổi Âm sang Dương
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LunarToSolarSuccessResponse'
+              examples:
+                leapMonth2033:
+                  summary: Mùng 1 tháng 11 nhuận năm 2033 -> 2033-12-22 (mốc S01/S02)
+                  value:
+                    data:
+                      lunar: { year: 2033, month: 11, day: 1, isLeapMonth: true }
+                      solar: { year: 2033, month: 12, day: 22 }
+                      weekday: 4
+                      lunarLabelVi: Mùng 1 tháng 11 nhuận năm 2033
+                      canChi:
+                        status: unavailable
+                        reason: Quy tắc hoặc nguồn dữ liệu mục này chưa được phê duyệt công bố trong phiên bản hiện tại.
+                      holidays: []
+                      dayDetailPath: /lich-ngay/2033-12-22
+                      rulesVersion: vn-cal-2026.0-draft
+                    meta:
+                      rulesVersion: vn-cal-2026.0-draft
+                      engineVersion: 1.0.0-draft
+                      timezone: Asia/Ho_Chi_Minh
+                      supportedRange: { minSolarYear: 1901, maxSolarYear: 2100 }
+                      verifiedRange: null
+                      requestId: req-conv-l2s-01
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/lunar-months/{year}:
+    get:
+      tags: [Calendar]
+      summary: Lấy danh sách 12 hoặc 13 tháng âm hợp lệ của một năm âm lịch
+      description: |
+        Dùng cho form `SCR-05` (Âm → Dương) để hiển thị rõ `"Tháng X"` và `"Tháng X nhuận"` (nếu tồn tại),
+        độ dài tháng (`29` | `30`) và phạm vi phủ (`rangeCoverage`) ở hai năm biên.
+      operationId: getLunarMonthOptionsByYear
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Năm âm lịch (`[minSolarYear - 1 .. maxSolarYear]`)
+          schema:
+            type: string
+            pattern: '^\d{4}$'
+          example: '2033'
+      responses:
+        '200':
+          description: Danh sách tháng âm hợp lệ theo thứ tự thời gian
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LunarMonthsSuccessResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/holidays/{year}:
+    get:
+      tags: [Calendar]
+      summary: Lấy danh sách ngày lễ, kỷ niệm và truyền thống theo năm dương lịch
+      operationId: getHolidaysByYear
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Năm dương lịch 4 chữ số
+          schema:
+            type: string
+            pattern: '^\d{4}$'
+          example: '2026'
+        - name: category
+          in: query
+          required: false
+          description: Lọc tùy chọn theo nhóm sự kiện
+          schema:
+            $ref: '#/components/schemas/HolidayCategory'
+        - name: includeMonthly
+          in: query
+          required: false
+          description: Bao gồm Mùng 1 và Rằm (`monthly-observance`), `"0"` hoặc `"1"` (mặc định `"1"`)
+          schema:
+            type: string
+            enum: ['0', '1']
+            default: '1'
+      responses:
+        '200':
+          description: Danh sách ngày lễ/sự kiện đã sắp xếp ổn định kèm nguồn chứng minh
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidaysYearSuccessResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/calendar/meta:
+    get:
+      tags: [Metadata]
+      summary: Lấy metadata phiên bản quy tắc, phạm vi hỗ trợ và danh mục nguồn đã kiểm duyệt
+      operationId: getCalendarMeta
+      responses:
+        '200':
+          description: Metadata hệ thống lịch hiện hành
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalendarMetaSuccessResponse'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /healthz:
+    get:
+      tags: [Operations]
+      summary: Kiểm tra liveness/readiness của ứng dụng và RuleRepository (MySQL)
+      description: Không trả secrets, DATABASE_URL, SQL errors hay stack trace.
+      operationId: getHealthz
+      responses:
+        '200':
+          description: Ứng dụng và RuleRepository sẵn sàng phục vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              examples:
+                healthy:
+                  value:
+                    status: ok
+                    checks:
+                      engine: up
+                      repository: up
+                    repositoryMode: mysql
+                    rulesVersion: vn-cal-2026.0-draft
+                    timestampUtc: '2026-12-18T02:00:00Z'
+        '503':
+          description: RuleRepository hoặc MySQL không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+components:
+  headers:
+    XRequestId:
+      description: Correlation ID duy nhất cho mỗi HTTP request để truy vết log
+      schema:
+        type: string
+        example: req-9c1f2e3a
+
+  responses:
+    ValidationError:
+      description: Dữ liệu đầu vào sai định dạng, không hợp lệ theo lịch hoặc vượt phạm vi hỗ trợ
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+          examples:
+            invalidSolarDate:
+              summary: Từ chối 2026-02-31 (không silent normalize)
+              value:
+                error:
+                  code: INVALID_DATE
+                  message: Ngày dương lịch không tồn tại (31/02/2026).
+                  fields:
+                    day: Ngày 31 không tồn tại trong tháng 2 năm 2026.
+                meta:
+                  requestId: req-err-invalid-date
+            invalidLeapMonth:
+              summary: Chọn tháng nhuận không tồn tại trong năm âm
+              value:
+                error:
+                  code: INVALID_LEAP_MONTH
+                  message: Năm âm lịch 2026 không có tháng 6 nhuận.
+                  fields:
+                    isLeapMonth: Năm âm lịch đã chọn không có tháng nhuận tương ứng.
+                meta:
+                  requestId: req-err-leap-month
+            outOfRange:
+              summary: Vượt phạm vi năm hỗ trợ
+              value:
+                error:
+                  code: OUT_OF_SUPPORTED_RANGE
+                  message: Ngày nằm ngoài phạm vi năm hỗ trợ (1901–2100).
+                  fields:
+                    year: Vui lòng chọn năm trong khoảng 1901 đến 2100.
+                meta:
+                  requestId: req-err-range
+    TooManyRequests:
+      description: Vượt ngưỡng rate limit của gateway / route handler
+      headers:
+        Retry-After:
+          description: Số giây khuyến nghị chờ trước khi thử lại
+          schema:
+            type: integer
+            example: 60
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+          examples:
+            rateLimited:
+              value:
+                error:
+                  code: RATE_LIMITED
+                  message: Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.
+                meta:
+                  requestId: req-err-429
+    InternalError:
+      description: Lỗi không mong đợi đã được sanitize (không lộ stack trace hoặc SQL)
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+          examples:
+            internalError:
+              value:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Chưa thể tải dữ liệu lịch. Vui lòng thử lại.
+                meta:
+                  requestId: req-err-500
+    ServiceUnavailable:
+      description: Thiếu RuleSnapshot published hợp lệ hoặc dịch vụ lưu trữ tạm thời gián đoạn
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+          examples:
+            dataUnavailable:
+              value:
+                error:
+                  code: DATA_UNAVAILABLE
+                  message: Dữ liệu quy tắc lịch hiện chưa sẵn sàng. Vui lòng thử lại sau.
+                meta:
+                  requestId: req-err-503
+
+  schemas:
+    IsoCivilDateString:
+      type: string
+      pattern: '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$'
+      description: Chuỗi ngày dân dụng YYYY-MM-DD (không kèm giờ/offset Z)
+      example: '2026-02-16'
+
+    SolarDate:
+      type: object
+      additionalProperties: false
+      required: [year, month, day]
+      properties:
+        year:
+          type: integer
+          minimum: 1899
+          maximum: 2101
+          description: Năm dương lịch (có thể chạm biên minSolarYear-1/maxSolarYear+1 cho ô liền kề ngoài range trong MonthGrid)
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        day:
+          type: integer
+          minimum: 1
+          maximum: 31
+
+    LunarDate:
+      type: object
+      additionalProperties: false
+      required: [year, month, day, isLeapMonth]
+      properties:
+        year:
+          type: integer
+          minimum: 1899
+          maximum: 2100
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+          description: Bắt buộc 1..12; cấm tuyệt đối month = 13
+        day:
+          type: integer
+          minimum: 1
+          maximum: 30
+        isLeapMonth:
+          type: boolean
+
+    Weekday:
+      type: integer
+      enum: [1, 2, 3, 4, 5, 6, 7]
+      description: Thứ Hai = 1 .. Chủ nhật = 7 (A01)
+
+    SolarRange:
+      type: object
+      additionalProperties: false
+      required: [minSolarYear, maxSolarYear]
+      properties:
+        minSolarYear:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+        maxSolarYear:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+
+    ResponseMeta:
+      type: object
+      additionalProperties: false
+      required: [rulesVersion, engineVersion, timezone, supportedRange, requestId]
+      properties:
+        rulesVersion:
+          type: string
+          minLength: 1
+        engineVersion:
+          type: string
+          minLength: 1
+        timezone:
+          type: string
+          enum: [Asia/Ho_Chi_Minh]
+        supportedRange:
+          $ref: '#/components/schemas/SolarRange'
+        verifiedRange:
+          oneOf:
+            - $ref: '#/components/schemas/SolarRange'
+            - type: 'null'
+        requestId:
+          type: string
+          minLength: 1
+
+    ErrorMeta:
+      type: object
+      additionalProperties: false
+      required: [requestId]
+      properties:
+        requestId:
+          type: string
+          minLength: 1
+
+    ApiErrorCode:
+      type: string
+      enum:
+        - INVALID_DATE
+        - OUT_OF_SUPPORTED_RANGE
+        - INVALID_LEAP_MONTH
+        - INVALID_LUNAR_DAY
+        - DATA_UNAVAILABLE
+        - INVALID_QUERY_PARAM
+        - NOT_FOUND
+        - RATE_LIMITED
+        - INTERNAL_ERROR
+
+    ApiErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [error, meta]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code:
+              $ref: '#/components/schemas/ApiErrorCode'
+            message:
+              type: string
+              minLength: 1
+            fields:
+              type: object
+              additionalProperties:
+                type: string
+              description: Map lỗi theo tên trường đầu vào phục vụ UI (SCR-05)
+        meta:
+          $ref: '#/components/schemas/ErrorMeta'
+
+    CanChi:
+      type: object
+      additionalProperties: false
+      required: [year, month, day, conventionId]
+      properties:
+        year:
+          type: string
+        month:
+          type: string
+        day:
+          type: string
+        conventionId:
+          type: string
+          enum: [vn-canchi-tet-lunar-v1, vn-canchi-tietkhi-v1]
+
+    SolarTermInfo:
+      type: object
+      additionalProperties: false
+      required: [name, isTransitionDay]
+      properties:
+        name:
+          type: string
+        isTransitionDay:
+          type: boolean
+        transitionAt:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+07:00$'
+          description: Chỉ có mặt khi isTransitionDay === true; bắt buộc offset +07:00
+        previousTermName:
+          type: string
+          description: Đồng bộ S04 — tiết khí từ 00:00 đến trước transitionAt trong ngày chuyển tiết
+        startedOn:
+          $ref: '#/components/schemas/SolarDate'
+          description: Đồng bộ S04 — ngày dân dụng bắt đầu tiết khí hiện tại
+
+    HourRange:
+      type: object
+      additionalProperties: false
+      required: [startMinute, endMinuteExclusive, chiName, label, type]
+      properties:
+        startMinute:
+          type: integer
+          minimum: 0
+          maximum: 1439
+        endMinuteExclusive:
+          type: integer
+          minimum: 1
+          maximum: 1440
+        chiName:
+          type: string
+          enum: [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi]
+        label:
+          type: string
+        type:
+          type: string
+          enum: [good, other]
+        hourGroupKey:
+          type: string
+          enum: [ty, suu, dan, mao, thin, ti, ngo, mui, than, dau, tuat, hoi]
+          description: Đồng bộ S04 — liên kết 2 segment Tý đầu/cuối ngày
+        segmentRole:
+          type: string
+          enum: [after-midnight, before-midnight, full]
+          description: Đồng bộ S04 — vai trò segment trong ngày dân dụng
+
+    CulturalInfoCanChi:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, value, sourceIds, rulesVersion]
+          properties:
+            status:
+              type: string
+              enum: [verified]
+            value:
+              $ref: '#/components/schemas/CanChi'
+            sourceIds:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            rulesVersion:
+              type: string
+        - type: object
+          additionalProperties: false
+          required: [status, reason]
+          properties:
+            status:
+              type: string
+              enum: [unavailable]
+            reason:
+              type: string
+
+    CulturalInfoSolarTerm:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, value, sourceIds, rulesVersion]
+          properties:
+            status:
+              type: string
+              enum: [verified]
+            value:
+              $ref: '#/components/schemas/SolarTermInfo'
+            sourceIds:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            rulesVersion:
+              type: string
+        - type: object
+          additionalProperties: false
+          required: [status, reason]
+          properties:
+            status:
+              type: string
+              enum: [unavailable]
+            reason:
+              type: string
+
+    CulturalInfoAuspiciousHours:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, value, sourceIds, rulesVersion]
+          properties:
+            status:
+              type: string
+              enum: [verified]
+            value:
+              type: array
+              minItems: 13
+              maxItems: 13
+              items:
+                $ref: '#/components/schemas/HourRange'
+            sourceIds:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            rulesVersion:
+              type: string
+        - type: object
+          additionalProperties: false
+          required: [status, reason]
+          properties:
+            status:
+              type: string
+              enum: [unavailable]
+            reason:
+              type: string
+
+    HolidayCategory:
+      type: string
+      enum: [public-holiday, commemoration, tradition]
+
+    HolidayBasis:
+      type: string
+      enum: [solar, lunar, official-announcement]
+
+    HolidaySignificance:
+      type: string
+      enum: [major, standard, monthly-observance]
+
+    OfficialDayOffScope:
+      type: string
+      enum: [all, public-sector, note-enterprise]
+
+    HolidayOccurrence:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - ruleKey
+        - title
+        - solarDate
+        - lunarDate
+        - category
+        - dateBasis
+        - significance
+        - isOfficialDayOff
+        - isLeapMonthOccurrence
+        - sourceIds
+        - rulesVersion
+      properties:
+        id:
+          type: string
+        ruleKey:
+          type: string
+        title:
+          type: string
+        shortNote:
+          type: string
+        solarDate:
+          $ref: '#/components/schemas/SolarDate'
+        lunarDate:
+          $ref: '#/components/schemas/LunarDate'
+        category:
+          $ref: '#/components/schemas/HolidayCategory'
+        dateBasis:
+          $ref: '#/components/schemas/HolidayBasis'
+        significance:
+          $ref: '#/components/schemas/HolidaySignificance'
+        isOfficialDayOff:
+          type: boolean
+        appliesTo:
+          $ref: '#/components/schemas/OfficialDayOffScope'
+        announcementRef:
+          type: string
+        isLeapMonthOccurrence:
+          type: boolean
+        sourceIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        rulesVersion:
+          type: string
+
+    DayInfo:
+      type: object
+      additionalProperties: false
+      required:
+        - solar
+        - lunar
+        - weekday
+        - canChi
+        - solarTerm
+        - auspiciousHours
+        - holidays
+        - rulesVersion
+      properties:
+        solar:
+          $ref: '#/components/schemas/SolarDate'
+        lunar:
+          $ref: '#/components/schemas/LunarDate'
+        weekday:
+          $ref: '#/components/schemas/Weekday'
+        isToday:
+          type: boolean
+        canChi:
+          $ref: '#/components/schemas/CulturalInfoCanChi'
+        solarTerm:
+          $ref: '#/components/schemas/CulturalInfoSolarTerm'
+        auspiciousHours:
+          $ref: '#/components/schemas/CulturalInfoAuspiciousHours'
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        rulesVersion:
+          type: string
+
+    MonthCell:
+      type: object
+      additionalProperties: false
+      required:
+        - solar
+        - lunar
+        - weekday
+        - isCurrentMonth
+        - isInSupportedRange
+        - isBoundaryDisabled
+        - holidays
+        - hasHoliday
+      properties:
+        solar:
+          $ref: '#/components/schemas/SolarDate'
+        lunar:
+          oneOf:
+            - $ref: '#/components/schemas/LunarDate'
+            - type: 'null'
+        weekday:
+          $ref: '#/components/schemas/Weekday'
+        isCurrentMonth:
+          type: boolean
+        isInSupportedRange:
+          type: boolean
+        isBoundaryDisabled:
+          type: boolean
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        hasHoliday:
+          type: boolean
+
+    MonthGrid:
+      type: object
+      additionalProperties: false
+      required: [year, month, weekStartsOn, weeks, rulesVersion]
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        weekStartsOn:
+          type: integer
+          enum: [1]
+        weeks:
+          type: array
+          minItems: 4
+          maxItems: 6
+          items:
+            type: array
+            minItems: 7
+            maxItems: 7
+            items:
+              $ref: '#/components/schemas/MonthCell'
+        rulesVersion:
+          type: string
+
+    YearMonthSummary:
+      type: object
+      additionalProperties: false
+      required: [month, firstWeekday, daysInMonth, holidayDates]
+      properties:
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        firstWeekday:
+          $ref: '#/components/schemas/Weekday'
+        daysInMonth:
+          type: integer
+          enum: [28, 29, 30, 31]
+        holidayDates:
+          type: array
+          items:
+            $ref: '#/components/schemas/SolarDate'
+
+    YearOverview:
+      type: object
+      additionalProperties: false
+      required: [year, isSolarLeapYear, months, majorHolidays, rulesVersion]
+      properties:
+        year:
+          type: integer
+        isSolarLeapYear:
+          type: boolean
+        months:
+          type: array
+          minItems: 12
+          maxItems: 12
+          items:
+            $ref: '#/components/schemas/YearMonthSummary'
+        majorHolidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        rulesVersion:
+          type: string
+
+    LunarMonthOption:
+      type: object
+      additionalProperties: false
+      required: [lunarYear, month, isLeapMonth, daysInMonth, label, solarStart, solarEnd, rangeCoverage]
+      properties:
+        lunarYear:
+          type: integer
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        isLeapMonth:
+          type: boolean
+        daysInMonth:
+          type: integer
+          enum: [29, 30]
+        label:
+          type: string
+        solarStart:
+          $ref: '#/components/schemas/SolarDate'
+        solarEnd:
+          $ref: '#/components/schemas/SolarDate'
+        rangeCoverage:
+          type: string
+          enum: [full-in-range, partial-in-range, out-of-range]
+
+    RuleSource:
+      type: object
+      additionalProperties: false
+      required: [id, sourceKey, title, publisher, sourceType, version, license, accessedAt, status]
+      properties:
+        id:
+          type: string
+        sourceKey:
+          type: string
+        title:
+          type: string
+        publisher:
+          type: string
+        sourceType:
+          type: string
+          enum: [legal-statute, gov-announcement, astronomical-ephemeris, editorial-reference]
+        version:
+          type: string
+        license:
+          type: string
+        reference:
+          type: string
+        accessedAt:
+          $ref: '#/components/schemas/IsoCivilDateString'
+        reviewedAt:
+          $ref: '#/components/schemas/IsoCivilDateString'
+        reviewedBy:
+          type: string
+        status:
+          type: string
+          enum: [draft, published, retired]
+
+    SolarToLunarConversionResult:
+      type: object
+      additionalProperties: false
+      required: [solar, lunar, weekday, lunarLabelVi, canChi, holidays, dayDetailPath, rulesVersion]
+      properties:
+        solar:
+          $ref: '#/components/schemas/SolarDate'
+        lunar:
+          $ref: '#/components/schemas/LunarDate'
+        weekday:
+          $ref: '#/components/schemas/Weekday'
+        lunarLabelVi:
+          type: string
+        canChi:
+          $ref: '#/components/schemas/CulturalInfoCanChi'
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        dayDetailPath:
+          type: string
+          pattern: '^/lich-ngay/\d{4}-\d{2}-\d{2}$'
+        rulesVersion:
+          type: string
+
+    LunarToSolarConversionResult:
+      type: object
+      additionalProperties: false
+      required: [lunar, solar, weekday, lunarLabelVi, canChi, holidays, dayDetailPath, rulesVersion]
+      properties:
+        lunar:
+          $ref: '#/components/schemas/LunarDate'
+        solar:
+          $ref: '#/components/schemas/SolarDate'
+        weekday:
+          $ref: '#/components/schemas/Weekday'
+        lunarLabelVi:
+          type: string
+        canChi:
+          $ref: '#/components/schemas/CulturalInfoCanChi'
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        dayDetailPath:
+          type: string
+          pattern: '^/lich-ngay/\d{4}-\d{2}-\d{2}$'
+        rulesVersion:
+          type: string
+
+    LunarMonthsData:
+      type: object
+      additionalProperties: false
+      required: [lunarYear, months]
+      properties:
+        lunarYear:
+          type: integer
+        months:
+          type: array
+          minItems: 12
+          maxItems: 13
+          items:
+            $ref: '#/components/schemas/LunarMonthOption'
+
+    HolidaysYearData:
+      type: object
+      additionalProperties: false
+      required: [year, occurrences, hasOfficialOverridesForYear, sources]
+      properties:
+        year:
+          type: integer
+        occurrences:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayOccurrence'
+        hasOfficialOverridesForYear:
+          type: boolean
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleSource'
+
+    CalendarMetaData:
+      type: object
+      additionalProperties: false
+      required:
+        - timezone
+        - utcOffsetMinutes
+        - weekStartsOn
+        - engineVersion
+        - rulesVersion
+        - supportedSolarRange
+        - verifiedSolarRange
+        - culturalAvailability
+        - sources
+      properties:
+        timezone:
+          type: string
+          enum: [Asia/Ho_Chi_Minh]
+        utcOffsetMinutes:
+          type: integer
+          enum: [420]
+        weekStartsOn:
+          type: integer
+          enum: [1]
+        engineVersion:
+          type: string
+        rulesVersion:
+          type: string
+        supportedSolarRange:
+          $ref: '#/components/schemas/SolarRange'
+        verifiedSolarRange:
+          oneOf:
+            - $ref: '#/components/schemas/SolarRange'
+            - type: 'null'
+        culturalAvailability:
+          type: object
+          additionalProperties: false
+          required: [canChi, solarTerm, auspiciousHours, disclaimer]
+          properties:
+            canChi:
+              type: string
+              enum: [verified, unavailable]
+            solarTerm:
+              type: string
+              enum: [verified, unavailable]
+            auspiciousHours:
+              type: string
+              enum: [verified, unavailable]
+            disclaimer:
+              type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleSource'
+
+    DayInfoSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/DayInfo'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    MonthGridSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/MonthGrid'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    YearOverviewSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/YearOverview'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    SolarToLunarSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/SolarToLunarConversionResult'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    LunarToSolarSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/LunarToSolarConversionResult'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    LunarMonthsSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/LunarMonthsData'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    HolidaysYearSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/HolidaysYearData'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    CalendarMetaSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/CalendarMetaData'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, checks, repositoryMode, timestampUtc]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, unavailable]
+        checks:
+          type: object
+          additionalProperties: false
+          required: [engine, repository]
+          properties:
+            engine:
+              type: string
+              enum: [up, down]
+            repository:
+              type: string
+              enum: [up, down]
+        repositoryMode:
+          type: string
+          enum: [mysql, file]
+        rulesVersion:
+          type: string
+        timestampUtc:
+          type: string
+          format: date-time

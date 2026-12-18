@@ -1,10 +1,15 @@
 # ADR-DB-001: Đánh giá và Quyết định Nhu cầu Database cho Lịch Việt
 
 - **Task ID:** `S08`
-- **Trạng thái:** **`Proposed` (Chờ Reviewer Agent kiểm định độc lập và Chủ dự án phê duyệt chính thức tại Gate `S08`)**
-  - *Phần đã chốt ở các mốc trước:* **MySQL** là hệ quản trị CSDL quan hệ mục tiêu của kiến trúc `Next.js Full-stack + TypeScript + MySQL` và **Docker-first** (`MASTER_DESIGN.md` v1.2, `A01`, `A04`); không sử dụng Laravel, Redis, Queue, tài khoản hay CMS trong MVP; tuyệt đối **không** lưu toàn bộ ~73.000+ ngày tính toán vào DB.
-  - *Phần chờ Chủ dự án quyết định tại Gate `S08`:* Chốt chế độ lưu trữ `DATA-REF` cho MVP giữa **Chế độ A — Stateless File-based (`FileRuleRepository`, Default đề xuất tối giản theo `PLAN TASK.md` §3 & `TASK/S08` AC)** và **Chế độ B — MySQL 8.x + Prisma Active Snapshot ngay từ MVP (`MASTER_DESIGN.md` v1.2 §7.2)**.
-- **Ngày:** `2026-12-17`
+- **Trạng thái:** **`Accepted` (Chủ dự án đã phê duyệt chính thức **Chế độ B — MySQL 8.x + Prisma ngay từ MVP** tại Gate `S08`, ngày `2026-12-18`)**
+  - *Quyết định đã chốt tại Gate `S08` (`2026-12-18`):*
+    - Sử dụng **MySQL 8.x + Prisma ORM** ngay từ MVP; phiên bản cụ thể tương thích & được hỗ trợ sẽ chốt tại `F01`.
+    - Giữ **7 bảng `DATA-REF`** đã đề xuất (`rule_sources`, `rule_versions`, `rule_version_sources`, `holiday_rules`, `holiday_overrides`, `calendar_rule_sets`, `active_rule_version`).
+    - **Calendar Engine tính toán động**, tuyệt đối không lưu toàn bộ ngày âm/dương vào SQL.
+    - **JSON versioned (`data/calendar/`) là nguồn import và audit**; **MySQL là nguồn dữ liệu tham chiếu runtime** (`PrismaMySqlRuleRepository` sau port `RuleRepository`).
+    - Áp dụng **Docker-first** cho Next.js và MySQL; thiết kế đầy đủ **migration, seed, index, constraint, backup/restore và rollback snapshot** tại `S09`–`S10` (chưa tạo DB thật hay code production trước `G02`).
+    - Chưa triển khai tài khoản, CMS, Redis hoặc queue ở MVP.
+- **Ngày:** `2026-12-17`; **Phê duyệt Gate `S08`:** `2026-12-18`
 - **Tham chiếu:**
   - [MASTER_DESIGN.md](../MASTER_DESIGN.md) (v1.2 — Next.js Full-stack + TypeScript + MySQL, §4.1–§4.3, §7.2–§7.4, §9, §18)
   - [PLAN TASK.md](../PLAN%20TASK.md) (§3, §5 `S08`, §6.4, §7)
@@ -45,7 +50,7 @@ Dưới đây là đánh giá 4 phương án lưu trữ đối với dữ liệu
    - Không chạy tiến trình/container DB ở MVP (Next.js app stateless); vẫn thiết kế đầy đủ ERD (`S09`) và Physical MySQL Schema (`S10`) làm blueprint dự phòng.
 2. **Phương án 2 *(Theo định hướng `MASTER_DESIGN.md` v1.2 §7.2 & `A01`/`A04`)* — MySQL 8.x LTS + Prisma ORM (`MySqlRuleRepository`):**
    - Chạy cặp container `app` + `mysql` (mạng Docker nội bộ, không expose port `3306`) ngay từ MVP.
-   - `data/calendar/` (`S07`) đóng vai trò nguồn gốc kiểm duyệt (canonical audit/import files); CLI import vào MySQL 7 bảng `DATA-REF` (`rule_sources`, `rule_versions`, `rule_version_sources`, `holiday_rules`, `holiday_overrides`, `calendar_rule_sets`, `active_rule_version`). Runtime chỉ đọc bản `published` qua `active_rule_version`.
+   - `data/calendar/` (`S07`) đóng vai trò nguồn gốc kiểm duyệt (canonical audit/import files); CLI import vào MySQL 7 bảng `DATA-REF` (`rule_sources`, `rule_versions`, `rule_version_sources`, `holiday_rules`, `holiday_overrides`, `calendar_rule_sets`, `active_rule_version`). Runtime chỉ đọc bản `published` qua `active_rule_version` và `PrismaMySqlRuleRepository`.
 3. **Phương án 3 — SQLite (Embedded Single-File Database + Prisma):**
    - Nhúng file `.db` trực tiếp trong container `app` (hoặc bind Docker volume) với chế độ WAL.
 4. **Phương án 4 — PostgreSQL 16/17 LTS + Prisma ORM:**
@@ -74,20 +79,14 @@ Bất kể Chủ dự án chọn vận hành MVP theo chế độ stateless hay 
 3. **Cô lập sau `RuleRepository` Port (`S06`):** `CalendarService` và `Calendar Engine` tuyệt đối không phụ thuộc trực tiếp vào chi tiết lưu trữ (`fs` hay `Prisma/MySQL`).
 4. **Hoàn thiện Thiết kế ERD (`S09`) & Physical Schema (`S10`) trước `G02`, không tạo DB/migration thật trước `G02`:** Không dùng SQLite (kém an toàn khi container rolling update và lên `P2`) và không tự ý đổi sang PostgreSQL khi chưa có Change Request được Chủ dự án phê duyệt.
 
-### 3.2 Đề xuất Mặc định (`Default Proposal`) và Hai Lựa chọn Chờ Chủ Dự án Phê duyệt tại `S08`
+### 3.2 Quyết định Chính thức tại Gate `S08` (`Accepted` — `2026-12-18`)
 
-Do tồn tại điểm giao thoa giữa hai tài liệu gốc:
-- `TASK/S08` AC & `PLAN TASK.md` §3 yêu cầu: *"Default đề xuất MVP stateless; chờ chủ dự án duyệt"* và *"Không tự giả định DB đã được phê duyệt"*.
-- `MASTER_DESIGN.md` v1.2 (§7.2, §18) & `A01`/`A04` ghi: *"Chốt MySQL cho MVP để quản lý snapshot reference data và versioning"*.
+Trên cơ sở phân tích 4 phương án tại §2 (trong đó đánh giá cả phương án mặc định tối giản *Chế độ A — Stateless File-based* và *Chế độ B — MySQL 8.x + Prisma* theo `MASTER_DESIGN.md` v1.2 §7.2), Chủ dự án đã **chính thức phê duyệt Chế độ B** tại Gate `S08` với các điều khoản bắt buộc sau (loại trừ SQLite và PostgreSQL):
 
-`ADR-DB-001` **đề xuất phương án tối giản mặc định (`Default Proposal`) là Chế độ A (MVP Stateless File-based)** để giảm chi phí, loại bỏ điểm lỗi DB và tăng tốc ra mắt MVP, **đồng thời giữ nguyên kiến trúc sẵn sàng cho Chế độ B (MySQL 8.x + Prisma theo v1.2)** để Chủ dự án chốt dứt khoát một trong hai chế độ sau tại Gate `S08`:
-
-| Lựa chọn tại Gate `S08` | Kiến trúc Runtime MVP (`P0`) | Tác động tới `S09`–`S10`, `F01`, `F03`, `R02` | Điều kiện áp dụng |
+| Lựa chọn tại Gate `S08` | Kiến trúc Runtime MVP (`P0`) | Tác động tới `S09`–`S10`, `F01`, `F03`, `R02` | Trạng thái |
 |---|---|---|---|
-| **Chế độ A *(Default đề xuất kỹ thuật của `S08`)***:<br>**MVP Stateless File-based (`FileRuleRepository`)** | 1 container `app` (Next.js + Engine) đọc trực tiếp `data/calendar/` (`S07`) trong bộ nhớ qua `FileRuleRepository`. **Không** chạy container `mysql` ở MVP. | `S09`–`S10` vẫn thiết kế đầy đủ ERD & Physical MySQL Schema ở trạng thái **Blueprint dự phòng**. `F01`–`F03` chỉ implement `FileRuleRepository` + 6-step validator CLI. Chỉ dựng container `mysql` khi kích hoạt một trigger ở §4. | Chủ dự án xác nhận hoãn runtime MySQL khỏi MVP (cập nhật ghi chú điều chỉnh `MASTER_DESIGN.md` v1.2 §7.2 & `decision-log.md`). |
-| **Chế độ B *(Theo nguyên văn `MASTER_DESIGN.md` v1.2 §7.2)*:**<br>**MySQL 8.x + Prisma Reference Snapshot ngay từ MVP** | 2 container Docker nội bộ (`app` + `mysql` private port `3306`). `data/calendar/` (`S07`) là nguồn import/audit; runtime đọc bản `published` qua `PrismaMySqlRuleRepository` + `active_rule_version`. | `S09`–`S10` là thiết kế triển khai bắt buộc cho `F03`. Sau `G02`, mở nhánh thực hiện DB trong Docker Compose (`mysql`, `prisma migrate`, `seed/import CLI`, backup/restore script, integration test MySQL, `/healthz` DB check) theo `PLAN TASK.md` §3. | Chủ dự án xác nhận giữ nguyên chạy MySQL từ MVP theo v1.2 (vẫn **không** có Auth/CMS/User tables và **không** lưu 73.000+ ngày). |
-
-> **Khuyến nghị của System Designer / Developer cho Chủ dự án:** Chọn **Chế độ A (MVP Stateless File-based)** nếu MVP chỉ cập nhật lịch nghỉ vài lần mỗi năm và ưu tiên chi phí VPS tối thiểu + độ ổn định `NFR-09` cao nhất; chọn **Chế độ B (MySQL Reference Snapshot)** nếu Chủ dự án muốn vận hành đồng bộ pipeline MySQL + Prisma ngay từ đầu để cập nhật `HolidayOverride` nóng không cần redeploy container và sẵn sàng nền tảng sang `P2`.
+| **Chế độ A *(Phương án tham chiếu đã loại ở MVP)*:**<br>MVP Stateless File-based (`FileRuleRepository`) | 1 container `app` đọc trực tiếp `data/calendar/` qua `FileRuleRepository`. Không chạy `mysql` ở MVP. | Chỉ còn là lớp fallback khẩn cấp (`RULE_REPO_MODE=file`) nếu DB runtime sự cố. | **Không chọn cho MVP chính** |
+| **Chế độ B *(ĐÃ CHỐT tại Gate `S08`)*:**<br>**MySQL 8.x + Prisma Reference Snapshot ngay từ MVP** | 2 container Docker-first (`app` + `mysql` port nội bộ `3306`). `data/calendar/` (`S07`) là nguồn import và audit; **MySQL là nguồn dữ liệu tham chiếu runtime** cho **7 bảng `DATA-REF`** qua `PrismaMySqlRuleRepository`. Calendar Engine tính toán động hoàn toàn. | `S09`–`S10` bắt buộc thiết kế đầy đủ ERD & Physical Schema cho 7 bảng `DATA-REF` (gồm migration, seed, index, constraint, backup/restore, rollback snapshot) và phần dự phòng `P2` (chưa triển khai tài khoản, CMS, Redis, queue). Chọn version `MySQL 8.x` & `Prisma` tương thích tại `F01`; chưa tạo DB/code trước `G02`. | **`Accepted` (`2026-12-18`)** |
 
 ---
 
@@ -198,10 +197,9 @@ flowchart LR
 - [x] **Phân loại đủ 4 nhóm dữ liệu (`calculated`, `reference`, `content`, `user state`):** Hoàn thành tại §1.2, khẳng định không lưu ~73.000+ ngày tính toán vào DB.
 - [x] **So sánh các phương án (`source-controlled files`, `MySQL`, `SQLite`, `PostgreSQL`) theo `chi phí`, `SEO`, `backup`, `update`, `future`, `bảo mật`:** Hoàn thành tại §2.
 - [x] **AC 1 — ADR nêu rõ lựa chọn, điều kiện kích hoạt DB, impact bảo mật, cách chuyển đổi; Default đề xuất MVP stateless:** Hoàn thành tại §3, §4, §5, §6.
-- [ ] **AC 2 — Chờ Chủ dự án duyệt tại Gate `S08`:** Trạng thái ADR giữ **`Proposed`**, chờ Reviewer kiểm định và Chủ dự án quyết định chọn **Chế độ A** hoặc **Chế độ B**.
+- [x] **AC 2 — Chờ Chủ dự án duyệt tại Gate `S08`:** Chủ dự án đã phê duyệt **Chế độ B (MySQL 8.x + Prisma cho 7 bảng `DATA-REF` ngay từ MVP)** ngày `2026-12-18`; chỉ thực hiện thiết kế ở `S09`–`S10`, không tạo DB thật hay code trước `G02`.
 
-### 9.2 Câu hỏi Cần Chủ Dự án Xác nhận tại Gate `S08`
-1. **Quyết định trọng tâm (`Chế độ A` vs `Chế độ B`):**
-   - **Lựa chọn A *(Default đề xuất của `S08`)*:** Dùng **MVP Stateless File-based (`FileRuleRepository`)** cho phát hành đầu tiên, hoãn dựng MySQL runtime tới khi chạm trigger `TRG-DB-01`..`05` (đồng thời giữ `S09`–`S10` làm blueprint dự phòng).
-   - **Lựa chọn B *(Giữ nguyên `MASTER_DESIGN.md` v1.2 §7.2)*:** Bật **MySQL 8.x + Prisma** ngay ở MVP trong Docker Compose chỉ để lưu 7 bảng `DATA-REF` (`rule_*`, `holiday_*`, `active_rule_version`), và bổ sung nhánh task migration/seed/backup vào kế hoạch sau `G02` theo `PLAN TASK.md` §3.
-2. **Xác nhận không dùng SQLite và không đổi sang PostgreSQL** nếu chưa có Change Request riêng.
+### 9.2 Tóm tắt Các Quyết định Đã Chốt tại Gate `S08` (`2026-12-18`)
+1. **Chế độ B (`Accepted`):** Bật **MySQL 8.x + Prisma ORM** ngay từ MVP (chọn phiên bản cụ thể tương thích tại `F01`) cho 7 bảng `DATA-REF`; Calendar Engine tính toán động hoàn toàn; JSON versioned là nguồn import/audit, MySQL là nguồn tham chiếu runtime; Docker-first cho Next.js & MySQL.
+2. **Phạm vi thiết kế tiếp theo (`S09`–`S10`):** Thiết kế đầy đủ migration, seed, index, constraint, backup/restore và rollback snapshot; chưa triển khai tài khoản, CMS, Redis hoặc queue; chưa tạo DB thật trước `G02`.
+3. **Loại trừ SQLite & PostgreSQL** khỏi phạm vi MVP.

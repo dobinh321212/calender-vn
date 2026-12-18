@@ -1,7 +1,7 @@
 # Decision Log, Danh sách Câu hỏi Mở & Blockers — Lịch Việt
 
 - **Task ID:** `A04`
-- **Ngày cập nhật:** 2026-12-17
+- **Ngày cập nhật:** 2026-12-18
 - **Nguyên tắc:** Không tự mặc định `Accepted` cho các đề xuất (`Proposed`) hoặc câu hỏi mở (`TBD`). Chỉ các nội dung đã được Chủ dự án phê duyệt tường minh (như tại Review `A01` và `MASTER_DESIGN.md` v1.2) mới ghi `Accepted`.
 - **Tài liệu liên quan:**
   - [MASTER_DESIGN.md](../MASTER_DESIGN.md) (v1.2, §18–§19)
@@ -32,7 +32,7 @@
 | `ADR-014` | Nguồn Ngày lễ & Lịch nghỉ | Tách ngày lễ chính thức / kỷ niệm / truyền thống; không đoán lịch nghỉ bù (`A01`, `A03`). | Chọn nguồn công bố chính thức & quy trình cập nhật override theo năm (`TBD`). | **`TBD` (Blocker `FR-06`)** | System Designer + Chủ dự án | `S05`, `R06` |
 | `ADR-015` | Tên sản phẩm & Nhận diện | Tên chính thức là **Lịch Việt** (`Accepted` tại `A01`). | Domain chính thức, logo và bộ nhận diện đồ họa (`TBD`). | `Accepted` *(tên)* / `TBD` *(domain/logo)* | Chủ dự án | `A04`, `U02`, `R01` |
 | `ADR-016` | Release Policy & Thiếu dữ liệu `FR-07` | **Phương án A** (phát hành lõi MVP khi đạt AC & kiểm chứng dữ liệu; từng phần `FR-07` chỉ hiển thị khi đủ điều kiện xác minh riêng, thiếu trả `unavailable`), tách `DATA-CORE`/`DATA-CULT`, bắt buộc nguồn + disclaimer (`A04`). | Nguồn & fixture xác minh cụ thể của từng mục `FR-07` (`S04`/`G02`). | **`Accepted` *(chính sách tại `A04`)*** | **Chủ dự án** | `A04` *(Đã duyệt)*; chi tiết nguồn tại `S04`, `G02` |
-| `ADR-DB-001` | Thiết kế Lưu trữ MySQL | Đã chốt dùng **MySQL** cho reference data/versioning; bỏ Redis/tài khoản/CMS ở MVP (`A01`). | Chi tiết Prisma ORM, ERD (`S09`), schema vật lý (`S10`), import/publish/rollback & backup (`Proposed`/`TBD`). | `Accepted` *(MySQL)* / `Proposed` *(chi tiết)* | System Designer + Chủ dự án | **`S08`**, `S09`, `S10`, `G02` |
+| `ADR-DB-001` | Thiết kế Lưu trữ MySQL | **Chốt Chế độ B (`S08`, `2026-12-18`):** Dùng **MySQL 8.x + Prisma** ngay từ MVP cho 7 bảng `DATA-REF`; JSON versioned là nguồn import/audit, MySQL là nguồn runtime; Docker-first; Engine tính động không lưu ngày vào SQL; chưa làm tài khoản/CMS/Redis/queue. | Chọn version MySQL 8.x & Prisma cụ thể tại `F01`; thiết kế đầy đủ ERD/Physical Schema (`migration`, `seed`, `index`, `constraint`, `backup/restore`, `rollback snapshot`) ở `S09`–`S10`. | **`Accepted`** *(Chế độ B tại `S08`)* / **`Proposed`** *(version & schema `S09`–`S10`, `F01`)* | System Designer + Chủ dự án | **`S08`** *(Đã duyệt)*; `S09`, `S10`, `G02`, `F01` |
 | `ADR-API-001` | Route Handlers `/api/v1` | `/api/v1` phục vụ web same-origin thuộc MVP (`P0`); Public API bên thứ ba sang `P3` (`A01`). | Spec OpenAPI 3.x, DTO wrapper, HTTP status mapping, rate limit & versioning (`Proposed`). | `Accepted` *(scope)* / `Proposed` *(contract)* | System Designer + Chủ dự án | `S11`, `S13`, `S15` |
 
 ---
@@ -77,3 +77,12 @@ Chủ dự án đã chính thức phê duyệt Exit Gate `A04` với các quyế
 3. **Tên & Kênh liên hệ:** Giữ tên **Lịch Việt** (`Accepted`), domain/logo chốt sau (`TBD-01`); đề xuất **email hỗ trợ** tại Footer & `SCR-07`, địa chỉ email cụ thể chốt sau (`TBD-09`).
 4. **Hạ tầng & Kiến trúc:** Chốt **VPS + Docker + Nginx**, **Docker-first** cho dev/test/deploy (`ADR-013`), giữ **Next.js Full-stack + TypeScript + MySQL** (không Laravel).
 5. **Quy trình:** Tiếp tục dùng **Developer Agent + Reviewer Agent** review chéo tự động; chưa triển khai production code trước `G02`.
+
+## 5. Kết quả Phê duyệt Gate `S08` — `ADR-DB-001` (`2026-12-18`)
+
+Chủ dự án đã chính thức phê duyệt **Chế độ B** cho `ADR-DB-001` tại Gate `S08`:
+1. **Runtime DB MVP:** Sử dụng **MySQL 8.x + Prisma ORM** ngay từ MVP; phiên bản cụ thể tương thích và được hỗ trợ sẽ chọn tại `F01`.
+2. **Phạm vi dữ liệu:** Giữ **7 bảng `DATA-REF`** đã đề xuất; **Calendar Engine** tính toán động hoàn toàn, không lưu toàn bộ ngày âm/dương vào SQL.
+3. **Nguồn & Audit:** JSON versioned (`data/calendar/`) là nguồn import và audit; MySQL là nguồn dữ liệu tham chiếu runtime.
+4. **Hạ tầng & Thiết kế:** Áp dụng **Docker-first** cho Next.js và MySQL; thiết kế đầy đủ **migration, seed, index, constraint, backup/restore và rollback snapshot** trong `S09`–`S10`.
+5. **Giới hạn phạm vi & Gate:** Chưa triển khai tài khoản, CMS, Redis hoặc queue; chỉ thực hiện System Design (`S09`–`S15`), chưa tạo DB thực tế hay code production trước Design Gate `G02`.

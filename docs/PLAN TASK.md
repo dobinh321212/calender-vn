@@ -252,7 +252,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S08 — Đánh giá và quyết định nhu cầu database
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S06,S07
 - **Công việc:** Phân loại dữ liệu calculated, reference, content, user state; so sánh source-controlled files, SQLite, PostgreSQL; đánh giá chi phí vận hành, SEO, backup, update, mô hình future.
 - **Đầu ra:** docs/adr/ADR-DB-001.md
@@ -260,7 +260,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S09 — Thiết kế ERD database dự phòng
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S07,S08
 - **Công việc:** Thiết kế logical ERD cho rule_sources, rule_versions, holiday/content rules nếu CMS, articles, users, user_settings, reminders, devices, notifications, audit_logs nếu mở rộng. Chỉ rõ cardinality, PK/FK, ownership, lifecycle và bảng thuộc phase nào.
 - **Đầu ra:** docs/design/database-erd.md
@@ -268,7 +268,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S10 — Thiết kế schema vật lý và phương án migration DB
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S09
 - **Công việc:** Mô tả field/type/null/default/unique/check, index theo truy vấn, timezone, retention, authorization, backup/restore; migration & seed, versioning, rollback và truy vết nguồn. Nếu không DB, ghi thiết kế tham khảo future.
 - **Đầu ra:** docs/design/database-physical-design.md
@@ -276,7 +276,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S11 — Thiết kế service interface, error model và API contract
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S03,S06,S07
 - **Công việc:** Định nghĩa method validate/convert/day/month/year/holidays và error codes; web route adapter, DTO/types; phương án REST API v1 dự phòng nếu sau này cần mobile/DB.
 - **Đầu ra:** docs/design/interfaces.md
@@ -284,7 +284,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S12 — Thiết kế route, điều hướng và SEO
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S06,S11
 - **Công việc:** Chốt URL date/month/year, query day, invalid/noncanonical route, canonical, sitemap index policy, metadata, SSR/SSG/ISR; xác định noindex staging và deep link.
 - **Đầu ra:** docs/design/routing-seo.md
@@ -292,7 +292,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S13 — Thiết kế clock, render, state và cache
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S02,S06,S11,S12
 - **Công việc:** Vẽ sequence home/day/month/converter; server/client shared engine, URL state, TTL home đến nửa đêm VN, fixed date cache theo rule version, invalidation, fallback.
 - **Đầu ra:** docs/design/render-cache.md
@@ -300,7 +300,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S14 — Thiết kế bảo mật, privacy và vận hành
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** S06,S08,S12,S13
 - **Công việc:** Threat model date/route, resource abuse, XSS, secrets, logs, dependency, stage/prod, rate limit, HTTPS, monitoring, backup/rollback phù hợp kiến trúc.
 - **Đầu ra:** docs/design/security-operations.md
@@ -308,7 +308,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### S15 — Nghiệm thu System Design
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
 - **Depends on:** S03,S04,S05,S06,S10,S11,S12,S13,S14
 - **Công việc:** Tổng hợp system, data, DB, contracts, route, cache, security; kiểm tra sơ đồ và các ADR; review với chủ dự án.
 - **Đầu ra:** docs/reviews/system-design-review.md; docs/adr/index.md
@@ -472,9 +472,9 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 - **Status:** TODO | **Priority:** P0 | **Size:** S
 - **Depends on:** F01,S07
-- **Công việc:** Tạo thư mục versioned JSON/TS/schema, source registry, draft/published policy, validate records; chỉ seed dữ liệu được phép.
-- **Đầu ra:** packages/calendar-engine/src/data/; schema validator; provenance manifest
-- **Acceptance Criteria:** Schema validate; rule_version/source_refs bắt buộc; dữ liệu draft không xuất public; không có mock đưa vào release.
+- **Công việc:** Tạo thư mục versioned JSON/TS/schema (`data/calendar/`), source registry, draft/published policy, validate 6 bước; triển khai nhánh MySQL + Prisma theo `ADR-DB-001` Chế độ B (schema 7 bảng `DATA-REF`, migrations, permissions `lichviet_ro`/`lichviet_migrator`, idempotent seed/import & publish/rollback CLI, integration test trong Docker).
+- **Đầu ra:** apps/web/prisma/; apps/web/data/calendar/; packages/calendar-engine/src/data/; schema validator; import/publish/rollback CLI; provenance manifest
+- **Acceptance Criteria:** Schema validate (JSON Schema Draft 2020-12 & Prisma migrate); rule_version/source_refs bắt buộc; dữ liệu draft không xuất public; parity File vs MySQL pass; không có mock đưa vào release.
 
 #### F04 — Thiết lập môi trường và rule AI triển khai
 
