@@ -354,7 +354,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U05 — Thiết kế SCR-02 Lịch ngày
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S04
 - **Công việc:** Wireframe + hifi: hero, ngày trước/sau, date picker, copy link, Can Chi/tiết khí/giờ tốt, lễ, disclaimer, nút biên range, unavailable/empty.
 - **Đầu ra:** docs/design/screens/SCR-02-day.md; docs/design/mockups/SCR-02/
@@ -362,7 +362,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U06 — Thiết kế SCR-03 Lịch tháng
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S12
 - **Công việc:** Wireframe + hifi grid 7 cột, day/âm, tháng nhuận, today vs selected, holiday marker, adjacent month, prev/next/picker, detail panel và query state.
 - **Đầu ra:** docs/design/screens/SCR-03-month.md; docs/design/mockups/SCR-03/
@@ -370,7 +370,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U07 — Thiết kế SCR-04 Lịch năm
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** U03,S03,S12
 - **Công việc:** Wireframe + hifi 12 mini months, năm trước/sau/picker, highlight today/lễ, link tới tháng, responsive 1–4 cột.
 - **Đầu ra:** docs/design/screens/SCR-04-year.md; docs/design/mockups/SCR-04/

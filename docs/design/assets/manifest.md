@@ -1,15 +1,17 @@
 # Asset Manifest & Quản lý Bản quyền Tài nguyên UI — Lịch Việt
 
-- **Task ID:** `U02` (khởi tạo) → `U03` (`SCR-00`) → `U04` (cập nhật tài sản `SCR-01`) *(Phase U: `U01`–`U13`)*
+- **Task ID:** `U02` (khởi tạo) → `U03` (`SCR-00`) → `U04` (`SCR-01`) → `U05` (`SCR-02`) → `U06` (cập nhật tài sản `SCR-03`) *(Phase U: `U01`–`U13`)*
 - **Ngày lập:** `2026-12-18`
-- **Trạng thái:** **`IN_REVIEW` (`U04`)** *(Đã nghiệm thu `U02` [`DONE`] và `U03` [`DONE`]; đã bổ sung 2 ảnh mockup `SCR-01` đã duyệt `AST-U04-01`–`02` từ `TASK/U04`)*
+- **Trạng thái:** **`IN_REVIEW` (`U06`)** *(Đã nghiệm thu `U02`–`U05` [`DONE`]; đã bổ sung 2 ảnh mockup `SCR-03` đã duyệt `AST-U06-01`–`02` từ `TASK/U06`)*
 - **Tham chiếu bắt buộc:**
   - [design-system.md](../design-system.md) (`U02` — `DONE`)
   - [SCR-00-shell.md](../screens/SCR-00-shell.md) & [components.md](../components.md) (`U03` — `DONE`)
-  - [SCR-01-home.md](../screens/SCR-01-home.md) & [mockups/SCR-01/README.md](../mockups/SCR-01/README.md) (`U04` — `IN_REVIEW`)
+  - [SCR-01-home.md](../screens/SCR-01-home.md) & [mockups/SCR-01/README.md](../mockups/SCR-01/README.md) (`U04` — `DONE`)
+  - [SCR-02-day.md](../screens/SCR-02-day.md) & [mockups/SCR-02/README.md](../mockups/SCR-02/README.md) (`U05` — `DONE`)
+  - [SCR-03-month.md](../screens/SCR-03-month.md) & [mockups/SCR-03/README.md](../mockups/SCR-03/README.md) (`U06` — `IN_REVIEW`)
   - [ADR-009.md](../../adr/ADR-009.md) (`Palette, Font CSP & Nhận diện`)
   - [security-operations.md](../security-operations.md) (`D-S14-01`: CSP `font-src 'self'`, `img-src 'self' data:`)
-  - [TASK/U02](../../../TASK/U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens%20(done).md) · [TASK/U03](../../../TASK/U03%20Thi%E1%BA%BFt%20k%E1%BA%BF%20App%20Shell%20v%C3%A0%20component%20shared%20(done).md) · [TASK/U04](../../../TASK/U04%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-01%20Trang%20ch%E1%BB%A7%20H%C3%B4m%20nay.md)
+  - [TASK/U02](../../../TASK/U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens%20(done).md) · [TASK/U03](../../../TASK/U03%20Thi%E1%BA%BFt%20k%E1%BA%BF%20App%20Shell%20v%C3%A0%20component%20shared%20(done).md) · [TASK/U04](../../../TASK/U04%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-01%20Trang%20ch%E1%BB%A7%20H%C3%B4m%20nay%20(done).md) · [TASK/U05](../../../TASK/U05%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-02%20L%E1%BB%8Bch%20ng%C3%A0y%20(done).md) · [TASK/U06](../../../TASK/U06%20Thi%E1%BA%BFt%20k%E1%BA%BF%20SCR-03%20L%E1%BB%8Bch%20th%C3%A1ng.md)
 
 ---
 
@@ -21,11 +23,11 @@
    - Không sao chép logo, icon độc quyền, hình minh họa hay tài sản có bản quyền từ các ứng dụng/website Lịch Vạn Niên khác.
    - Mọi SVG thương hiệu (`lv-logo-mark.svg`) và họa tiết tiết chế của *Lịch Việt* là thiết kế vector nguyên bản cho dự án.
 3. **Ranh giới Tham chiếu vs Dữ liệu Thật (`TASK/U02` §6.8):**
-   - Các ảnh moodboard/mockup trong `docs/design/assets/` và `docs/design/mockups/` **chỉ là tư liệu thiết kế tham chiếu**, **không** đưa vào `apps/web/public/` và **không** trích xuất ngày âm/dương minh họa trong ảnh (`17/03/2025`, `18/02/Ất Tỵ`, `17/06/2025`, `12/05`, `Kỷ Mão`) làm dữ liệu thật hoặc fixture kiểm thử.
+   - Các ảnh moodboard/mockup trong `docs/design/assets/` và `docs/design/mockups/` **chỉ là tư liệu thiết kế tham chiếu**, **không** đưa vào `apps/web/public/` và **không** trích xuất ngày âm/dương minh họa trong ảnh (`17/03/2025`, `18/02/Ất Tỵ`, `17/06/2025`, `12/05`, `Kỷ Mão`, `25/12/2026`, `Tháng 12/2026`, `18/12 Hôm nay`) làm dữ liệu thật hoặc fixture kiểm thử.
 
 ---
 
-## 2. Danh mục Tài nguyên Hiện có (`U02`–`U04` — Đã lưu & Kiểm tra SHA-256)
+## 2. Danh mục Tài nguyên Hiện có (`U02`–`U06` — Đã lưu & Kiểm tra SHA-256)
 
 | Asset ID | Đường dẫn trong Repo | Kích thước / Dung lượng | SHA-256 Checksum | Nguồn gốc & Giấy phép | Trạng thái & Quy tắc sử dụng |
 |---|---|---|---|---|---|
@@ -35,6 +37,10 @@
 | **`AST-U03-02`** | [scr-00-shell-mobile.jpg](./scr-00-shell-mobile.jpg) | `1145 × 764 px` · `102,535 bytes` (`image/jpeg`) | `6feb977138284ca111cd9dadc29c235408ddd0ecfb12a4343f0e8c9a78042d1a` | Ảnh mockup `SCR-00` Mobile (`Menu đóng` & `Menu mở`) do Chủ dự án cung cấp & phê duyệt tại `U03` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu Mobile Top Bar thống nhất logo `AST-U02-01`, nút `☰ Menu` và Slide-over Drawer (5 mục MVP + `Giới thiệu`, `Chính sách`), hỗ trợ `Escape`/focus trap/focus return/touch `>= 44px`. Nhãn `"Minh họa"` và `"Tháng 3 năm 2025"` không đưa vào production. |
 | **`AST-U04-01`** | [scr-01-home-desktop.jpg](../mockups/SCR-01/scr-01-home-desktop.jpg) | `1082 × 769 px` · `119,456 bytes` (`image/jpeg`) | `a836ff4d6037ffa0c058d67722eb0e68ef24a1ba1d32f6df699cef3105686932` | Ảnh mockup `SCR-01` Desktop do Chủ dự án cung cấp & phê duyệt tại `U04` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 2 cột Trang chủ (`DayHero` trái, `CompactMonthGrid` + `UpcomingHolidays` phải). *Lưu ý hiệu chỉnh:* ẩn Breadcrumb trên `/`; không làm mờ ngày `19`, `25`, `26` cùng tháng; bổ sung số âm trong ô lịch tháng; không hardcode `18/12/2026`, `25/12 Giáng sinh`, `01/01 Tết Dương lịch`. |
 | **`AST-U04-02`** | [scr-01-home-mobile.jpg](../mockups/SCR-01/scr-01-home-mobile.jpg) | `538 × 779 px` · `64,053 bytes` (`image/jpeg`) | `471df49a7317b5e3caaad151a618fd4eefa41e666db80c0edec009b04296894e` | Ảnh mockup `SCR-01` Mobile do Chủ dự án cung cấp & phê duyệt tại `U04` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 1 cột Mobile `390px`. *Lưu ý hiệu chỉnh:* tách `DateNavigator mode="day"` khỏi thanh tháng; bổ sung số âm vào ô lịch; ẩn họa tiết `AST-MOTIF-01` dưới `768px`; kế thừa đầy đủ Footer `U03` (4 link + logo + metadata). |
+| **`AST-U05-01`** | [scr-02-day-desktop.jpg](../mockups/SCR-02/scr-02-day-desktop.jpg) | `719 × 778 px` · `100,644 bytes` (`image/jpeg`) | `5be21da689a9fc94c57a0c4cd7429080c9bc34441de1fe611a7c5ce162108064` | Ảnh mockup `SCR-02` Desktop do Chủ dự án cung cấp & phê duyệt tại `U05` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 2 cột Desktop `Lịch ngày` (`DayHero` trái, `InfoCard` phải, `HourTable` 13 segments bên dưới). *Lưu ý hiệu chỉnh:* đặt `activeNav="none"` (không gạch chân `Hôm nay`), Breadcrumb 4 cấp đồng bộ JSON-LD, thêm CTA `Xem lịch tháng`, không hardcode `25/12/2026` / `Giáng sinh`. |
+| **`AST-U05-02`** | [scr-02-day-mobile.jpg](../mockups/SCR-02/scr-02-day-mobile.jpg) | `513 × 761 px` · `63,399 bytes` (`image/jpeg`) | `89ee09f05c110991e4feec9e8a38882cbad512297af4d6f64cfd1368bd36cdc6` | Ảnh mockup `SCR-02` Mobile do Chủ dự án cung cấp & phê duyệt tại `U05` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 1 cột Mobile `390px` (`DateNavigator`, `DayHero`, `InfoCard`, `HourTable` 13 segments, disclaimer). *Lưu ý hiệu chỉnh:* ẩn `AST-MOTIF-01` dưới `768px`, thêm CTA `Xem lịch tháng`, dùng nhãn chữ cho trạng thái giờ (không chỉ màu), kế thừa đầy đủ Footer `U03`. |
+| **`AST-U06-01`** | [scr-03-month-desktop.jpg](../mockups/SCR-03/scr-03-month-desktop.jpg) | `1065 × 767 px` · `129,320 bytes` (`image/jpeg`) | `a2c479dd26ce3b24233f0607a5d0ead104462be5dd2976c4eaa5c4b79581ee29` | Ảnh mockup `SCR-03` Desktop do Chủ dự án cung cấp & phê duyệt tại `U06` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 70/30 Desktop `Lịch tháng` (Lưới 7×6 `T2`–`CN` bên trái + `SelectedDayDetailPanel` bên phải + Legend bar). *Lưu ý hiệu chỉnh:* Breadcrumb 3 cấp đồng bộ JSON-LD, phân biệt `Today` vs `Selected` vs `Today+Selected` theo `U02`/`U03`, thay `–` bằng số âm thật + badge `Tháng nhuận`, thêm `Sự kiện trong tháng`, bỏ nhãn `"Minh họa"`, kế thừa đầy đủ Footer `U03`. |
+| **`AST-U06-02`** | [scr-03-month-mobile.jpg](../mockups/SCR-03/scr-03-month-mobile.jpg) | `514 × 761 px` · `69,039 bytes` (`image/jpeg`) | `9047909b0ea574b8cb5d5fc4d7991d99391a7e22b3d338a6982b49c6ddce0f6c` | Ảnh mockup `SCR-03` Mobile do Chủ dự án cung cấp & phê duyệt tại `U06` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Tham chiếu bố cục 1 cột Mobile `390px` (lưới đủ 7 cột không tràn ngang, panel chi tiết xếp dưới lưới). *Lưu ý hiệu chỉnh:* **sửa lỗi tô đỏ cột `T7`** (chỉ `CN` màu đỏ cuối tuần, `T7` dùng `#232522`), ẩn `AST-MOTIF-01` dưới `768px`, thêm `Sự kiện trong tháng`, kế thừa đầy đủ Footer `U03`. |
 
 ---
 

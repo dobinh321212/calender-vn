@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U03,S03,S04
 
@@ -16,9 +16,9 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Mỗi dữ liệu hiển thị có nguồn contract.
-- [ ] thông tin dân gian tách rõ.
-- [ ] CTA/keyboard/focus/disabled đúng, desktop/mobile được duyệt.
+- [x] Mỗi dữ liệu hiển thị có nguồn contract.
+- [x] thông tin dân gian tách rõ.
+- [x] CTA/keyboard/focus/disabled đúng, desktop/mobile được duyệt.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -41,7 +41,7 @@ Mobile web UI mockup 390px for 'Lịch Việt' Day Detail Page, vertical stack: 
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-02` theo 2 mockup Desktop & Mobile Web đính kèm; sẵn sàng cho Developer hoàn thiện `docs/design/screens/SCR-02-day.md`, `docs/design/mockups/SCR-02/README.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng `SCR-02` theo 2 mockup Desktop & Mobile Web đính kèm; **Reviewer Agent [`5ce8324a`] đã kiểm tra độc lập vòng 1/3 và trả kết quả `APPROVED`**, đạt 3/3 AC, `121/121` liên kết hợp lệ, 0 findings chặn và 0 code/DB trước `G02`). *(Lưu ý chuyển tiếp `W07`: căn cứ phát hiện badge `annotate-swap` theo thuộc tính `dateBasis === 'official-announcement'`, `isOfficialDayOff === false`, `shortNote`/`announcementRef`.)*
 - **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U05` (`SCR-02`):**
   1. Tuân thủ Design System `U02` ([design-system.md](../docs/design/design-system.md)) và App Shell `U03` ([SCR-00-shell.md](../docs/design/screens/SCR-00-shell.md), [components.md](../docs/design/components.md)).
   2. **Layout:** Desktop bố cục **2 cột**, Mobile bố cục **1 cột** (`360px`–`1440px+`, không tràn ngang trên Mobile Web).
