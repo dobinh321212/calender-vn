@@ -1,0 +1,54 @@
+# Asset Manifest & Quản lý Bản quyền Tài nguyên UI — Lịch Việt
+
+- **Task ID:** `U02` — Thiết kế nhận diện và design tokens *(Phase U: `U01`–`U13`)*
+- **Ngày lập:** `2026-12-18`
+- **Trạng thái:** **`IN_REVIEW`** *(Đồng đầu ra với [docs/design/design-system.md](../design-system.md); ghi nhận 2 ảnh moodboard đã lưu & phê duyệt cho `U02`, đồng thời đăng ký kế hoạch tài sản cho `U03`–`U13` và `W01`)*
+- **Tham chiếu bắt buộc:**
+  - [design-system.md](../design-system.md) (`U02`)
+  - [ADR-009.md](../../adr/ADR-009.md) (`Palette, Font CSP & Nhận diện`)
+  - [security-operations.md](../security-operations.md) (`D-S14-01`: CSP `font-src 'self'`, `img-src 'self' data:`)
+  - [TASK/U02](../../../TASK/U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens.md)
+
+---
+
+## 1. Quy tắc Quản trị Tài nguyên & Bản quyền
+
+1. **Nguyên tắc Self-Hosted & Zero External Runtime Dependencies (`D-S14-01`):**
+   - Toàn bộ font chữ, logo, icon và SVG trang trí khi đưa vào ứng dụng (`W01`+) phải được đóng gói nội bộ (`next/font/google` build-time self-host hoặc `apps/web/public/`), tuyệt đối không nạp font/ảnh từ CDN bên thứ ba lúc runtime để giữ chặt CSP (`font-src 'self'`, `img-src 'self' data:`).
+2. **Nguyên tắc Nguyên bản — Không Sao chép (`AC 3`):**
+   - Không sao chép logo, icon độc quyền, hình minh họa hay tài sản có bản quyền từ các ứng dụng/website Lịch Vạn Niên khác.
+   - Mọi SVG thương hiệu (`lv-logo-mark.svg`) và họa tiết tiết chế của *Lịch Việt* là thiết kế vector nguyên bản cho dự án.
+3. **Ranh giới Tham chiếu vs Dữ liệu Thật (`TASK/U02` §6.8):**
+   - Các ảnh moodboard/mockup trong `docs/design/assets/` và `docs/design/mockups/` **chỉ là tư liệu thiết kế tham chiếu**, **không** đưa vào `apps/web/public/` và **không** trích xuất ngày âm/dương minh họa trong ảnh (`17/03/2025`, `18/02/Ất Tỵ`, `17/06/2025`, `12/05`, `Kỷ Mão`) làm dữ liệu thật hoặc fixture kiểm thử.
+
+---
+
+## 2. Danh mục Tài nguyên Hiện có (`U02` — Đã lưu & Kiểm tra SHA-256)
+
+| Asset ID | Đường dẫn trong Repo | Kích thước / Dung lượng | SHA-256 Checksum | Nguồn gốc & Giấy phép | Trạng thái & Quy tắc sử dụng |
+|---|---|---|---|---|---|
+| **`AST-U02-01`** | [moodboard-desktop.jpg](./moodboard-desktop.jpg) | `1008 × 703 px` · `145,794 bytes` (`image/jpeg`) | `a95c2a1ae5c21fa938e1668c3161b8c4101698cfe6b25ae43d566354abd47da8` | Ảnh moodboard AI do Chủ dự án cung cấp & phê duyệt tại `U02` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Chỉ dùng làm tham chiếu cho `U02`–`U12`; **nguồn chuẩn cho hình khối Logo** (tờ lịch + trăng khuyết). *Lưu ý sửa lỗi:* lưới tháng trong ảnh thiếu ngày `31/03`; ngày mẫu chỉ mang tính minh họa. |
+| **`AST-U02-02`** | [moodboard-mobile.jpg](./moodboard-mobile.jpg) | `517 × 693 px` · `57,824 bytes` (`image/jpeg`) | `3ab914f20f92e3a99509ec59cd19c220b4af466630f8865e63b2238a1d3ba18f` | Ảnh moodboard AI do Chủ dự án cung cấp & phê duyệt tại `U02` (`2026-12-18`), quyền sử dụng nội bộ dự án *Lịch Việt*. | **`Approved Reference`** — Chỉ dùng làm tham chiếu bố cục mobile `390px` & nút/input lỗi. *Lưu ý sửa lỗi:* **không dùng logo trăng+mây** trong ảnh (dùng thống nhất logo từ `AST-U02-01`), và thay bottom bar 3 mục bằng **Mobile Top Bar + Accessible Drawer 5 mục MVP** (`U01`). |
+
+---
+
+## 3. Danh mục Tài nguyên Thiết kế & Sản phẩm Dự kiến (`U03`–`U13` & `W01`+)
+
+> Các tài sản dưới đây **chưa tạo file code/binary trong `apps/web/` trước Design Gate `G02`**; cột *Mốc tạo* chỉ rõ task chịu trách nhiệm tạo và kiểm định.
+
+| Asset ID | Tên / Đường dẫn Dự kiến | Loại | Nguồn & Giấy phép | Đích sử dụng | Mốc tạo |
+|---|---|---|---|---|---|
+| **`AST-FONT-01`** | `Be Vietnam Pro` (`next/font/google` self-hosted WOFF2) | Web Font (`vietnamese`, `latin`; weights `400, 500, 600, 700`) | Google Fonts — **SIL Open Font License 1.1** (tự đóng gói khi build, không gọi CDN ngoài lúc runtime) | Toàn bộ giao diện `SCR-00`–`SCR-07` | `W01` |
+| **`AST-ICON-01`** | `lucide-react` (chỉ import các icon dùng thật, tree-shaken SVG) | Icon System (`1.75px` stroke, `20px`/`24px`) | **ISC License** (pin version tại `F01`) | Điều hướng, `DateNavigator`, `StatusBanner`, `ConverterForm`, Mobile Menu | `F01` / `W01` |
+| **`AST-BRAND-01`** | `lv-logo-mark.svg` *(thiết kế vector theo `AST-U02-01`: tờ lịch + trăng khuyết)* | SVG Logo nguyên bản (`viewBox="0 0 32 32"`) | Tự tạo cho dự án *Lịch Việt* (100% nguyên bản) | Header Desktop & Mobile (`SCR-00`), Prototype (`U12`) | `U03` (spec/SVG) · `W01` (app) |
+| **`AST-BRAND-02`** | `favicon.ico`, `icon.svg`, `apple-touch-icon.png` | App Icons & Metadata | Xuất từ `AST-BRAND-01` | Next.js App Router metadata (`SCR-00`) | `W01` |
+| **`AST-MOTIF-01`** | `lv-motif-corner.svg`, `lv-motif-divider.svg` *(họa tiết Việt tiết chế)* | SVG trang trí (`aria-hidden="true"`, opacity `<= 15%`) | Tự tạo cho dự án *Lịch Việt* (nét kỷ hà tối giản, không dùng ảnh raster nặng) | Điểm nhấn nhẹ góc `DayHero` Desktop / đường chia mục (ẩn nếu làm rối Mobile `360px`) | `U03`/`U04` (spec) · `W01` (app) |
+| **`AST-MOCK-01..07`** | `docs/design/mockups/SCR-01/` .. `SCR-07/` | Screen Mockup Images (`1440px` & `390px`) | Chủ dự án duyệt qua từng task `U04`–`U10` | Nghiệm thu `U11`–`U13` trước `G02` | `U04`–`U10` |
+
+---
+
+## 4. Kiểm tra Tuân thủ Bảo mật, Hiệu năng & License
+
+- **License hợp lệ cho MVP thương mại / mã nguồn mở:** `SIL OFL 1.1` (`Be Vietnam Pro`), `ISC` (`lucide-react`), vector tự tạo (thuộc quyền sở hữu dự án). Không dùng font thương mại chưa mua bản quyền hoặc icon từ bộ không rõ license.
+- **Không lộ tài nguyên nhạy cảm / không tracking:** Zero external image CDN, zero external font CDN (`D-S14-01`), zero analytics pixel.
+- **Kiểm soát dung lượng tải đầu trang (`NFR-02`, `NFR-04`):** Hạn chế tối đa số weight font (`400, 500, 600, 700`), ưu tiên SVG gọn nhẹ thay cho ảnh nền raster để không làm tăng `LCP` hoặc `CLS`.

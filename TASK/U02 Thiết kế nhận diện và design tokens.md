@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_PROGRESS` — chờ Chủ dự án chọn concept & tạo/duyệt hình ảnh UI)
+- **Status:** `inprogress` (`IN_REVIEW`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U01
 
@@ -16,9 +16,9 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] Chủ dự án chọn concept.
-- [ ] token semantic và sample UI có thể tái sử dụng.
-- [ ] không sao chép giao diện.
+- [x] Chủ dự án chọn concept *(đã phê duyệt `Modern Vietnamese Calendar` + 2 ảnh moodboard tham chiếu ngày `2026-12-18`)*.
+- [x] token semantic và sample UI có thể tái sử dụng *(hoàn thiện trong `docs/design/design-system.md` & `docs/adr/ADR-009.md` kèm kiểm định contrast WCAG 2.2 AA)*.
+- [x] không sao chép giao diện *(thiết kế gốc Modern Vietnamese Calendar, asset manifest & license kiểm tra tại `docs/design/assets/manifest.md`)*.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -41,4 +41,18 @@ Mobile UI component sheet for Vietnamese Perpetual Calendar (Lịch Việt), 390
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Đang tạm dừng (`IN_PROGRESS`) tại bước yêu cầu Chủ dự án chọn concept và tạo/cung cấp hoặc duyệt hình ảnh UI Desktop (`1440px`) & Mobile (`390px`) theo Mục 5 trước khi triển khai `docs/design/design-system.md` và `docs/design/assets/manifest.md`.*
+- **Trạng thái:** `IN_REVIEW` (2026-12-18 — Chủ dự án đã phê duyệt định hướng Design System `U02` và cung cấp 2 ảnh moodboard tham chiếu; Developer đã hoàn thiện `docs/design/design-system.md`, `docs/design/assets/manifest.md` và `docs/adr/ADR-009.md`, chuyển `IN_REVIEW` chờ Reviewer Agent độc lập kiểm định).
+- **Quyết định & Yêu cầu đã được Chủ dự án chốt cho `U02`:**
+  1. **Concept:** `Modern Vietnamese Calendar`.
+  2. **Palette & Chế độ:** Light Mode; đỏ son (`#A52B33`), kem giấy (`#F8F5EF`), trắng (`#FFFFFF`), vàng đồng (`#A77C3A`), chữ charcoal (`#232522`) — cần kiểm định contrast WCAG 2.2 AA (lưu ý nếu vàng đồng `#A77C3A` không đủ `4.5:1` cho chữ nhỏ thì chỉ dùng trang trí/nét/lớn và quy định token chữ tương phản chuẩn thay thế).
+  3. **Typography:** Font `Be Vietnam Pro`, **self-hosted** (`next/font` / WOFF2 nội bộ, đồng bộ CSP `S14`).
+  4. **Responsive:** Desktop / Tablet / Mobile Web (`360px`–`1440px+`).
+  5. **Logo tạm thời:** Biểu tượng **lịch kết hợp trăng khuyết theo moodboard Desktop** (`docs/design/assets/moodboard-desktop.jpg`), **thống nhất trên mọi thiết bị** (khắc phục sự khác biệt logo giữa bản Desktop và Mobile).
+  6. **Họa tiết văn hóa Việt Nam:** Sử dụng **tiết chế** (làm điểm nhấn nhẹ, không làm rối hoặc giảm tương phản nội dung).
+  7. **Tài liệu tham chiếu hình ảnh đã lưu trong repo:**
+     - [docs/design/assets/moodboard-desktop.jpg](../docs/design/assets/moodboard-desktop.jpg) (`sha256: a95c2a1ae5c21fa938e1668c3161b8c4101698cfe6b25ae43d566354abd47da8`)
+     - [docs/design/assets/moodboard-mobile.jpg](../docs/design/assets/moodboard-mobile.jpg) (`sha256: 3ab914f20f92e3a99509ec59cd19c220b4af466630f8865e63b2238a1d3ba18f`)
+  8. **Ràng buộc dữ liệu & Khắc phục lỗi moodboard AI:**
+     - **Tuyệt đối không sao chép dữ liệu ngày âm/dương minh họa từ 2 ảnh** (ảnh chỉ là moodboard tham chiếu, ngày mẫu `17/03/2025` / `17/06/2025` / `Kỷ Mão` chưa được kiểm chứng và không dùng làm fixture).
+     - Ghi nhận rõ các điểm moodboard AI chưa chuẩn để khắc phục ở UI chính thức: lưới tháng Desktop thiếu ngày `31/03`, logo hai bản khác nhau (chốt dùng bản Desktop), và thanh điều hướng Mobile ở ảnh mẫu chỉ có 3 mục (trong khi điều hướng chính thức `U01` dùng Mobile Top Bar + Accessible Drawer đủ `5` mục MVP).
+  9. **Chuẩn hóa bắt buộc trong `design-system.md` & `assets/manifest.md`:** Trạng thái `selected`, `today`, `holiday`, `disabled`, `hover`, `focus`, `error` (và `unavailable`/`outside-month`); kiểm tra contrast WCAG AA, kích thước nút bấm (`>= 44x44px` trên mobile), khả năng điều hướng bàn phím; hoàn thiện design tokens, typography, spacing, component specifications và asset manifest. Không viết production code trước `G02`.
