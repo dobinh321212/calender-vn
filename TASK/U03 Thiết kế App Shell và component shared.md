@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U02,S11
 
@@ -40,4 +40,16 @@ Mobile web UI 390px header and slide-over accessible menu drawer for 'Lịch Vi�
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- **Trạng thái:** `IN_PROGRESS` (2026-12-18 — Chủ dự án đã phê duyệt định hướng UI `SCR-00` theo 2 ảnh mockup Desktop & Mobile Web đính kèm; sẵn sàng cho Developer triển khai `docs/design/screens/SCR-00-shell.md`, `docs/design/components.md` và cập nhật `docs/design/assets/manifest.md`).
+- **Quyết định & Yêu cầu phê duyệt từ Chủ dự án cho `U03` (`SCR-00`):**
+  1. Giữ nguyên Design System `U02` ([design-system.md](../docs/design/design-system.md)).
+  2. **Logo thống nhất:** Tờ lịch kết hợp trăng khuyết trên cả Desktop và Mobile.
+  3. **Desktop Header:** Gồm đúng **5 menu MVP** (`Hôm nay`, `Lịch tháng`, `Lịch năm`, `Đổi ngày`, `Ngày lễ`).
+  4. **Mobile Header:** Sử dụng **Hamburger Menu** và **Slide-over Drawer** (gồm 5 mục MVP + `Giới thiệu`, `Chính sách`).
+  5. **Chuẩn hóa component shared:** `Breadcrumb`, `DateNavigator` (tái sử dụng cho các màn hình phù hợp), `Footer` (mobile tự xuống dòng, không tràn ngang), date picker, calendar cells, day hero, info card, result/error/unavailable.
+  6. **Accessibility & Keyboard cho Mobile Drawer & Menu:** Hỗ trợ `Escape`, focus trap, khôi phục focus về nút mở menu khi đóng, tự đóng khi chọn menu; menu active có `aria-current="page"` và dấu hiệu nhận biết ngoài màu sắc (vd: gạch chân / nền pill + viền / font weight).
+  7. **Touch target & Responsive:** Touch target tối thiểu **`44px`**, responsive `360px`–`1440px+` không tràn ngang, heading hierarchy chuẩn, **không bổ sung tính năng ngoài MVP** (`href="#"` / menu `P1`–`P3`).
+  8. **Ràng buộc dữ liệu & Pre-G02:** Ngày và nội dung minh họa trong ảnh (`Tháng 3 năm 2025`, nhãn `"Minh họa"`) **không sử dụng làm dữ liệu production**. Không viết production code trước `G02`.
+- **Ảnh mockup tham chiếu đã lưu & kiểm tra checksum:**
+  - Desktop (`1440px` ref): [docs/design/assets/scr-00-shell-desktop.jpg](../docs/design/assets/scr-00-shell-desktop.jpg) (`sha256: 1acf1cfc10d6f95da0218036625605aff5d0c72b4be29c5ac0c302ef677e4d1d`)
+  - Mobile (`390px` ref): [docs/design/assets/scr-00-shell-mobile.jpg](../docs/design/assets/scr-00-shell-mobile.jpg) (`sha256: 6feb977138284ca111cd9dadc29c235408ddd0ecfb12a4343f0e8c9a78042d1a`)

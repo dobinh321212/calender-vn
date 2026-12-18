@@ -29,5 +29,6 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [S14 Thiết kế bảo mật, privacy và vận hành (done).md](./S14%20Thi%E1%BA%BFt%20k%E1%BA%BF%20b%E1%BA%A3o%20m%E1%BA%ADt%2C%20privacy%20v%C3%A0%20v%E1%BA%ADn%20h%C3%A0nh%20(done).md)
   - [S15 Nghiệm thu System Design (done).md](./S15%20Nghi%E1%BB%87m%20thu%20System%20Design%20(done).md)
   - [U01 Thiết kế sitemap và user flows (done).md](./U01%20Thi%E1%BA%BFt%20k%E1%BA%BF%20sitemap%20v%C3%A0%20user%20flows%20(done).md)
-- `inprogress`: [U02 Thiết kế nhận diện và design tokens.md](./U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens.md) (`IN_PROGRESS` — chờ Chủ dự án chọn concept & tạo/duyệt ảnh UI)
-- `open`: `U03` – `X11` (70 task còn lại)
+  - [U02 Thiết kế nhận diện và design tokens (done).md](./U02%20Thi%E1%BA%BFt%20k%E1%BA%BF%20nh%E1%BA%ADn%20di%E1%BB%87n%20v%C3%A0%20design%20tokens%20(done).md)
+- `inprogress`: [U03 Thiết kế App Shell và component shared.md](./U03%20Thi%E1%BA%BFt%20k%E1%BA%BF%20App%20Shell%20v%C3%A0%20component%20shared.md) (`IN_PROGRESS` — chờ Chủ dự án tạo/duyệt ảnh UI `SCR-00`)
+- `open`: `U04` – `X11` (69 task còn lại)

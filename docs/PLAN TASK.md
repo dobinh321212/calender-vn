@@ -330,7 +330,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U02 — Thiết kế nhận diện và design tokens
 
-- **Status:** IN_REVIEW | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** U01
 - **Công việc:** Đề xuất 2–3 concept riêng, palette đỏ son/kem hoặc phương án khác, font tiếng Việt, spacing, grid, radius, logo/icon; review license/contrast.
 - **Đầu ra:** docs/design/design-system.md; docs/design/assets/manifest.md
@@ -338,7 +338,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### U03 — Thiết kế App Shell và component shared
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** U02,S11
 - **Công việc:** Header desktop, mobile menu, footer, breadcrumbs, DateNavigator, date picker, calendar cells, day hero, info card, result/error; quy tắc aria/focus, trạng thái.
 - **Đầu ra:** docs/design/screens/SCR-00-shell.md; docs/design/components.md

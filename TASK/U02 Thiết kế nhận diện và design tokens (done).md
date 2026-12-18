@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** U — UI/UX Design từng màn hình (13 task)
 - **Mục tiêu Phase:** Thiết kế riêng từng màn hình, desktop và mobile browser; prototype + component + state matrix.
-- **Status:** `inprogress` (`IN_REVIEW`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** U01
 
@@ -41,7 +41,7 @@ Mobile UI component sheet for Vietnamese Perpetual Calendar (Lịch Việt), 390
 ```
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- **Trạng thái:** `IN_REVIEW` (2026-12-18 — Chủ dự án đã phê duyệt định hướng Design System `U02` và cung cấp 2 ảnh moodboard tham chiếu; Developer đã hoàn thiện `docs/design/design-system.md`, `docs/design/assets/manifest.md` và `docs/adr/ADR-009.md`, chuyển `IN_REVIEW` chờ Reviewer Agent độc lập kiểm định).
+- **Trạng thái:** `DONE` (2026-12-18 — Chủ dự án đã phê duyệt định hướng Design System `U02` (`Modern Vietnamese Calendar`) + 2 ảnh moodboard tham chiếu; **Reviewer Agent [`e8e1d09b`] đã `APPROVED` vòng 1/1**, đạt 3/3 AC, khớp 23/23 cặp màu WCAG 2.2 AA và `0` production code trước `G02`). *(Ghi chú minor: bổ sung biến CSS `--lv-space-10` và `--lv-space-16` vào `:root` khi triển khai `U03`/`W01`).*
 - **Quyết định & Yêu cầu đã được Chủ dự án chốt cho `U02`:**
   1. **Concept:** `Modern Vietnamese Calendar`.
   2. **Palette & Chế độ:** Light Mode; đỏ son (`#A52B33`), kem giấy (`#F8F5EF`), trắng (`#FFFFFF`), vàng đồng (`#A77C3A`), chữ charcoal (`#232522`) — cần kiểm định contrast WCAG 2.2 AA (lưu ý nếu vàng đồng `#A77C3A` không đủ `4.5:1` cho chữ nhỏ thì chỉ dùng trang trí/nét/lớn và quy định token chữ tương phản chuẩn thay thế).
