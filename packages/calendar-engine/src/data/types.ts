@@ -1,39 +1,41 @@
 /**
- * Pure TypeScript reference data & repository contracts for Lich Viet (F03).
+ * Pure TypeScript reference data & repository contracts for Lich Viet (F03 / C01).
  *
  * Strictly framework-independent: zero imports from React, Next.js, Prisma,
  * MySQL/MariaDB, Node.js fs/process, DOM, or system clocks.
  *
- * Civil dates are represented purely as structured integer tuples (`SolarDate`)
- * or ISO civil date strings (`YYYY-MM-DD`) — never Unix timestamps.
- * Lunar leap months are represented via `isLeapMonth: boolean` or
- * `LeapMonthPolicy` — `month = 13` is strictly forbidden.
+ * Reuses core domain types (`SolarDate`, `Result`, `CalendarErrorCode`, etc.)
+ * from `../domain` to maintain a single source of truth without duplication.
  */
 
-export interface SolarDate {
-  readonly year: number;
-  readonly month: number;
-  readonly day: number;
-}
+import type {
+  CalendarError,
+  CalendarErrorCode,
+  CalendarInputField,
+  CanChiConventionId,
+  DataStatus,
+  HolidayCategory,
+  HolidaySignificance,
+  LeapMonthPolicy,
+  OfficialDayOffScope,
+  Result,
+  SolarDate,
+  SolarYearRange,
+} from "../domain";
 
-export type CalendarErrorCode =
-  | "INVALID_DATE"
-  | "OUT_OF_SUPPORTED_RANGE"
-  | "INVALID_LEAP_MONTH"
-  | "INVALID_LUNAR_DAY"
-  | "DATA_UNAVAILABLE";
-
-export type CalendarInputField = "year" | "month" | "day" | "isLeapMonth" | "date" | "range";
-
-export interface CalendarError {
-  readonly ok: false;
-  readonly code: CalendarErrorCode;
-  readonly message: string;
-  readonly field?: CalendarInputField;
-  readonly details?: Readonly<Record<string, string | number | boolean>>;
-}
-
-export type Result<T> = { readonly ok: true; readonly data: T } | CalendarError;
+export type {
+  CalendarError,
+  CalendarErrorCode,
+  CalendarInputField,
+  CanChiConventionId,
+  HolidayCategory,
+  HolidaySignificance,
+  LeapMonthPolicy,
+  OfficialDayOffScope,
+  Result,
+  SolarDate,
+  SolarYearRange,
+};
 
 export type RuleLifecycleStatus = "draft" | "published" | "retired";
 
@@ -59,12 +61,6 @@ export type HolidayRuleBasis = "solar" | "lunar";
 
 export type HolidayRecurrence = "annual" | "lunar-monthly";
 
-export type HolidayCategory = "public-holiday" | "commemoration" | "tradition";
-
-export type LeapMonthPolicy = "regular-only" | "leap-only" | "both";
-
-export type HolidaySignificance = "major" | "standard" | "monthly-observance";
-
 export interface HolidayRuleRecord {
   readonly id: string;
   readonly ruleKey: string;
@@ -88,8 +84,6 @@ export type HolidayOverrideAction = "add-day-off" | "replace-rule" | "cancel" | 
 
 export type HolidayOverrideType = HolidayOverrideAction;
 
-export type OfficialDayOffScope = "all" | "public-sector" | "note-enterprise";
-
 export interface HolidayOverrideRecord {
   readonly id: string;
   readonly overrideKey: string;
@@ -109,9 +103,7 @@ export interface HolidayOverrideRecord {
 
 export type CulturalRuleDomain = "can-chi" | "solar-terms" | "auspicious-hours";
 
-export type CulturalAvailabilityStatus = "verified" | "unavailable";
-
-export type CanChiConventionId = "vn-canchi-tet-lunar-v1" | "vn-canchi-tietkhi-v1";
+export type CulturalAvailabilityStatus = DataStatus;
 
 export type AuspiciousHoursMidnightConvention = "H1-civil-day" | "H2-next-day-da-ty";
 
@@ -152,11 +144,6 @@ export interface CulturalRuleSetRecord {
   readonly canChi: CanChiRuleConfig;
   readonly solarTerm: SolarTermRuleConfig;
   readonly auspiciousHours: AuspiciousHoursRuleConfig;
-}
-
-export interface SolarYearRange {
-  readonly minSolarYear: number;
-  readonly maxSolarYear: number;
 }
 
 export interface RuleVersionSummary {

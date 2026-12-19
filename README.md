@@ -36,7 +36,7 @@
 | **Lint & Format (`F02`)** | ESLint 9 Flat Config + Prettier | `eslint 9.39.5`, `@eslint/js 9.39.5`, `typescript-eslint 8.76.0`, `eslint-config-prettier 10.2.0`, `prettier 3.10.3` | Cưỡng chế đầy đủ các architecture boundary & security rules trong [`eslint.config.mjs`](./eslint.config.mjs) |
 | **Unit & Coverage (`F02`)** | Vitest + V8 Coverage | `vitest 3.2.7`, `@vitest/coverage-v8 3.2.7` | Xuất báo cáo `text`, `json-summary`, `lcov` cho từng workspace |
 | **E2E Runner (`F02`)** | Playwright Test | `@playwright/test 1.66.1` | Cấu hình 5 viewport (`1440`, `1024`, `768`, `390`, `360`) theo `U11` / `G01` |
-| **Astronomy Core (`C01`)** | `astronomy-engine` (`MIT`) | Cài & pin tại `C01` | Bọc sau port `AstronomyProvider` trong `packages/calendar-engine` |
+| **Astronomy Core (`C01`)** | `astronomy-engine` (`MIT`) | `2.1.19` (exact pin, `THIRD_PARTY_LICENSES.md`) | Bọc sau port `AstronomyProvider` trong `packages/calendar-engine` (`ADR-007`) |
 
 ---
 
@@ -193,9 +193,12 @@ lich-viet/
 │   └── calendar-engine/             # @lich-viet/calendar-engine — Pure TypeScript Engine
 │       ├── src/
 │       │   ├── data/                # Pure TS data & RuleRepository contracts (F03 — 0 Node/DB/UI imports)
+│       │   ├── domain/              # Domain types, config, errors, Result<T>, strict validators & AstronomyProvider port (C01)
 │       │   └── index.ts             # Public exports + version metadata
 │       ├── tests/
-│       │   └── index.test.ts        # Baseline unit tests cho Engine exports (F02)
+│       │   ├── index.test.ts        # Baseline unit tests cho Engine exports (F02)
+│       │   └── unit/domain/         # Unit tests cho domain types, config, errors & validators (C01)
+│       ├── THIRD_PARTY_LICENSES.md  # Ghi nhận license MIT cho astronomy-engine@2.1.19 (C01 / DEF-G02-01)
 │       ├── vitest.config.ts         # Vitest + V8 coverage cho calendar-engine (F02)
 │       ├── package.json
 │       ├── tsconfig.json            # lib: ["ES2022"], types: [] (cấm DOM/Node/framework trong src)

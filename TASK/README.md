@@ -47,5 +47,5 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [F02 Thiết lập code quality và test infrastructure (done).md](./F02%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20code%20quality%20v%C3%A0%20test%20infrastructure%20(done).md)
   - [F03 Thiết lập schema và dữ liệu nguồn MVP (done).md](./F03%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20schema%20v%C3%A0%20d%E1%BB%AF%20li%E1%BB%87u%20ngu%E1%BB%93n%20MVP%20(done).md)
   - [F04 Thiết lập môi trường và rule AI triển khai (done).md](./F04%20Thi%E1%BA%BFt%20l%E1%BA%ADp%20m%C3%B4i%20tr%C6%B0%E1%BB%9Dng%20v%C3%A0%20rule%20AI%20tri%E1%BB%83n%20khai%20(done).md)
-- `inprogress`: *(Chưa có — hoàn tất Phase F `4/4`, sẵn sàng khởi chạy `C01`)*
-- `open`: `C01` – `X11` (53 task còn lại)
+- `inprogress`: [C01 Implement domain types, config và errors.md](./C01%20Implement%20domain%20types%2C%20config%20v%C3%A0%20errors.md) (`IN_PROGRESS`)
+- `open`: `C02` – `X11` (52 task còn lại)

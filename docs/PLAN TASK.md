@@ -492,7 +492,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C01 — Implement domain types, config và errors
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** F02,S03
 - **Công việc:** Implement SolarDate/LunarDate/Result/CalendarConfig; immutable rule version; validation shape, range; no framework dependency.
 - **Đầu ra:** packages/calendar-engine/src/domain/; tests/unit/domain/

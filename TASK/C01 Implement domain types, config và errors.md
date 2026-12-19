@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** C — Calendar Engine (12 task)
 - **Mục tiêu Phase:** Phát triển và xác minh lõi lịch dương/âm, dữ liệu văn hóa và aggregate.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** F02,S03
 
@@ -25,4 +25,4 @@
 - **Ràng buộc Giai đoạn Dev/QA:** Chỉ thực hiện khi `G02` (Design Gate) đã `done`; chạy kiểm tra thật (`typecheck`, `lint`, `test`, `build`) và đính kèm bằng chứng trước khi chuyển `done`.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-19`): Dependencies `F02`, `S03` (và toàn bộ Phase F `F01`–`F04`) đã `DONE`. Giao Developer Agent triển khai `packages/calendar-engine/src/domain/`, `packages/calendar-engine/tests/unit/domain/`, và pin `astronomy-engine@2.1.19` (`MIT`, `DEF-G02-01`).*
