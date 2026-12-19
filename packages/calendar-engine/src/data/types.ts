@@ -172,6 +172,7 @@ export interface RuleSnapshot {
   readonly rulesVersion: string;
   readonly schemaVersion: string;
   readonly engineCompatibility: string;
+  readonly status?: RuleLifecycleStatus;
   readonly checksum: string;
   readonly publishedAt?: string;
   readonly supportedSolarRange: SolarYearRange;

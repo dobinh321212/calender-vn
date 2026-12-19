@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** W — Web Implementation (15 task)
 - **Mục tiêu Phase:** Triển khai UI từng màn hình, shared components, SEO và security.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** W01,W02,C12
 
@@ -25,4 +25,4 @@
 - **Ràng buộc Giai đoạn Dev/QA:** Chỉ thực hiện khi `G02` (Design Gate) đã `done`; chạy kiểm tra thật (`typecheck`, `lint`, `test`, `build`) và đính kèm bằng chứng trước khi chuyển `done`.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-21`): Dependencies `W01`, `W02`, `C12` đã `DONE`. Giao Developer Agent triển khai `apps/web/src/components/calendar/DateNavigator/` (3 chế độ `day` | `month` | `year`, nút Trước/Sau/Hôm nay|Năm nay, Picker ngày/tháng/năm có validate & chặn chọn ngoài `[minSolarYear..maxSolarYear]`, disabled biên `1901-01-01` & `2100-12-31`, label rõ ràng, touch target `>= 44px`, keyboard/focus-visible không tràn `360–1440px`, tuân thủ Boundary Rule 2 không import `@lich-viet/calendar-engine` trực tiếp trong `components/`) + tests.*

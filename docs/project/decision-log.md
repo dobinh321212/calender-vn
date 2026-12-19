@@ -147,3 +147,14 @@ Hồ sơ đầy đủ tại [docs/reviews/design-gate.md](../reviews/design-gate
 | **`DEF-G02-06`** | Địa chỉ email hỗ trợ chính thức (`TBD-09` / `SUPPORT_EMAIL`) cho Footer & `SCR-07`. | Chủ dự án | Trước `W13` / `R01` |
 | **`DEF-G02-07`** | Domain chính thức (`SITE_URL` / `TBD-01`) & cấu hình VPS / ngân sách / CI/CD thực tế (`ADR-013`). | Chủ dự án + DevOps | `R01`, `R03`, `R05` |
 | **`DEF-G02-08`** | Kiểm thử tự động Playwright Responsive (`360–1440px`, `200%` zoom), `@axe-core/playwright` (WCAG 2.2 AA), SEO, Performance Baseline & Security trên build Next.js + MySQL Docker thật. | QA / Developer + Reviewer | `Q05`–`Q08` |
+
+---
+
+## 9. Kết quả Phê duyệt Exit Gate `C12` (`APPROVED` — `2026-12-21`, Mở khóa Phase W)
+
+Chủ dự án đã chính thức phê duyệt **Exit Gate `C12`** sau báo cáo kiểm định kỹ thuật [engine-review.md](../reviews/engine-review.md) và nghiệm thu độc lập từ Reviewer Agent (`fa0286b4`):
+
+1. **Chốt `verifiedSolarRange` (`DEF-G02-03` / `ADR-006`):** Công bố dải **`1901–2100`** (`{ "minSolarYear": 1901, "maxSolarYear": 2100 }`) trên phiên bản phát hành mới **`v2026.2`** ([manifest.json](../../apps/web/data/calendar/manifest.json)), giữ nguyên `v2026.1` (`verifiedSolarRange: null`) phục vụ kiểm toán/rollback bất biến.
+2. **Chốt bật cờ `FR-07` (`DEF-G02-04` / `ADR-008` / `ADR-016` Phương án A):** Bật toàn bộ 3 thành phần đã vượt qua kiểm chứng độc lập `C07`–`C09` trên **`v2026.2`** ([cultural-rules.json](../../apps/web/data/calendar/v2026.2/cultural-rules.json)) kèm `10` nguồn `published` trong [sources.json](../../apps/web/data/calendar/v2026.2/sources.json) (`canChi`: `vn-canchi-tet-lunar-v1`, `solarTerm`: `astronomy-engine-2.1.19`, `auspiciousHours`: `H1-civil-day` + `CULTURAL_DISCLAIMER_VI`).
+3. **Đồng bộ kiểm chứng thực tế trên Docker & MySQL 8.4:** Đã chạy `calendar:validate`, `calendar:import --publish` (`v2026.2`), `test:db` (`7/7` pass `T-DB-01`..`T-DB-07` với 100% parity `FileRuleRepository` ↔ `PrismaMySqlRuleRepository`), và `pnpm check` exit `0`.
+4. **Mở khóa Phase W (`W01`–`W15`):** Đóng `C12` → `DONE` và khởi chạy **Phase W — Web Implementation (`W01` — Implement design tokens, typography và App Shell)**.

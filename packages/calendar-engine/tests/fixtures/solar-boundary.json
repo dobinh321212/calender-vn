@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "solar-boundary",
+  "title": "Nhóm A — Gregorian Validation, Toán học Civil Date & Range Boundaries",
+  "description": "Kiểm chứng lịch Gregorian thuần, năm nhuận thế kỷ 1900/2000/2100, cấm silent normalization, ưu tiên lỗi D-S03-02, addSolarDays, ISO weekday và JDN.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-SOL-LEAP-1900",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-02.3"],
+      "input": {
+        "year": 1900,
+        "month": 2,
+        "day": 29
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 1900 chia hết 100 nhưng không chia hết 400 nên không phải năm nhuận Gregorian (tháng 2 có 28 ngày); kiểm tra INVALID_DATE trước OUT_OF_SUPPORTED_RANGE.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-LEAP-2000",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-02.3"],
+      "input": {
+        "year": 2000,
+        "month": 2,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2000,
+          "month": 2,
+          "day": 29
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2000 chia hết cho 400 nên là năm nhuận thế kỷ Gregorian (tháng 2 có 29 ngày).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-LEAP-2100",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-02.3"],
+      "input": {
+        "year": 2100,
+        "month": 2,
+        "day": 29
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2100 chia hết 100 nhưng không chia hết 400 nên không phải năm nhuận Gregorian (tháng 2 có 28 ngày).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-LEAP-2024",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1"],
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2024,
+          "month": 2,
+          "day": 29
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2024 chia hết 4 và không chia hết 100 nên là năm nhuận thông thường.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-NONLEAP-2025",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-05.3"],
+      "input": {
+        "year": 2025,
+        "month": 2,
+        "day": 29
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2025 không nhuận; không được silent normalize 29/02/2025 sang 01/03/2025.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-FEB31",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3", "TC-003"],
+      "input": {
+        "year": 2026,
+        "month": 2,
+        "day": 31
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Ngày 31/02 không tồn tại trên lịch Gregorian; cấm silent normalization.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-APR31",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3", "TC-003"],
+      "input": {
+        "year": 2026,
+        "month": 4,
+        "day": 31
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Tháng 4 Gregorian chỉ có 30 ngày.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-SHAPE-M0",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3"],
+      "input": {
+        "year": 2026,
+        "month": 0,
+        "day": 15
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Tháng dương bằng 0 ngoài đoạn [1..12].",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-SHAPE-M14",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3"],
+      "input": {
+        "year": 2026,
+        "month": 14,
+        "day": 15
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Tháng dương vượt quá 12 (dùng 14 để kiểm tra biên trên tháng dương, giữ quy ước không xuất hiện month=13 trong bộ fixture).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-SHAPE-D0",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3"],
+      "input": {
+        "year": 2026,
+        "month": 5,
+        "day": 0
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Ngày dương bằng 0 không hợp lệ.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-SHAPE-FLOAT",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3"],
+      "input": {
+        "year": 2026.5,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm phải là số nguyên hữu hạn; từ chối số thập phân 2026.5.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-INV-PRECEDENCE",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-05.3", "D-S03-02"],
+      "input": {
+        "year": 1800,
+        "month": 2,
+        "day": 31
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_DATE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Ưu tiên lỗi D-S03-02: kiểm tra INVALID_DATE (31/02) trước OUT_OF_SUPPORTED_RANGE (1800 < 1901).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-RNG-BELOW",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": {
+        "year": 1900,
+        "month": 12,
+        "day": 31
+      },
+      "expected": {
+        "ok": false,
+        "code": "OUT_OF_SUPPORTED_RANGE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Ngày hợp lệ 1900-12-31 nằm ngay sát dưới biên minSolarYear=1901 (Phương án A).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-RNG-MIN",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": {
+        "year": 1901,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1901,
+          "month": 1,
+          "day": 1
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Biên dưới hợp lệ 1901-01-01 của dải 1901-2100.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-RNG-MAX",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": {
+        "year": 2100,
+        "month": 12,
+        "day": 31
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2100,
+          "month": 12,
+          "day": 31
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Biên trên hợp lệ 2100-12-31 của dải 1901-2100.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-RNG-ABOVE",
+      "group": "solar-boundary",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": {
+        "year": 2101,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": false,
+        "code": "OUT_OF_SUPPORTED_RANGE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Ngày hợp lệ 2101-01-01 nằm ngay sát trên biên maxSolarYear=2100.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-LEAP-2024",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.1", "TC-004"],
+      "input": {
+        "date": {
+          "year": 2024,
+          "month": 2,
+          "day": 28
+        },
+        "deltaDays": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2024,
+          "month": 2,
+          "day": 29
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Cộng 1 ngày từ 2024-02-28 (năm nhuận) phải sang 2024-02-29.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-NONLEAP-2025",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.1", "TC-004"],
+      "input": {
+        "date": {
+          "year": 2025,
+          "month": 2,
+          "day": 28
+        },
+        "deltaDays": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 3,
+          "day": 1
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Cộng 1 ngày từ 2025-02-28 (năm thường) phải sang 2025-03-01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-YEAR-FWD",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.1", "TC-004"],
+      "input": {
+        "date": {
+          "year": 2025,
+          "month": 12,
+          "day": 31
+        },
+        "deltaDays": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2026,
+          "month": 1,
+          "day": 1
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Giao năm dương tiến từ 2025-12-31 sang 2026-01-01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-YEAR-BACK",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.1", "TC-004"],
+      "input": {
+        "date": {
+          "year": 2026,
+          "month": 1,
+          "day": 1
+        },
+        "deltaDays": -1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 12,
+          "day": 31
+        }
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Giao năm dương lùi từ 2026-01-01 về 2025-12-31.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-OOR-MIN",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.2"],
+      "input": {
+        "date": {
+          "year": 1901,
+          "month": 1,
+          "day": 1
+        },
+        "deltaDays": -1
+      },
+      "expected": {
+        "ok": false,
+        "code": "OUT_OF_SUPPORTED_RANGE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Lùi 1 ngày tại biên dưới 1901-01-01 vượt ngoài phạm vi 1901-2100.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-ADD-OOR-MAX",
+      "group": "solar-boundary",
+      "operation": "addSolarDays",
+      "requirementIds": ["AC-02.2"],
+      "input": {
+        "date": {
+          "year": 2100,
+          "month": 12,
+          "day": 31
+        },
+        "deltaDays": 1
+      },
+      "expected": {
+        "ok": false,
+        "code": "OUT_OF_SUPPORTED_RANGE"
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Tiến 1 ngày tại biên trên 2100-12-31 vượt ngoài phạm vi 1901-2100.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-WEEKDAY-1901",
+      "group": "solar-boundary",
+      "operation": "getSolarWeekday",
+      "requirementIds": ["AC-03.1", "ADR-005"],
+      "input": {
+        "year": 1901,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": 2
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "1901-01-01 là Thứ Ba (ISO weekday = 2; xác nhận khớp T1901e.txt 'Tuesday').",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-WEEKDAY-2000",
+      "group": "solar-boundary",
+      "operation": "getSolarWeekday",
+      "requirementIds": ["AC-03.1", "ADR-005"],
+      "input": {
+        "year": 2000,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": 6
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "2000-01-01 là Thứ Bảy (ISO weekday = 6; xác nhận khớp T2000e.txt 'Saturday').",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-WEEKDAY-2026",
+      "group": "solar-boundary",
+      "operation": "getSolarWeekday",
+      "requirementIds": ["AC-03.1", "ADR-005"],
+      "input": {
+        "year": 2026,
+        "month": 12,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "data": 4
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "2026-12-17 là Thứ Năm (ISO weekday = 4; xác nhận khớp T2026e.txt 'Thursday').",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-WEEKDAY-2100",
+      "group": "solar-boundary",
+      "operation": "getSolarWeekday",
+      "requirementIds": ["AC-03.1", "ADR-005"],
+      "input": {
+        "year": 2100,
+        "month": 12,
+        "day": 31
+      },
+      "expected": {
+        "ok": true,
+        "data": 5
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "2100-12-31 là Thứ Sáu (ISO weekday = 5; xác nhận khớp T2100e.txt 'Friday').",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-JDN-1970",
+      "group": "solar-boundary",
+      "operation": "solarToJdn",
+      "requirementIds": ["DATA-CORE"],
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": 2440588
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Mốc JDN chuẩn thiên văn cho ngày dân dụng 1970-01-01 là 2440588.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-SOL-JDN-2000",
+      "group": "solar-boundary",
+      "operation": "solarToJdn",
+      "requirementIds": ["DATA-CORE"],
+      "input": {
+        "year": 2000,
+        "month": 1,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": 2451545
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Mốc JDN chuẩn thiên văn J2000.0 (ngày dân dụng 2000-01-01) là 2451545.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

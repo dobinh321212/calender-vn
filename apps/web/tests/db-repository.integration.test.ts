@@ -42,6 +42,11 @@ beforeAll(async () => {
 
   await importCalendarVersionFromDisk(migratorPrisma, {
     version: "v2026.1",
+    publish: false,
+    activatedBy: "test:setup",
+  });
+  await importCalendarVersionFromDisk(migratorPrisma, {
+    version: "v2026.2",
     publish: true,
     activatedBy: "test:setup",
   });
@@ -93,7 +98,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
 
     // Negative CHECK constraint tests (must be rejected with MySQL error 3819)
     const activeVersionRow = await migratorPrisma.ruleVersion.findUniqueOrThrow({
-      where: { version: "v2026.1" },
+      where: { version: "v2026.2" },
     });
     const anySource = await migratorPrisma.ruleSource.findFirstOrThrow();
 
@@ -196,7 +201,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     expect(singletonError).toMatch(/3819|Check constraint|chk_arv_singleton/i);
   });
 
-  it("T-DB-02: supports idempotent re-import of v2026.1 without duplicating rows and blocks published overwrite", async () => {
+  it("T-DB-02: supports idempotent re-import of v2026.2 without duplicating rows and blocks published overwrite", async () => {
     const firstCounts = {
       versions: await migratorPrisma.ruleVersion.count(),
       sources: await migratorPrisma.ruleSource.count(),
@@ -206,7 +211,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     };
 
     const reimport = await importCalendarVersionFromDisk(migratorPrisma, {
-      version: "v2026.1",
+      version: "v2026.2",
       publish: true,
       activatedBy: "test:t-db-02",
     });
@@ -224,7 +229,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     // Mutated checksum for an already published version must be rejected
     const report = validateCalendarDataDirectory(resolveDefaultCalendarDataDir());
     expect(report.ok).toBe(true);
-    const v2026 = report.versions["v2026.1"];
+    const v2026 = report.versions["v2026.2"];
     expect(v2026).toBeDefined();
     if (v2026) {
       const tampered: ValidatedVersionData = {
@@ -256,8 +261,8 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     }
 
     const [fileByVer, mysqlByVer] = await Promise.all([
-      fileRepo.getSnapshotByVersion("v2026.1"),
-      mysqlRepo.getSnapshotByVersion("v2026.1"),
+      fileRepo.getSnapshotByVersion("v2026.2"),
+      mysqlRepo.getSnapshotByVersion("v2026.2"),
     ]);
     expect(fileByVer.ok).toBe(true);
     expect(mysqlByVer.ok).toBe(true);
@@ -278,7 +283,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
 
   it("T-DB-04: isolates draft versions from public reads and executes atomic publish & rollback cleanly", async () => {
     const report = validateCalendarDataDirectory(resolveDefaultCalendarDataDir());
-    const baseData = report.versions["v2026.1"];
+    const baseData = report.versions["v2026.2"];
     expect(baseData).toBeDefined();
     if (!baseData) {
       return;
@@ -330,7 +335,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
       const activeWhileDraftExists = await roRepo.getActivePublishedSnapshot();
       expect(activeWhileDraftExists.ok).toBe(true);
       if (activeWhileDraftExists.ok) {
-        expect(activeWhileDraftExists.data.rulesVersion).toBe("v2026.1");
+        expect(activeWhileDraftExists.data.rulesVersion).toBe("v2026.2");
       }
 
       const draftLookup = await roRepo.getSnapshotByVersion(draftVersionName);
@@ -361,7 +366,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
         activatedBy: "test:t-db-04-publish",
       });
       expect(pubRes.version).toBe(v2VersionName);
-      expect(pubRes.previousVersion).toBe("v2026.1");
+      expect(pubRes.previousVersion).toBe("v2026.2");
 
       const activeAfterPublish = await roRepo.getActivePublishedSnapshot();
       expect(activeAfterPublish.ok).toBe(true);
@@ -369,38 +374,40 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
         expect(activeAfterPublish.data.rulesVersion).toBe(v2VersionName);
       }
 
-      // 3. Atomic rollback back to v2026.1 and retire test v2
+      // 3. Atomic rollback back to v2026.2 and retire test v2
       const rbRes = await rollbackCalendarVersion(migratorPrisma, {
         retireCurrent: true,
         activatedBy: "test:t-db-04-rollback",
       });
       expect(rbRes.rolledBackFrom).toBe(v2VersionName);
-      expect(rbRes.activeVersion).toBe("v2026.1");
+      expect(rbRes.activeVersion).toBe("v2026.2");
       expect(rbRes.retiredPreviousActive).toBe(true);
 
       const activeAfterRollback = await roRepo.getActivePublishedSnapshot();
       expect(activeAfterRollback.ok).toBe(true);
       if (activeAfterRollback.ok) {
-        expect(activeAfterRollback.data.rulesVersion).toBe("v2026.1");
+        expect(activeAfterRollback.data.rulesVersion).toBe("v2026.2");
       }
 
       // Retired version must not appear in published list or version lookup
       const v2AfterRetire = await roRepo.getSnapshotByVersion(v2VersionName);
       expect(v2AfterRetire.ok).toBe(false);
     } finally {
-      // Restore DB cleanly to v2026.1 only
-      const v1 = await migratorPrisma.ruleVersion.findUnique({ where: { version: "v2026.1" } });
-      if (v1) {
+      // Restore DB cleanly to v2026.2 active
+      const activeTarget = await migratorPrisma.ruleVersion.findUnique({
+        where: { version: "v2026.2" },
+      });
+      if (activeTarget) {
         await migratorPrisma.activeRuleVersion.upsert({
           where: { singletonKey: 1 },
           create: {
             singletonKey: 1,
-            ruleVersionId: v1.id,
+            ruleVersionId: activeTarget.id,
             previousVersionId: null,
             activatedBy: "test:cleanup",
           },
           update: {
-            ruleVersionId: v1.id,
+            ruleVersionId: activeTarget.id,
             previousVersionId: null,
             activatedBy: "test:cleanup",
           },
@@ -433,13 +440,14 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     expect(health).toEqual({
       ok: true,
       mode: "file",
-      activeVersion: "v2026.1",
+      activeVersion: "v2026.2",
     });
 
     const snap = await fileRepo.getActivePublishedSnapshot();
     expect(snap.ok).toBe(true);
     if (snap.ok) {
-      expect(snap.data.rulesVersion).toBe("v2026.1");
+      expect(snap.data.rulesVersion).toBe("v2026.2");
+      expect(snap.data.verifiedSolarRange).toEqual({ minSolarYear: 1901, maxSolarYear: 2100 });
       expect(snap.data.holidayRules.length).toBe(26);
     }
   });
@@ -450,11 +458,11 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
     expect(health).toEqual({
       ok: true,
       mode: "mysql",
-      activeVersion: "v2026.1",
+      activeVersion: "v2026.2",
     });
 
     const activeVer = await roPrisma.ruleVersion.findFirstOrThrow({
-      where: { version: "v2026.1" },
+      where: { version: "v2026.2" },
     });
 
     // INSERT denied (1142)
@@ -532,7 +540,7 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
 
     expect(drill.backupChecksumSha256).toMatch(/^sha256:[a-f0-9]{64}$/);
     expect(drill.verifiedTables).toEqual([...P0_DATA_REF_TABLES].sort());
-    expect(drill.activeVersionMatched).toBe("v2026.1");
+    expect(drill.activeVersionMatched).toBe("v2026.2");
     expect(drill.snapshotParityOk).toBe(true);
     expect(drill.cleanedUp).toBe(true);
 

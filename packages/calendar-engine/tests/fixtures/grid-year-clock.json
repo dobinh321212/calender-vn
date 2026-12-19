@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "grid-year-clock",
+  "title": "Nhóm G — MonthGrid (4/5/6 Tuần), YearOverview & Clock Asia/Ho_Chi_Minh",
+  "description": "Kiểm chứng cấu trúc lưới tháng weekStartsOn=1 (4, 5 và 6 tuần), ô biên 1901-01 & 2100-12 (lunar: null), YearOverview 2024 vs 2026 và chuyển ngày nửa đêm Asia/Ho_Chi_Minh độc lập host TZ.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-GRID-2021-02-4WEEKS",
+      "group": "grid-year-clock",
+      "operation": "getMonthGrid",
+      "requirementIds": ["AC-03.1", "TC-006", "ADR-011"],
+      "input": {
+        "year": 2021,
+        "month": 2
+      },
+      "expected": {
+        "ok": true,
+        "weekStartsOn": 1,
+        "weekCount": 4,
+        "totalCells": 28,
+        "firstCellSolar": {
+          "year": 2021,
+          "month": 2,
+          "day": 1
+        },
+        "firstCellWeekday": 1,
+        "firstCellIsCurrentMonth": true,
+        "lastCellSolar": {
+          "year": 2021,
+          "month": 2,
+          "day": 28
+        },
+        "lastCellWeekday": 7,
+        "lastCellIsCurrentMonth": true
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "Tháng 02/2021 có 28 ngày và 2021-02-01 là Thứ Hai (ISO weekday = 1, khớp T2021e.txt 'Monday') nên lưới weekStartsOn=1 có đúng 4 tuần / 28 ô.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-GRID-2026-02-5WEEKS",
+      "group": "grid-year-clock",
+      "operation": "getMonthGrid",
+      "requirementIds": ["AC-03.1", "TC-006", "ADR-011"],
+      "input": {
+        "year": 2026,
+        "month": 2
+      },
+      "expected": {
+        "ok": true,
+        "weekStartsOn": 1,
+        "weekCount": 5,
+        "totalCells": 35,
+        "firstCellSolar": {
+          "year": 2026,
+          "month": 1,
+          "day": 26
+        },
+        "firstCellWeekday": 1,
+        "firstCellIsCurrentMonth": false,
+        "lastCellSolar": {
+          "year": 2026,
+          "month": 3,
+          "day": 1
+        },
+        "lastCellWeekday": 7,
+        "lastCellIsCurrentMonth": false
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "Tháng 02/2026 có 28 ngày bắt đầu Chủ Nhật 2026-02-01 (weekday=7) và kết thúc Thứ Bảy 2026-02-28 (weekday=6) nên lưới có đúng 5 tuần / 35 ô (2026-01-26..2026-03-01).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-GRID-2026-03-6WEEKS",
+      "group": "grid-year-clock",
+      "operation": "getMonthGrid",
+      "requirementIds": ["AC-03.1", "TC-006", "ADR-011", "DEF-G02-05"],
+      "input": {
+        "year": 2026,
+        "month": 3
+      },
+      "expected": {
+        "ok": true,
+        "weekStartsOn": 1,
+        "weekCount": 6,
+        "totalCells": 42,
+        "firstCellSolar": {
+          "year": 2026,
+          "month": 2,
+          "day": 23
+        },
+        "firstCellWeekday": 1,
+        "firstCellIsCurrentMonth": false,
+        "monthFirstDayWeekday": 7,
+        "lastCellSolar": {
+          "year": 2026,
+          "month": 4,
+          "day": 5
+        },
+        "lastCellWeekday": 7,
+        "lastCellIsCurrentMonth": false
+      },
+      "sourceIds": ["src-gregorian-iso", "src-hko-calendar"],
+      "oracleNote": "Tháng 03/2026 có 31 ngày và 2026-03-01 là Chủ Nhật (weekday=7) nên lưới weekStartsOn=1 có đủ 6 tuần / 42 ô (2026-02-23..2026-04-05).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-GRID-ADJ-OOR-1901-01",
+      "group": "grid-year-clock",
+      "operation": "getMonthGrid",
+      "requirementIds": ["AC-03.2", "TC-006", "ADR-006"],
+      "input": {
+        "year": 1901,
+        "month": 1
+      },
+      "expected": {
+        "ok": true,
+        "weekStartsOn": 1,
+        "weekCount": 5,
+        "totalCells": 35,
+        "boundaryCells": [
+          {
+            "solar": {
+              "year": 1900,
+              "month": 12,
+              "day": 31
+            },
+            "weekday": 1,
+            "lunar": null,
+            "isCurrentMonth": false,
+            "isInSupportedRange": false,
+            "isBoundaryDisabled": true
+          },
+          {
+            "solar": {
+              "year": 1901,
+              "month": 1,
+              "day": 1
+            },
+            "weekday": 2,
+            "lunar": {
+              "year": 1900,
+              "month": 11,
+              "day": 11,
+              "isLeapMonth": false
+            },
+            "isCurrentMonth": true,
+            "isInSupportedRange": true,
+            "isBoundaryDisabled": false
+          }
+        ]
+      },
+      "sourceIds": ["src-gregorian-iso", "src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Lưới tháng biên dưới 01/1901: ô liền kề 1900-12-31 (Thứ Hai) nằm ngoài [1901..2100] nên bắt buộc có lunar=null, isInSupportedRange=false, isBoundaryDisabled=true; ô 1901-01-01 hợp lệ với âm lịch 1900-11-11.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-GRID-ADJ-OOR-2100-12",
+      "group": "grid-year-clock",
+      "operation": "getMonthGrid",
+      "requirementIds": ["AC-03.2", "TC-006", "ADR-006"],
+      "input": {
+        "year": 2100,
+        "month": 12
+      },
+      "expected": {
+        "ok": true,
+        "weekStartsOn": 1,
+        "weekCount": 5,
+        "totalCells": 35,
+        "boundaryCells": [
+          {
+            "solar": {
+              "year": 2100,
+              "month": 12,
+              "day": 31
+            },
+            "weekday": 5,
+            "lunar": {
+              "year": 2100,
+              "month": 12,
+              "day": 1,
+              "isLeapMonth": false
+            },
+            "isCurrentMonth": true,
+            "isInSupportedRange": true,
+            "isBoundaryDisabled": false
+          },
+          {
+            "solar": {
+              "year": 2101,
+              "month": 1,
+              "day": 1
+            },
+            "weekday": 6,
+            "lunar": null,
+            "isCurrentMonth": false,
+            "isInSupportedRange": false,
+            "isBoundaryDisabled": true
+          },
+          {
+            "solar": {
+              "year": 2101,
+              "month": 1,
+              "day": 2
+            },
+            "weekday": 7,
+            "lunar": null,
+            "isCurrentMonth": false,
+            "isInSupportedRange": false,
+            "isBoundaryDisabled": true
+          }
+        ]
+      },
+      "sourceIds": ["src-gregorian-iso", "src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Lưới tháng biên trên 12/2100: hai ô liền kề 2101-01-01 (T7) và 2101-01-02 (CN) vượt ngoài [1901..2100] nên bắt buộc có lunar=null, isInSupportedRange=false, isBoundaryDisabled=true; ô 2100-12-31 hợp lệ với âm lịch 2100-12-01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-YEAR-2024",
+      "group": "grid-year-clock",
+      "operation": "getYearOverview",
+      "requirementIds": ["AC-04.1", "TC-007"],
+      "input": {
+        "year": 2024
+      },
+      "expected": {
+        "ok": true,
+        "year": 2024,
+        "isSolarLeapYear": true,
+        "monthCount": 12,
+        "totalDaysInYear": 366,
+        "months": [
+          {
+            "month": 1,
+            "firstWeekday": 1,
+            "daysInMonth": 31
+          },
+          {
+            "month": 2,
+            "firstWeekday": 4,
+            "daysInMonth": 29
+          },
+          {
+            "month": 3,
+            "firstWeekday": 5,
+            "daysInMonth": 31
+          },
+          {
+            "month": 4,
+            "firstWeekday": 1,
+            "daysInMonth": 30
+          },
+          {
+            "month": 5,
+            "firstWeekday": 3,
+            "daysInMonth": 31
+          },
+          {
+            "month": 6,
+            "firstWeekday": 6,
+            "daysInMonth": 30
+          },
+          {
+            "month": 7,
+            "firstWeekday": 1,
+            "daysInMonth": 31
+          },
+          {
+            "month": 8,
+            "firstWeekday": 4,
+            "daysInMonth": 31
+          },
+          {
+            "month": 9,
+            "firstWeekday": 7,
+            "daysInMonth": 30
+          },
+          {
+            "month": 10,
+            "firstWeekday": 2,
+            "daysInMonth": 31
+          },
+          {
+            "month": 11,
+            "firstWeekday": 5,
+            "daysInMonth": 30
+          },
+          {
+            "month": 12,
+            "firstWeekday": 7,
+            "daysInMonth": 31
+          }
+        ]
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "YearOverview năm nhuận 2024: đúng 12 tháng, tháng 2 có 29 ngày, tổng 366 ngày, firstWeekday ISO chuẩn cho cả 12 tháng.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-YEAR-2026",
+      "group": "grid-year-clock",
+      "operation": "getYearOverview",
+      "requirementIds": ["AC-04.1", "TC-007"],
+      "input": {
+        "year": 2026
+      },
+      "expected": {
+        "ok": true,
+        "year": 2026,
+        "isSolarLeapYear": false,
+        "monthCount": 12,
+        "totalDaysInYear": 365,
+        "months": [
+          {
+            "month": 1,
+            "firstWeekday": 4,
+            "daysInMonth": 31
+          },
+          {
+            "month": 2,
+            "firstWeekday": 7,
+            "daysInMonth": 28
+          },
+          {
+            "month": 3,
+            "firstWeekday": 7,
+            "daysInMonth": 31
+          },
+          {
+            "month": 4,
+            "firstWeekday": 3,
+            "daysInMonth": 30
+          },
+          {
+            "month": 5,
+            "firstWeekday": 5,
+            "daysInMonth": 31
+          },
+          {
+            "month": 6,
+            "firstWeekday": 1,
+            "daysInMonth": 30
+          },
+          {
+            "month": 7,
+            "firstWeekday": 3,
+            "daysInMonth": 31
+          },
+          {
+            "month": 8,
+            "firstWeekday": 6,
+            "daysInMonth": 31
+          },
+          {
+            "month": 9,
+            "firstWeekday": 2,
+            "daysInMonth": 30
+          },
+          {
+            "month": 10,
+            "firstWeekday": 4,
+            "daysInMonth": 31
+          },
+          {
+            "month": 11,
+            "firstWeekday": 7,
+            "daysInMonth": 30
+          },
+          {
+            "month": 12,
+            "firstWeekday": 2,
+            "daysInMonth": 31
+          }
+        ]
+      },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "YearOverview năm thường 2026: đúng 12 tháng, tháng 2 có 28 ngày, tổng 365 ngày, firstWeekday ISO chuẩn cho cả 12 tháng.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-CLOCK-ROLLOVER-BEFORE",
+      "group": "grid-year-clock",
+      "operation": "resolveTodayAsiaHoChiMinh",
+      "requirementIds": ["AC-01.1", "AC-01.3", "TC-001", "TC-021"],
+      "input": {
+        "utcInstantIso": "2026-12-17T16:59:50Z",
+        "hostTimezones": ["UTC", "America/Los_Angeles", "Asia/Tokyo", "Asia/Ho_Chi_Minh"]
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2026,
+          "month": 12,
+          "day": 17
+        }
+      },
+      "sourceIds": ["src-vn-laws-tz", "src-gregorian-iso"],
+      "oracleNote": "2026-12-17T16:59:50Z tương ứng 2026-12-17 23:59:50 UTC+7 (10 giây trước nửa đêm VN); phải trả 2026-12-17 bất kể process.env.TZ của máy chạy.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-CLOCK-ROLLOVER-AFTER",
+      "group": "grid-year-clock",
+      "operation": "resolveTodayAsiaHoChiMinh",
+      "requirementIds": ["AC-01.1", "AC-01.3", "TC-001", "TC-021"],
+      "input": {
+        "utcInstantIso": "2026-12-17T17:00:05Z",
+        "hostTimezones": ["UTC", "America/Los_Angeles", "Asia/Tokyo", "Asia/Ho_Chi_Minh"]
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2026,
+          "month": 12,
+          "day": 18
+        }
+      },
+      "sourceIds": ["src-vn-laws-tz", "src-gregorian-iso"],
+      "oracleNote": "2026-12-17T17:00:05Z tương ứng 2026-12-18 00:00:05 UTC+7 (5 giây sau nửa đêm VN); phải sang ngày 2026-12-18 bất kể process.env.TZ của máy chạy.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-CLOCK-ROLLOVER-NEWYEAR",
+      "group": "grid-year-clock",
+      "operation": "resolveTodayAsiaHoChiMinh",
+      "requirementIds": ["AC-01.1", "AC-01.3", "TC-001"],
+      "input": {
+        "utcInstantIso": "2026-12-31T17:00:00Z",
+        "hostTimezones": ["UTC", "America/Los_Angeles", "Asia/Tokyo", "Asia/Ho_Chi_Minh"]
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2027,
+          "month": 1,
+          "day": 1
+        }
+      },
+      "sourceIds": ["src-vn-laws-tz", "src-gregorian-iso"],
+      "oracleNote": "2026-12-31T17:00:00Z tương ứng đúng 2027-01-01 00:00:00 UTC+7 (thời khắc giao thừa Dương lịch tại Việt Nam).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

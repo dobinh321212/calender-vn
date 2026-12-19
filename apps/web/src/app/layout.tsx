@@ -1,11 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro } from "next/font/google";
 import type { ReactNode } from "react";
 import "../styles/globals.css";
 
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["vietnamese", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-be-vietnam-pro",
+});
+
 export const metadata: Metadata = {
-  title: "Lịch Việt — Foundation Workspace",
+  title: "Lịch Việt — Tra cứu Lịch Vạn Niên Việt Nam",
   description:
-    "Nền tảng khởi tạo ứng dụng web Lịch Vạn Niên Việt Nam (Next.js Full-stack, TypeScript strict, MySQL, Docker-first).",
+    "Website tra cứu Lịch Vạn Niên Việt Nam theo chuẩn múi giờ Asia/Ho_Chi_Minh: lịch âm dương, lịch tháng, lịch năm, đổi ngày và ngày lễ.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F8F5EF",
+  colorScheme: "light",
 };
 
 type RootLayoutProps = {
@@ -14,8 +27,8 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="vi">
-      <body className="min-h-screen bg-[#F8F5EF] text-[#1F1A17] antialiased">{children}</body>
+    <html lang="vi" className={beVietnamPro.variable}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

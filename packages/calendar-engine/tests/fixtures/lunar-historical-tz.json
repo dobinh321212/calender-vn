@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "lunar-historical-tz",
+  "title": "Nhóm F — Mốc Lịch Sử Múi Giờ Việt Nam (1960–1975) Theo Hồi Tố UTC+7",
+  "description": "Kiểm chứng quy ước hồi tố thống nhất UTC+7 (ADR-005) tại các mốc pháp lý 1967-1968 (Quyết định 121-CP), 1975 (13/06/1975 thống nhất UTC+7) và các điểm Sóc 23:00-23:59 UTC+7 giai đoạn 1960-1975.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-HIST-1967-TET",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1967,
+        "month": 2,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1967,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz", "src-le-thanh-lan"],
+      "oracleNote": "Mùng 1 Tết Đinh Mùi 1967 (trước 121-CP): NASA New Moon 1967-02-09 10:44 UT = 17:44 UTC+7 = 18:44 UTC+8; trùng khớp giữa quy ước hồi tố UTC+7 và HKO T1967e.txt.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1967-M11-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1967,
+        "month": 12,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1967,
+          "month": 11,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz", "src-le-thanh-lan"],
+      "oracleNote": "Áp dụng hồi tố thống nhất UTC+7 (ADR-005): NASA New Moon 1967-12-01 16:10 UT = 23:10 UTC+7 -> mùng 1 tháng 11 năm Đinh Mùi rơi vào 1967-12-01 (HKO/miền Nam UTC+8 ghi 1967-12-02).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1968-GIAOTHUA",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1968,
+        "month": 1,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1967,
+          "month": 12,
+          "day": 29,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz", "src-le-thanh-lan"],
+      "oracleNote": "Giao thừa Đinh Mùi theo Quyết định 121-CP (hiệu lực 01/01/1968, UTC+7): 29 tháng Chạp rơi vào 1968-01-28.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1968-TET",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1968,
+        "month": 1,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1968,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz", "src-le-thanh-lan"],
+      "oracleNote": "Tết Mậu Thân 1968 theo Quyết định 121-CP (UTC+7): NASA New Moon 1968-01-29 16:29 UT = 23:29 UTC+7 -> mùng 1 Tết rơi vào 1968-01-29 (miền Nam UTC+8 & HKO ghi 1968-01-30).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1975-TET",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1975,
+        "month": 2,
+        "day": 11
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1975,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz", "src-le-thanh-lan"],
+      "oracleNote": "Mùng 1 Tết Ất Mão 1975 = 1975-02-11 (NASA New Moon 1975-02-11 05:17 UT = 12:17 UTC+7 = 13:17 UTC+8; Giao thừa 1975-02-10 là 30 tháng Chạp; trùng HKO T1975e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1975-M03-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1975,
+        "month": 4,
+        "day": 11
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1975,
+          "month": 3,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Tháng 3 âm lịch 1975 (ngay trước thống nhất 30/04/1975 & 13/06/1975): NASA New Moon 1975-04-11 16:39 UT = 23:39 UTC+7 -> theo hồi tố UTC+7 (ADR-005), mùng 1 tháng 3 là 1975-04-11 (HKO UTC+8 ghi 1975-04-12).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1975-UNIFY-TZ",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1975,
+        "month": 6,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1975,
+          "month": 5,
+          "day": 4,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Mốc thống nhất múi giờ UTC+7 toàn quốc 13/06/1975: mùng 4 tháng 5 năm Ất Mão (NASA New Moon tháng 5: 1975-06-09 18:49 UT = 1975-06-10 01:49 UTC+7; trùng HKO T1975e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1961-05-14-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Giai đoạn 1960-1975 (tư liệu giải thích SCR-07): NASA New Moon 1961-05-14 16:54 UT = 23:54 UTC+7 -> mùng 1 theo hồi tố UTC+7 là 1961-05-14 (HKO/miền Nam UTC+8 ghi 1961-05-15).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1964-10-05-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1964,
+        "month": 10,
+        "day": 5
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Giai đoạn 1960-1975: NASA New Moon 1964-10-05 16:20 UT = 23:20 UTC+7 -> mùng 1 theo hồi tố UTC+7 là 1964-10-05 (HKO/miền Nam UTC+8 ghi 1964-10-06).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1965-02-01-TET-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1965,
+        "month": 2,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1965,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Tết Ất Tỵ 1965 theo hồi tố UTC+7 (ADR-005): NASA New Moon 1965-02-01 16:36 UT = 23:36 UTC+7 -> 1965-02-01 (HKO/miền Nam UTC+8 ghi 1965-02-02).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1969-02-16-TET-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunar",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1969,
+        "month": 2,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1969,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Tết Kỷ Dậu 1969 theo Quyết định 121-CP (UTC+7): NASA New Moon 1969-02-16 16:25 UT = 23:25 UTC+7 -> 1969-02-16 (HKO/miền Nam UTC+8 ghi 1969-02-17).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-HIST-1974-12-13-SHIFT",
+      "group": "lunar-historical-tz",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1974,
+        "month": 12,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-laws-tz"],
+      "oracleNote": "Giai đoạn 1960-1975: NASA New Moon 1974-12-13 16:25 UT = 23:25 UTC+7 (nhật thực một phần) -> mùng 1 theo hồi tố UTC+7 là 1974-12-13 (HKO/miền Nam UTC+8 ghi 1974-12-14).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

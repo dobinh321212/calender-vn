@@ -1,45 +1,66 @@
-import {
-  ENGINE_PACKAGE_NAME,
-  ENGINE_SCHEMA_VERSION,
-  SUPPORTED_TIMEZONE,
-} from "@lich-viet/calendar-engine";
+import { AppShell, type ShellMetaDto } from "@/components/layout";
+import { getVietnamToday, VIETNAM_TIMEZONE } from "@/lib/date";
+import { getCalendarMeta } from "@/server/calendar";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+function formatSolarDateShort(year: number, month: number, day: number): string {
+  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${String(year).padStart(4, "0")}`;
+}
+
+export default async function HomePage() {
+  const vnToday = getVietnamToday();
+  const metaResult = await getCalendarMeta();
+
+  const shellMeta: ShellMetaDto | undefined = metaResult.ok
+    ? {
+        rulesVersion: metaResult.data.data.rulesVersion,
+        supportedSolarRange: metaResult.data.data.supportedSolarRange,
+        verifiedSolarRange: metaResult.data.data.verifiedSolarRange,
+      }
+    : undefined;
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
-      <section className="rounded-2xl border border-[#E6DDD1] bg-white p-8 shadow-sm">
-        <p className="text-xs font-semibold tracking-wider text-[#A52B33] uppercase">
-          Foundation Phase · F01
+    <AppShell activeNav="today" hideBreadcrumb vnToday={vnToday} meta={shellMeta}>
+      <section className="relative rounded-2xl border border-[var(--lv-color-border-subtle)] bg-[var(--lv-color-surface)] p-5 shadow-[var(--lv-shadow-card)] sm:p-6 lg:p-8">
+        <p className="text-xs font-semibold tracking-wider text-[var(--lv-color-primary)] uppercase">
+          App Shell · Thiết kế chuẩn bị MVP
         </p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#1F1A17]">
-          Lịch Việt — Foundation Workspace (F01)
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--lv-color-text-primary)] lg:text-[2rem]">
+          Lịch Việt — Không gian tra cứu Lịch Vạn Niên
         </h1>
-        <p className="mt-3 text-sm leading-6 text-[#5C534A]">
-          Không gian phát triển Docker-first (Next.js App Router, TypeScript strict, pnpm workspace)
-          đã được khởi tạo. Thuật toán lịch âm dương và giao diện MVP sẽ được triển khai ở Phase C
-          và Phase W sau khi hoàn tất Foundation.
+        <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[var(--lv-color-text-secondary)]">
+          Hệ thống design tokens, typography tiếng Việt tự lưu trữ, khung điều hướng App Shell, đồng
+          hồ chuẩn Việt Nam và dịch vụ lịch đã sẵn sàng cho các màn hình tra cứu lịch âm dương ở các
+          task tiếp theo.
         </p>
-        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#EFE7DC] pt-6 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="text-xs text-[#73695E]">Engine Package</dt>
-            <dd className="mt-1 font-mono text-xs font-medium text-[#1F1A17]">
-              {ENGINE_PACKAGE_NAME}
+        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--lv-color-border-subtle)] pt-6 text-sm sm:grid-cols-3">
+          <div className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
+              Hôm nay (UTC+7)
+            </dt>
+            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
+              {formatSolarDateShort(vnToday.year, vnToday.month, vnToday.day)}
             </dd>
           </div>
-          <div>
-            <dt className="text-xs text-[#73695E]">Engine Skeleton</dt>
-            <dd className="mt-1 font-mono text-xs font-medium text-[#1F1A17]">
-              {ENGINE_SCHEMA_VERSION}
+          <div className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
+              Phiên bản quy tắc
+            </dt>
+            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
+              {shellMeta ? shellMeta.rulesVersion : "Đang kết nối dữ liệu"}
             </dd>
           </div>
-          <div>
-            <dt className="text-xs text-[#73695E]">Múi giờ chuẩn</dt>
-            <dd className="mt-1 font-mono text-xs font-medium text-[#1F1A17]">
-              {SUPPORTED_TIMEZONE}
+          <div className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
+              Múi giờ chuẩn
+            </dt>
+            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
+              {VIETNAM_TIMEZONE}
             </dd>
           </div>
         </dl>
       </section>
-    </main>
+    </AppShell>
   );
 }

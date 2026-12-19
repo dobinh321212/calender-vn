@@ -195,3 +195,25 @@ Chạy tự động trên toàn bộ tập ngày hợp lệ trong `[minSolarYear
 3. Sửa thuật toán/snapshot dữ liệu; nâng `engineVersion` hoặc `rulesVersion` + ghi changelog.
 4. Chạy lại toàn bộ unit, golden fixtures (Lớp 1–3) và property tests đạt **100% pass**.
 5. Invalidate cache Next.js/CDN gắn `rulesVersion` cũ theo thiết kế tại `S13`.
+
+---
+
+## 6. Trạng thái Triển khai Bộ Fixture Độc lập (`C03` — `2026-12-19`)
+
+Bộ Golden Fixture độc lập theo đặc tả trên đã được xây dựng hoàn chỉnh và kiểm chứng toàn vẹn tại [`packages/calendar-engine/tests/fixtures/manifest.json`](../../packages/calendar-engine/tests/fixtures/manifest.json) (phiên bản `c03-2026.1`, chờ Reviewer Agent nghiệm thu `C03`):
+
+- **Phạm vi đối chiếu:** Dải mục tiêu `1901–2100` (Phương án A đã duyệt tại `S15`/`G02`) cùng vùng đệm thiên văn `1899–2102`, múi giờ `Asia/Ho_Chi_Minh` (`UTC+7`).
+- **Kết quả quét Oracle Lớp 1 (NASA/Fred Espenak `phases1801`–`2101` + `soleq2001`) & Lớp 2 (HKO `T1901e.txt`–`T2100e.txt`):**
+  - `2.523` điểm Sóc vùng đệm `1899–2102` (`0` gap bất thường), `2.474` điểm Sóc trong `1901–2100 UTC+7`, khớp `73.049` ngày / `2.474` tháng trong bảng HKO `1901–2100`.
+  - `82` điểm Sóc rơi vào cửa sổ `23:00–23:59 UTC+7` (`77` điểm lùi `1` ngày so với HKO `UTC+8`, `5` điểm trùng ngày HKO đã giải thích tường minh: `1914`/`1916`/`1920` trước mốc 1929 kinh tuyến Bắc Kinh và `2057`/`2097` sai khác $\Delta T$ sát `00:00 UTC+8`).
+  - `34` điểm Sóc rơi vào cửa sổ nhạy cảm $\Delta T$ mở rộng `23:50–00:10 UTC+7`.
+- **8 file fixture JSON + `manifest.json` (`249` cases, `0` `pending-verification`, `0` `TBD_AT_C03`, `0` `month = 13`):**
+  - [`solar-boundary.json`](../../packages/calendar-engine/tests/fixtures/solar-boundary.json) (`28` cases — đã chạy pass `100%` trực tiếp trên `packages/calendar-engine/src/solar/`)
+  - [`lunar-boundary.json`](../../packages/calendar-engine/tests/fixtures/lunar-boundary.json) (`14` cases)
+  - [`lunar-vn-vs-cn.json`](../../packages/calendar-engine/tests/fixtures/lunar-vn-vs-cn.json) (`94` cases: `12` mốc lịch sử đầy đủ + `82` điểm Sóc `23:00–23:59 UTC+7`)
+  - [`lunar-midnight-delta-t.json`](../../packages/calendar-engine/tests/fixtures/lunar-midnight-delta-t.json) (`34` cases: toàn bộ `23:50–00:10 UTC+7`)
+  - [`lunar-leap-months.json`](../../packages/calendar-engine/tests/fixtures/lunar-leap-months.json) (`53` cases: chu kỳ `2033–2034` nhuận tháng 11 + `16` năm nhuận tiêu biểu tháng `2..9` + negative validation + Giao thừa/Tết `2024–2026` khớp `9441/TB-BNV`)
+  - [`lunar-historical-tz.json`](../../packages/calendar-engine/tests/fixtures/lunar-historical-tz.json) (`12` cases: `1967`, `1968`, `1975` & `1960–1975` theo `ADR-005`)
+  - [`grid-year-clock.json`](../../packages/calendar-engine/tests/fixtures/grid-year-clock.json) (`10` cases)
+  - [`fr07-unavailable.json`](../../packages/calendar-engine/tests/fixtures/fr07-unavailable.json) (`4` cases)
+- **Kiểm thử toàn vẹn tự động:** [`packages/calendar-engine/tests/unit/fixtures/fixture-integrity.test.ts`](../../packages/calendar-engine/tests/unit/fixtures/fixture-integrity.test.ts).

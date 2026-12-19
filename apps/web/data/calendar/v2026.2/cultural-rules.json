@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/cultural-rules.schema.json",
+  "rulesVersion": "v2026.2",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-21",
+  "description": "Cấu hình FR-07 đã kiểm chứng độc lập C07–C09 và được Chủ dự án phê duyệt bật tại Exit Gate C12 (ADR-008 & ADR-016 Phương án A).",
+  "status": "published",
+  "canChi": {
+    "domain": "can-chi",
+    "enabled": true,
+    "availability": "verified",
+    "conventionId": "vn-canchi-tet-lunar-v1",
+    "sourceIds": ["src-hoang-xuan-han", "src-le-thanh-lan", "src-hko-solar-terms"]
+  },
+  "solarTerm": {
+    "domain": "solar-terms",
+    "enabled": true,
+    "availability": "verified",
+    "astronomyProviderId": "astronomy-engine-2.1.19",
+    "sourceIds": [
+      "src-astronomy-engine",
+      "src-hko-solar-terms",
+      "src-vn-laws-tz",
+      "src-le-thanh-lan"
+    ]
+  },
+  "auspiciousHours": {
+    "domain": "auspicious-hours",
+    "enabled": true,
+    "availability": "verified",
+    "midnightConvention": "H1-civil-day",
+    "disclaimer": "Thông tin ngày tốt, giờ tốt dựa trên quan niệm văn hóa dân gian, chỉ mang tính tham khảo.",
+    "sourceIds": ["src-truyen-thong-hoang-dao", "src-le-thanh-lan", "src-vn-laws-tz"]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schemas/holiday-override.schema.json",
+  "rulesVersion": "v2026.2",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-21",
+  "description": "Lịch nghỉ Tết Âm lịch và Quốc khánh năm 2026 theo Thông báo 9441/TB-BNV (chinhphu.vn). Không suy đoán các năm chưa công bố.",
+  "targetYear": 2026,
+  "overrides": [
+    {
+      "id": "vn-2026-quoc-khanh-01-09",
+      "overrideKey": "vn-2026-quoc-khanh-01-09",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ lễ Quốc khánh (ngày liền kề trước 02/09)",
+      "solarDate": {
+        "year": 2026,
+        "month": 9,
+        "day": 1
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-quoc-khanh-02-09",
+      "overrideKey": "vn-2026-quoc-khanh-02-09",
+      "targetYear": 2026,
+      "overrideType": "replace-rule",
+      "targetRuleKey": "vn-quoc-khanh",
+      "title": "Nghỉ lễ Quốc khánh (02/09)",
+      "solarDate": {
+        "year": 2026,
+        "month": 9,
+        "day": 2
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-quoc-khanh-31-08-hoan-doi",
+      "overrideKey": "vn-2026-quoc-khanh-31-08-hoan-doi",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ lễ Quốc khánh (hoán đổi ngày làm việc thứ Hai 31/08/2026 sang thứ Bảy 22/08/2026)",
+      "solarDate": {
+        "year": 2026,
+        "month": 8,
+        "day": 31
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-swap-22-08",
+      "overrideKey": "vn-2026-swap-22-08",
+      "targetYear": 2026,
+      "overrideType": "annotate-swap",
+      "title": "Ngày làm việc bù cho thứ Hai 31/08/2026 (dịp Quốc khánh)",
+      "solarDate": {
+        "year": 2026,
+        "month": 8,
+        "day": 22
+      },
+      "category": "public-holiday",
+      "significance": "standard",
+      "isOfficialDayOff": false,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-tet-29-chap",
+      "overrideKey": "vn-2026-tet-29-chap",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ Tết Âm lịch Bính Ngọ (29 tháng Chạp Ất Tỵ)",
+      "solarDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 16
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-tet-mung-1",
+      "overrideKey": "vn-2026-tet-mung-1",
+      "targetYear": 2026,
+      "overrideType": "replace-rule",
+      "targetRuleKey": "vn-tet-nguyen-dan",
+      "title": "Nghỉ Tết Âm lịch Bính Ngọ (Mùng 1 Tết)",
+      "solarDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 17
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-tet-mung-2",
+      "overrideKey": "vn-2026-tet-mung-2",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ Tết Âm lịch Bính Ngọ (Mùng 2 Tết)",
+      "solarDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 18
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-tet-mung-3",
+      "overrideKey": "vn-2026-tet-mung-3",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ Tết Âm lịch Bính Ngọ (Mùng 3 Tết)",
+      "solarDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 19
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    },
+    {
+      "id": "vn-2026-tet-mung-4",
+      "overrideKey": "vn-2026-tet-mung-4",
+      "targetYear": 2026,
+      "overrideType": "add-day-off",
+      "title": "Nghỉ Tết Âm lịch Bính Ngọ (Mùng 4 Tết)",
+      "solarDate": {
+        "year": 2026,
+        "month": 2,
+        "day": 20
+      },
+      "category": "public-holiday",
+      "significance": "major",
+      "isOfficialDayOff": true,
+      "appliesTo": "public-sector",
+      "announcementRef": "Thông báo 9441/TB-BNV",
+      "sourceIds": ["src-vn-bnv-2026-9441"],
+      "status": "published"
+    }
+  ]
+}

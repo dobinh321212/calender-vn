@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "schemaVersion": "1.0.0",
-  "activeVersion": "v2026.1",
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "activeVersion": "v2026.2",
+  "updatedAt": "2026-12-21T10:30:00Z",
   "versions": [
     {
       "version": "v2026.1",
@@ -28,6 +28,41 @@
         "src-vn-editorial-commemorations",
         "src-vn-historical-labor-laws",
         "src-vn-labor-code-2019"
+      ]
+    },
+    {
+      "version": "v2026.2",
+      "schemaVersion": "1.0.0",
+      "engineCompatibility": ">=1.0.0 <2.0.0",
+      "status": "published",
+      "checksum": "sha256:afa34a1d311008afec03d0d151516d6f9e7b98aef5286dd8f6f80bfb077e3241",
+      "files": {
+        "cultural-rules.json": "sha256:fd958a6e8fe1339b5e0551803cfaa3b6f29a39f230d437c4c486f95b4c4f2d63",
+        "holiday-rules.json": "sha256:423e8427439d5e4ebe87023ef665232c73edea84fccf306b30e3360eca927d1a",
+        "overrides/2026.json": "sha256:77918148c97a8ac56f493f40385a26340d8d6807989a8e947351e24f3c9ddf70",
+        "sources.json": "sha256:18938caa7ebb13b92c74850b3f86d0151c604075723e283e2021454f4235a3fc"
+      },
+      "supportedSolarRange": {
+        "minSolarYear": 1901,
+        "maxSolarYear": 2100
+      },
+      "verifiedSolarRange": {
+        "minSolarYear": 1901,
+        "maxSolarYear": 2100
+      },
+      "publishedAt": "2026-12-21T10:30:00Z",
+      "changelog": "Exit Gate C12: công bố verifiedSolarRange 1901–2100 (DEF-G02-03) và bật cả 3 thành phần FR-07 đã kiểm chứng C07–C09 (Can Chi Hệ A, 24 Tiết khí UTC+7, 12 Giờ Hoàng đạo H1) kèm nguồn đã duyệt (DEF-G02-04).",
+      "sourceIds": [
+        "src-astronomy-engine",
+        "src-hko-solar-terms",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan",
+        "src-truyen-thong-hoang-dao",
+        "src-vn-bnv-2026-9441",
+        "src-vn-editorial-commemorations",
+        "src-vn-historical-labor-laws",
+        "src-vn-labor-code-2019",
+        "src-vn-laws-tz"
       ]
     }
   ]

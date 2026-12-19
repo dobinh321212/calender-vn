@@ -12,6 +12,24 @@ export const ENGINE_PACKAGE_NAME = "@lich-viet/calendar-engine" as const;
 export const ENGINE_SCHEMA_VERSION = "1.0.0" as const;
 
 export * from "./domain";
+export * from "./solar";
+export * from "./astronomy";
+export * from "./lunar";
+export {
+  compareHolidayOccurrences,
+  getHolidaysForSolarDate,
+  getHolidaysForSolarYear,
+  hasOfficialOverridesForYear,
+  resolvePublishedRuleSnapshot,
+  type GetHolidaysOptions,
+} from "./holidays";
+export * from "./can-chi";
+export * from "./solar-terms";
+export * from "./culture";
+export * from "./day";
+export * from "./month";
+export * from "./year";
+export { createCalendarEngine, type CreateCalendarEngineOptions } from "./engine";
 
 export {
   CULTURAL_DISCLAIMER_VI,
