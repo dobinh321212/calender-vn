@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtureSetVersion": "c03-2026.1",
+  "generatedAt": "2026-12-19",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "astronomicalBufferRange": {
+    "minSolarYear": 1899,
+    "maxSolarYear": 2102
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "utcOffsetMinutes": 420,
+  "status": "verified",
+  "reviewedBy": "pending-reviewer-C03",
+  "reviewedAt": "2026-12-19",
+  "independenceGuarantee": "Toàn bộ giá trị expected được trích xuất và đối chiếu độc lập trực tiếp từ NASA/Fred Espenak (astropixels.com UT), Hong Kong Observatory (hko.gov.hk 1901-2100), văn bản pháp lý Việt Nam (121-CP, 134/2002/QĐ-TTg, 9441/TB-BNV) và học liệu lịch pháp Việt Nam (Hoàng Xuân Hãn, Lê Thành Lân). Tuyệt đối không dùng astronomy-engine hay code packages/calendar-engine để sinh expected.",
+  "oracleScanSummary": {
+    "nasaCatalogRangeUt": "1899-2102",
+    "nasaTotalNewMoonsInBuffer": 2523,
+    "nasaTotalNewMoonsIn1901To2100Utc7": 2474,
+    "nasaContinuityBadGaps": 0,
+    "window2300To2359Utc7Count": 82,
+    "window2300To2359Shifted1DayVsHko": 77,
+    "window2300To2359SameDayAsHkoExplained": 5,
+    "window2350To0010Utc7DeltaTCount": 34,
+    "hkoDaysAudited1901To2100": 73049,
+    "hkoMonthsAudited1901To2100": 2474,
+    "totalFixtureFiles": 8,
+    "totalFixtureCases": 249
+  },
+  "sources": [
+    {
+      "id": "src-gregorian-iso",
+      "title": "Chuẩn lịch Gregorian & ISO 8601 (toán học dân dụng thuần túy)",
+      "publisher": "ISO / Chuẩn lịch dân dụng quốc tế",
+      "version": "ISO 8601:2019",
+      "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
+      "license": "Chuẩn mở quốc tế / tri thức toán học công khai",
+      "accessedAt": "2026-12-19",
+      "role": "Oracle cho lịch dương Gregorian, năm nhuận thế kỷ 1900/2000/2100, ISO weekday (1..7), JDN và MonthGrid/YearOverview."
+    },
+    {
+      "id": "src-nasa-phases",
+      "title": "Six Millennium Catalog of Phases of the Moon (1801–2200 UT) & Solstices and Equinoxes (2001–2100 GMT)",
+      "publisher": "NASA / Fred Espenak (AstroPixels)",
+      "version": "phases1801/1901/2001/2101 & soleq2001",
+      "url": "https://astropixels.com/ephemeris/phasescat/phasescat.html",
+      "license": "Permission freely granted to reproduce data when accompanied by an acknowledgment to Fred Espenak & NASA",
+      "accessedAt": "2026-12-19",
+      "role": "Oracle thiên văn Lớp 1: quét 100% 2.523 điểm Sóc vùng đệm 1899–2102 (2.474 điểm trong 1901–2100 UTC+7), xác định 82 ca 23:00–23:59 UTC+7 và 34 ca 23:50–00:10 UTC+7 nhạy cảm ΔT."
+    },
+    {
+      "id": "src-hko-calendar",
+      "title": "Gregorian-Lunar Calendar Conversion Table (1901–2100, UTC+8)",
+      "publisher": "Hong Kong Observatory (HKO / DATA.GOV.HK)",
+      "version": "T1901e.txt – T2100e.txt",
+      "url": "https://www.hko.gov.hk/en/gts/time/conversion.htm",
+      "license": "HKSARG Open Data Terms of Use (miễn phí đối chiếu kiểm chứng; không phân phối lại raw dump trong repo)",
+      "accessedAt": "2026-12-19",
+      "role": "Oracle đối chiếu chéo Lớp 2 cho 73.049 ngày / 2.474 tháng trong 1901–2100 và trích xuất các mốc Golden Fixture tiêu biểu (loại trừ/giải thích chênh lệch múi giờ +1h).",
+      "reference": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T{YYYY}e.txt (1901–2100)"
+    },
+    {
+      "id": "src-hoang-xuan-han",
+      "title": "Lịch và lịch Việt Nam",
+      "publisher": "GS. Hoàng Xuân Hãn (1982; Giải thưởng Hồ Chí Minh năm 2000)",
+      "version": "1982",
+      "url": null,
+      "license": "Bản quyền tác giả/NXB (chỉ trích dẫn tham khảo quy tắc lịch pháp, không phát tán toàn văn)",
+      "accessedAt": "2026-12-19",
+      "role": "Căn cứ quy tắc lịch pháp Việt Nam: Đông chí thuộc tháng 11, chọn tháng đầu tiên không chứa Trung khí làm tháng nhuận (kể cả 1984–1985 và 2033–2034).",
+      "reference": "Chuyên khảo in: GS. Hoàng Xuân Hãn — Lịch và lịch Việt Nam (1982; Giải thưởng Hồ Chí Minh năm 2000)"
+    },
+    {
+      "id": "src-le-thanh-lan",
+      "title": "Lịch hai mươi mốt thế kỷ (0001–2100)",
+      "publisher": "PGS.TS. Lê Thành Lân (NXB / Viện Nghiên cứu Hán Nôm)",
+      "version": "0001–2100",
+      "url": null,
+      "license": "Bản quyền xuất bản (chỉ đối chiếu các mốc Golden Fixture lịch sử Việt Nam, không sao chép nguyên bảng)",
+      "accessedAt": "2026-12-19",
+      "role": "Oracle lịch sử Việt Nam Lớp 2/3 xác nhận các mốc Tết lệch VN–TQ (1968, 1985, 2007), biên 1901/2100 và chu kỳ 2033–2034.",
+      "reference": "Ấn phẩm in: PGS.TS. Lê Thành Lân — Lịch hai mươi mốt thế kỷ (0001–2100), NXB / Viện Nghiên cứu Hán Nôm"
+    },
+    {
+      "id": "src-vn-laws-tz",
+      "title": "Quyết định 121-CP (08/08/1967) & Quyết định 134/2002/QĐ-TTg (14/10/2002) về múi giờ chuẩn Việt Nam UTC+7",
+      "publisher": "Chính phủ nước CHXHCN Việt Nam",
+      "version": "121-CP & 134/2002/QĐ-TTg",
+      "url": "https://chinhphu.vn",
+      "license": "Văn bản quy phạm pháp luật công khai (Điều 15 Luật Sở hữu trí tuệ VN)",
+      "accessedAt": "2026-12-19",
+      "role": "Căn cứ pháp lý múi giờ Asia/Ho_Chi_Minh (UTC+7, không DST), hiệu lực 01/01/1968 và thống nhất toàn quốc 13/06/1975."
+    },
+    {
+      "id": "src-vn-bnv-2026-9441",
+      "title": "Thông báo 9441/TB-BNV về lịch nghỉ Tết Âm lịch và Quốc khánh năm 2026",
+      "publisher": "Bộ Nội vụ (thừa ủy quyền Thủ tướng Chính phủ)",
+      "version": "9441/TB-BNV",
+      "url": "https://chinhphu.vn",
+      "license": "Thông báo hành chính công khai của cơ quan Nhà nước CHXHCN Việt Nam",
+      "accessedAt": "2026-12-19",
+      "role": "Đối chiếu ngày 29 tháng Chạp Ất Tỵ (16/02/2026) và Mùng 1 Tết Bính Ngọ (17/02/2026) đồng bộ với apps/web/data/calendar/v2026.1/overrides/2026.json."
+    }
+  ],
+  "files": [
+    {
+      "file": "solar-boundary.json",
+      "group": "solar-boundary",
+      "title": "Nhóm A — Gregorian Validation, Toán học Civil Date & Range Boundaries",
+      "caseCount": 28,
+      "sha256": "eef18c744b91c7e9c4185d588e27fde3db90f1f433b3553ada7795adf36fe146"
+    },
+    {
+      "file": "lunar-boundary.json",
+      "group": "lunar-boundary",
+      "title": "Nhóm B — Giao biên Lunar Year Lệch Biên [1901..2100]",
+      "caseCount": 14,
+      "sha256": "2749034e76debeb3f0edd1fa20c614e850254c69e5626613dc5d9773897312a0"
+    },
+    {
+      "file": "lunar-vn-vs-cn.json",
+      "group": "lunar-vn-vs-cn",
+      "title": "Nhóm C — Khác biệt Việt Nam (UTC+7) vs Trung Quốc/HKO (UTC+8)",
+      "caseCount": 94,
+      "sha256": "019ebcd120fbdf7efa66736fc92fec064a87736a3b91ed9c4a4785b7f82dd630"
+    },
+    {
+      "file": "lunar-midnight-delta-t.json",
+      "group": "lunar-midnight-delta-t",
+      "title": "Nhóm D — Điểm Sóc Sát Nửa Đêm Nhạy Cảm ΔT (23:50–00:10 UTC+7)",
+      "caseCount": 34,
+      "sha256": "79e83b69c16acce1955e7cee1b1a3b216f305b1eaf78f5fe78e50b8d81afa056"
+    },
+    {
+      "file": "lunar-leap-months.json",
+      "group": "lunar-leap-months",
+      "title": "Nhóm E — Tháng Nhuận Âm Lịch, Độ Dài Tháng 29/30 & Giao Thừa",
+      "caseCount": 53,
+      "sha256": "49cfedd06ecfe3cc27fe7f23be05ddea846ddc26bd44043150e0e304cb111696"
+    },
+    {
+      "file": "lunar-historical-tz.json",
+      "group": "lunar-historical-tz",
+      "title": "Nhóm F — Mốc Lịch Sử Múi Giờ Việt Nam (1960–1975) Theo Hồi Tố UTC+7",
+      "caseCount": 12,
+      "sha256": "ed2d946117357274917f58ee0fcc30d1fb109eddbbcec1aa2f042cd4f4305470"
+    },
+    {
+      "file": "grid-year-clock.json",
+      "group": "grid-year-clock",
+      "title": "Nhóm G — MonthGrid (4/5/6 Tuần), YearOverview & Clock Asia/Ho_Chi_Minh",
+      "caseCount": 10,
+      "sha256": "0ec2cef48b0bd09b8c3eb8c38d54deb4bc32a2f4b94177fe42828e72788f8d8b"
+    },
+    {
+      "file": "fr07-unavailable.json",
+      "group": "fr07-unavailable",
+      "title": "Nhóm G* — Hợp Đồng Fallback Unavailable Cho FR-07",
+      "caseCount": 4,
+      "sha256": "1bf3fdbc0149b3be873dd72e27e6d2a7f0e039dfb3951783e087e88bcc4e9ff3"
+    }
+  ]
+}

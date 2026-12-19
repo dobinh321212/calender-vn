@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** C — Calendar Engine (12 task)
 - **Mục tiêu Phase:** Phát triển và xác minh lõi lịch dương/âm, dữ liệu văn hóa và aggregate.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0*` | **Size:** `M`
 - **Depends on:** C07,F03,S04
 
@@ -26,4 +26,4 @@
 - **Ràng buộc Giai đoạn Dev/QA:** Chỉ thực hiện khi `G02` (Design Gate) đã `done`; chạy kiểm tra thật (`typecheck`, `lint`, `test`, `build`) và đính kèm bằng chứng trước khi chuyển `done`.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-19`): Dependencies `C07`, `F03`, `S04` đã `DONE`. Giao Developer Agent triển khai `packages/calendar-engine/src/culture/` (12 Giờ Hoàng đạo / Hắc đạo theo phương án H1 Civil-day Lookup tách `13` segments phủ kín `[0, 1440)`, `hourGroupKey`, `segmentRole`, bảng 12 Thần Sát theo Địa Chi ngày từ `getDayCanChiIndices`, bắt buộc kiểm tra `CULTURAL_DISCLAIMER_VI` & provenance/`unavailable` guard) và `packages/calendar-engine/tests/unit/culture/`.*

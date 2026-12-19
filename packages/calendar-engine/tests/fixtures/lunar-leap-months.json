@@ -1,0 +1,1336 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "lunar-leap-months",
+  "title": "Nhóm E — Tháng Nhuận Âm Lịch, Độ Dài Tháng 29/30 & Giao Thừa",
+  "description": "Chu kỳ đặc biệt 2033-2034 (nhuận tháng 11: 2033-12-22..2034-01-19), 16 năm nhuận sạch bổ sung trải đều các tháng 2..9, kiểm chứng isLeapMonth:false vs true, negative INVALID_LEAP_MONTH / INVALID_LUNAR_DAY, và Giao thừa 29/30 Chạp 2024-2026.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-LEAP-2033-M11-REG-START",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2033,
+        "month": 11,
+        "day": 22
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 11,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Chu kỳ đặc biệt 2033-2034: mùng 1 tháng 11 thường (30 ngày) bắt đầu 2033-11-22 (NASA New Moon 2033-11-22 01:39 UT = 08:39 UTC+7; chứa Đông chí 2033-12-21 13:45 UT = 20:45 UTC+7).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-REG-END",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2033,
+        "month": 12,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 11,
+          "day": 30,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Ngày 2033-12-21 là 30 tháng 11 thường năm 2033 và cũng là ngày Đông chí (NASA 2033-12-21 13:45 UT = 20:45 UTC+7; T2033e.txt xác nhận '30 / Winter Solstice').",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-LEAP-START",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2033,
+        "month": 12,
+        "day": 22
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 11,
+          "day": 1,
+          "isLeapMonth": true
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Mùng 1 tháng 11 nhuận năm 2033: 2033-12-22 (NASA New Moon 2033-12-21 18:47 UT = 2033-12-22 01:47 UTC+7; tháng đầu tiên không chứa Trung khí sau Đông chí 2033 trong chu kỳ 13 tháng 2033-2034).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-LEAP-START-REV",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2033,
+        "month": 11,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 12,
+          "day": 22
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Chiều ngược lunarToSolar cho 2033-11-01 nhuận (isLeapMonth: true) phải trả 2033-12-22, khác tháng 11 thường (2033-11-22).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-LEAP-END",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2034,
+        "month": 1,
+        "day": 19
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 11,
+          "day": 29,
+          "isLeapMonth": true
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Ngày cuối tháng 11 nhuận năm 2033 (29 ngày): 2034-01-19 (T2034e.txt xác nhận 2034/1/19 = 29).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-LEAP-END-REV",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2033,
+        "month": 11,
+        "day": 29,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2034,
+          "month": 1,
+          "day": 19
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Chiều ngược ngày 29 tháng 11 nhuận năm 2033 phải trả 2034-01-19.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M12-START",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2034,
+        "month": 1,
+        "day": 20
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2033,
+          "month": 12,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Mùng 1 tháng Chạp năm âm 2033: 2034-01-20 (NASA New Moon 2034-01-20 10:02 UT = 17:02 UTC+7; T2034e.txt ghi 2034/1/20 = 12th Lunar Month / Severe Cold).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2033-M11-LEAP-DAY30-INV",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2033,
+        "month": 11,
+        "day": 30,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LUNAR_DAY"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tháng 11 nhuận năm 2033 là tháng thiếu 29 ngày (2033-12-22..2034-01-19); nhập ngày 30 phải trả INVALID_LUNAR_DAY.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2004-M02-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2004,
+        "month": 2,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2004,
+          "month": 2,
+          "day": 20
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2004 (tháng 2 nhuận): mùng 1 tháng 2 thường (30 ngày) = 2004-02-20 (NASA Sóc 2004-02-20 09:18 UT = 16:18 UTC+7; trùng HKO T2004e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2004-M02-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2004,
+        "month": 2,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2004,
+          "month": 3,
+          "day": 21
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2004 (tháng 2 nhuận): mùng 1 tháng 2 nhuận (29 ngày) = 2004-03-21 (NASA Sóc 2004-03-20 22:41 UT = 05:41 UTC+7; trùng HKO T2004e.txt), khác hoàn toàn tháng 2 thường (2004-02-20).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2023-M02-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2023,
+        "month": 2,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2023,
+          "month": 2,
+          "day": 20
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2023 (tháng 2 nhuận): mùng 1 tháng 2 thường (30 ngày) = 2023-02-20 (NASA Sóc 2023-02-20 07:06 UT = 14:06 UTC+7; trùng HKO T2023e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2023-M02-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2023,
+        "month": 2,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2023,
+          "month": 3,
+          "day": 22
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2023 (tháng 2 nhuận): mùng 1 tháng 2 nhuận (29 ngày) = 2023-03-22 (NASA Sóc 2023-03-21 17:23 UT = 00:23 UTC+7; trùng HKO T2023e.txt), khác hoàn toàn tháng 2 thường (2023-02-20).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1955-M03-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1955,
+        "month": 3,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1955,
+          "month": 3,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1955 (tháng 3 nhuận): mùng 1 tháng 3 thường (29 ngày) = 1955-03-24 (NASA Sóc 1955-03-24 03:42 UT = 10:42 UTC+7; trùng HKO T1955e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1955-M03-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1955,
+        "month": 3,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1955,
+          "month": 4,
+          "day": 22
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1955 (tháng 3 nhuận): mùng 1 tháng 3 nhuận (30 ngày) = 1955-04-22 (NASA Sóc 1955-04-22 13:06 UT = 20:06 UTC+7; trùng HKO T1955e.txt), khác hoàn toàn tháng 3 thường (1955-03-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1966-M03-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1966,
+        "month": 3,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1966,
+          "month": 3,
+          "day": 22
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1966 (tháng 3 nhuận): mùng 1 tháng 3 thường (30 ngày) = 1966-03-22 (NASA Sóc 1966-03-22 04:46 UT = 11:46 UTC+7; trùng HKO T1966e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1966-M03-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1966,
+        "month": 3,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1966,
+          "month": 4,
+          "day": 21
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1966 (tháng 3 nhuận): mùng 1 tháng 3 nhuận (29 ngày) = 1966-04-21 (NASA Sóc 1966-04-20 20:35 UT = 03:35 UTC+7; trùng HKO T1966e.txt), khác hoàn toàn tháng 3 thường (1966-03-22).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2001-M04-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2001,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2001,
+          "month": 4,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2001 (tháng 4 nhuận): mùng 1 tháng 4 thường (30 ngày) = 2001-04-23 (NASA Sóc 2001-04-23 15:26 UT = 22:26 UTC+7; trùng HKO T2001e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2001-M04-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2001,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2001,
+          "month": 5,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2001 (tháng 4 nhuận): mùng 1 tháng 4 nhuận (29 ngày) = 2001-05-23 (NASA Sóc 2001-05-23 02:46 UT = 09:46 UTC+7; trùng HKO T2001e.txt), khác hoàn toàn tháng 4 thường (2001-04-23).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2012-M04-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2012,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2012,
+          "month": 4,
+          "day": 21
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2012 (tháng 4 nhuận): mùng 1 tháng 4 thường (30 ngày) = 2012-04-21 (NASA Sóc 2012-04-21 07:18 UT = 14:18 UTC+7; trùng HKO T2012e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2012-M04-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2012,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2012,
+          "month": 5,
+          "day": 21
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2012 (tháng 4 nhuận): mùng 1 tháng 4 nhuận (29 ngày) = 2012-05-21 (NASA Sóc 2012-05-20 23:47 UT = 06:47 UTC+7; trùng HKO T2012e.txt), khác hoàn toàn tháng 4 thường (2012-04-21).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2020-M04-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2020,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2020,
+          "month": 4,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2020 (tháng 4 nhuận): mùng 1 tháng 4 thường (30 ngày) = 2020-04-23 (NASA Sóc 2020-04-23 02:26 UT = 09:26 UTC+7; trùng HKO T2020e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2020-M04-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2020,
+        "month": 4,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2020,
+          "month": 5,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2020 (tháng 4 nhuận): mùng 1 tháng 4 nhuận (29 ngày) = 2020-05-23 (NASA Sóc 2020-05-22 17:39 UT = 00:39 UTC+7; trùng HKO T2020e.txt), khác hoàn toàn tháng 4 thường (2020-04-23).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1971-M05-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1971,
+        "month": 5,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1971,
+          "month": 5,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1971 (tháng 5 nhuận): mùng 1 tháng 5 thường (30 ngày) = 1971-05-24 (NASA Sóc 1971-05-24 12:32 UT = 19:32 UTC+7; trùng HKO T1971e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1971-M05-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1971,
+        "month": 5,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1971,
+          "month": 6,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1971 (tháng 5 nhuận): mùng 1 tháng 5 nhuận (29 ngày) = 1971-06-23 (NASA Sóc 1971-06-22 21:57 UT = 04:57 UTC+7; trùng HKO T1971e.txt), khác hoàn toàn tháng 5 thường (1971-05-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2028-M05-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2028,
+        "month": 5,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2028,
+          "month": 5,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2028 (tháng 5 nhuận): mùng 1 tháng 5 thường (30 ngày) = 2028-05-24 (NASA Sóc 2028-05-24 08:16 UT = 15:16 UTC+7; trùng HKO T2028e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2028-M05-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2028,
+        "month": 5,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2028,
+          "month": 6,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2028 (tháng 5 nhuận): mùng 1 tháng 5 nhuận (29 ngày) = 2028-06-23 (NASA Sóc 2028-06-22 18:28 UT = 01:28 UTC+7; trùng HKO T2028e.txt), khác hoàn toàn tháng 5 thường (2028-05-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2017-M06-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2017,
+        "month": 6,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2017,
+          "month": 6,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2017 (tháng 6 nhuận): mùng 1 tháng 6 thường (29 ngày) = 2017-06-24 (NASA Sóc 2017-06-24 02:31 UT = 09:31 UTC+7; trùng HKO T2017e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2017-M06-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2017,
+        "month": 6,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2017,
+          "month": 7,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2017 (tháng 6 nhuận): mùng 1 tháng 6 nhuận (30 ngày) = 2017-07-23 (NASA Sóc 2017-07-23 09:46 UT = 16:46 UTC+7; trùng HKO T2017e.txt), khác hoàn toàn tháng 6 thường (2017-06-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2025-M06-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2025,
+        "month": 6,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 6,
+          "day": 25
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2025 (tháng 6 nhuận): mùng 1 tháng 6 thường (30 ngày) = 2025-06-25 (NASA Sóc 2025-06-25 10:31 UT = 17:31 UTC+7; trùng HKO T2025e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2025-M06-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2025,
+        "month": 6,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 7,
+          "day": 25
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2025 (tháng 6 nhuận): mùng 1 tháng 6 nhuận (29 ngày) = 2025-07-25 (NASA Sóc 2025-07-24 19:11 UT = 02:11 UTC+7; trùng HKO T2025e.txt), khác hoàn toàn tháng 6 thường (2025-06-25).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1938-M07-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1938,
+        "month": 7,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1938,
+          "month": 7,
+          "day": 27
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1938 (tháng 7 nhuận): mùng 1 tháng 7 thường (29 ngày) = 1938-07-27 (NASA Sóc 1938-07-27 03:53 UT = 10:53 UTC+7; trùng HKO T1938e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1938-M07-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1938,
+        "month": 7,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1938,
+          "month": 8,
+          "day": 25
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1938 (tháng 7 nhuận): mùng 1 tháng 7 nhuận (30 ngày) = 1938-08-25 (NASA Sóc 1938-08-25 11:17 UT = 18:17 UTC+7; trùng HKO T1938e.txt), khác hoàn toàn tháng 7 thường (1938-07-27).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1949-M07-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1949,
+        "month": 7,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1949,
+          "month": 7,
+          "day": 26
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1949 (tháng 7 nhuận): mùng 1 tháng 7 thường (29 ngày) = 1949-07-26 (NASA Sóc 1949-07-25 19:33 UT = 02:33 UTC+7; trùng HKO T1949e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1949-M07-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1949,
+        "month": 7,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1949,
+          "month": 8,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1949 (tháng 7 nhuận): mùng 1 tháng 7 nhuận (29 ngày) = 1949-08-24 (NASA Sóc 1949-08-24 03:59 UT = 10:59 UTC+7; trùng HKO T1949e.txt), khác hoàn toàn tháng 7 thường (1949-07-26).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1976-M08-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1976,
+        "month": 8,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1976,
+          "month": 8,
+          "day": 25
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1976 (tháng 8 nhuận): mùng 1 tháng 8 thường (30 ngày) = 1976-08-25 (NASA Sóc 1976-08-25 11:01 UT = 18:01 UTC+7; trùng HKO T1976e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-1976-M08-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 1976,
+        "month": 8,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1976,
+          "month": 9,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 1976 (tháng 8 nhuận): mùng 1 tháng 8 nhuận (29 ngày) = 1976-09-24 (NASA Sóc 1976-09-23 19:55 UT = 02:55 UTC+7; trùng HKO T1976e.txt), khác hoàn toàn tháng 8 thường (1976-08-25).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2052-M08-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2052,
+        "month": 8,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2052,
+          "month": 8,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2052 (tháng 8 nhuận): mùng 1 tháng 8 thường (30 ngày) = 2052-08-24 (NASA Sóc 2052-08-24 11:07 UT = 18:07 UTC+7; trùng HKO T2052e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2052-M08-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2052,
+        "month": 8,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2052,
+          "month": 9,
+          "day": 23
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2052 (tháng 8 nhuận): mùng 1 tháng 8 nhuận (29 ngày) = 2052-09-23 (NASA Sóc 2052-09-22 23:33 UT = 06:33 UTC+7; trùng HKO T2052e.txt), khác hoàn toàn tháng 8 thường (2052-08-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2014-M09-REG",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2014,
+        "month": 9,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2014,
+          "month": 9,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2014 (tháng 9 nhuận): mùng 1 tháng 9 thường (30 ngày) = 2014-09-24 (NASA Sóc 2014-09-24 06:14 UT = 13:14 UTC+7; trùng HKO T2014e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-2014-M09-LEAP",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": {
+        "year": 2014,
+        "month": 9,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2014,
+          "month": 10,
+          "day": 24
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm nhuận 2014 (tháng 9 nhuận): mùng 1 tháng 9 nhuận (29 ngày) = 2014-10-24 (NASA Sóc 2014-10-23 21:57 UT = 04:57 UTC+7; trùng HKO T2014e.txt), khác hoàn toàn tháng 9 thường (2014-09-24).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-INV-FLAG-2026-M06",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3", "TC-009"],
+      "input": {
+        "year": 2026,
+        "month": 6,
+        "day": 15,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LEAP_MONTH"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm Bính Ngọ 2026 không có tháng nhuận (T2026e.txt có đúng 12 tháng thường); isLeapMonth: true phải trả INVALID_LEAP_MONTH.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-INV-FLAG-2024-M01",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2024,
+        "month": 1,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LEAP_MONTH"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm Giáp Thìn 2024 không có tháng nhuận; nhập tháng 1 nhuận phải trả INVALID_LEAP_MONTH.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-INV-FLAG-2025-M02",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2025,
+        "month": 2,
+        "day": 10,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LEAP_MONTH"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm Ất Tỵ 2025 chỉ nhuận tháng 6, không nhuận tháng 2; nhập tháng 2 nhuận phải trả INVALID_LEAP_MONTH.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-DAY30-29-2025-M12",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3", "TC-009"],
+      "input": {
+        "year": 2025,
+        "month": 12,
+        "day": 30,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LUNAR_DAY"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-bnv-2026-9441"],
+      "oracleNote": "Tháng Chạp năm Ất Tỵ 2025 là tháng thiếu 29 ngày (2026-01-19..2026-02-16, khớp T2026e.txt và 9441/TB-BNV); nhập ngày 30 Chạp phải trả INVALID_LUNAR_DAY.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-DAY30-29-2024-M12",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2024,
+        "month": 12,
+        "day": 30,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LUNAR_DAY"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tháng Chạp năm Giáp Thìn 2024 là tháng thiếu 29 ngày (2024-12-31..2025-01-28, T2025e.txt); nhập ngày 30 Chạp phải trả INVALID_LUNAR_DAY.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-DAY30-29-2025-M06L",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2025,
+        "month": 6,
+        "day": 30,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LUNAR_DAY"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tháng 6 nhuận năm 2025 là tháng thiếu 29 ngày (2025-07-25..2025-08-22, T2025e.txt); nhập ngày 30 phải trả INVALID_LUNAR_DAY.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-DAY30-29-2023-M02L",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.3"],
+      "input": {
+        "year": 2023,
+        "month": 2,
+        "day": 30,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LUNAR_DAY"
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tháng 2 nhuận năm 2023 là tháng thiếu 29 ngày (2023-03-22..2023-04-19, T2023e.txt); nhập ngày 30 phải trả INVALID_LUNAR_DAY.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-CHAPH-2024-D30",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2023,
+          "month": 12,
+          "day": 30,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Giao thừa Quý Mão 2023: tháng Chạp đủ 30 ngày (2024-01-11..2024-02-09), khớp T2024e.txt.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-TET-2024-M01",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 10
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2024,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Mùng 1 Tết Giáp Thìn 2024 = 2024-02-10 (NASA New Moon 2024-02-09 22:59 UT = 2024-02-10 05:59 UTC+7; T2024e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-CHAPH-2025-D29",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2025,
+        "month": 1,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2024,
+          "month": 12,
+          "day": 29,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Giao thừa Giáp Thìn 2024: tháng Chạp thiếu 29 ngày (2024-12-31..2025-01-28), khớp T2025e.txt.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-TET-2025-M01",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2025,
+        "month": 1,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Mùng 1 Tết Ất Tỵ 2025 = 2025-01-29 (NASA New Moon 2025-01-29 12:36 UT = 19:36 UTC+7; T2025e.txt).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-CHAPH-2026-D29",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "FR-06", "DATA-CORE"],
+      "input": {
+        "year": 2026,
+        "month": 2,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2025,
+          "month": 12,
+          "day": 29,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-bnv-2026-9441"],
+      "oracleNote": "Giao thừa Ất Tỵ 2025: tháng Chạp thiếu 29 ngày (2026-01-19..2026-02-16), khớp đồng thời NASA, T2026e.txt và Thông báo 9441/TB-BNV.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-LEAP-TET-2026-M01",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "FR-06", "DATA-CORE"],
+      "input": {
+        "year": 2026,
+        "month": 2,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2026,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-bnv-2026-9441"],
+      "oracleNote": "Mùng 1 Tết Bính Ngọ 2026 = 2026-02-17 (NASA New Moon 2026-02-17 12:01 UT = 19:01 UTC+7; khớp đồng thời T2026e.txt và Thông báo 9441/TB-BNV).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

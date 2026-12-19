@@ -492,7 +492,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C01 — Implement domain types, config và errors
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** F02,S03
 - **Công việc:** Implement SolarDate/LunarDate/Result/CalendarConfig; immutable rule version; validation shape, range; no framework dependency.
 - **Đầu ra:** packages/calendar-engine/src/domain/; tests/unit/domain/
@@ -500,7 +500,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C02 — Implement Gregorian date arithmetic
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** C01
 - **Công việc:** Tính số ngày/tháng, leap year, weekday, compare/add day, strict validation; dùng civil date deterministic.
 - **Đầu ra:** packages/calendar-engine/src/solar/; tests/unit/solar/
@@ -508,7 +508,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C03 — Xây dựng bộ fixture độc lập đã xác minh
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** C01,F03,S01,S02
 - **Công việc:** Thu thập cases từ nguồn chấp thuận (ngày Tết, tháng nhuận, boundary, 29/30, đối chiếu phép tính); ghi expected, provenance, reviewer.
 - **Đầu ra:** packages/calendar-engine/tests/fixtures/; fixture manifest
@@ -516,7 +516,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C04 — Implement chuyển dương sang âm
 
-- **Status:** TODO | **Priority:** P0 | **Size:** L
+- **Status:** DONE | **Priority:** P0 | **Size:** L
 - **Depends on:** C02,C03,S02
 - **Công việc:** Triển khai thuật toán đã duyệt, mô hình tháng nhuận, timezone/rounding theo spec; validate input, errors.
 - **Đầu ra:** packages/calendar-engine/src/lunar/solar-to-lunar.ts; tests/unit/lunar/
@@ -524,7 +524,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C05 — Implement chuyển âm sang dương và month options
 
-- **Status:** TODO | **Priority:** P0 | **Size:** L
+- **Status:** DONE | **Priority:** P0 | **Size:** L
 - **Depends on:** C04,C03
 - **Công việc:** Validate năm/tháng/ngày âm, tháng nhuận có thật, month length; chuyển ngược, getLunarMonthOptions; test round-trip.
 - **Đầu ra:** packages/calendar-engine/src/lunar/lunar-to-solar.ts; tests/unit/lunar/
@@ -532,7 +532,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C06 — Implement holidays và versioned content rules
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** C05,F03,S05
 - **Công việc:** Resolve ngày dương/âm theo year và regular/leap policy, grouping/sort/dedup, official override từ nguồn; provenance.
 - **Đầu ra:** packages/calendar-engine/src/holidays/; tests/unit/holidays/
@@ -540,7 +540,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C07 — Implement Can Chi đã duyệt
 
-- **Status:** TODO | **Priority:** P0* | **Size:** M
+- **Status:** DONE | **Priority:** P0* | **Size:** M
 - **Depends on:** C02,C05,F03,S04
 - **Công việc:** Implement riêng quy ước ngày/tháng/năm; ghi nguồn/rule version, test chuyển biên; nếu thiếu nguồn trả unavailable.
 - **Đầu ra:** packages/calendar-engine/src/can-chi/; tests/unit/can-chi/
@@ -548,7 +548,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C08 — Implement tiết khí đã duyệt
 
-- **Status:** TODO | **Priority:** P0* | **Size:** M
+- **Status:** DONE | **Priority:** P0* | **Size:** M
 - **Depends on:** C02,F03,S04
 - **Công việc:** Implement method/lookup, time of transition, civil day mapping theo UTC+7 quy ước; boundary test.
 - **Đầu ra:** packages/calendar-engine/src/solar-terms/; tests/unit/solar-terms/
@@ -556,7 +556,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### C09 — Implement giờ hoàng đạo/hắc đạo đã duyệt
 
-- **Status:** TODO | **Priority:** P0* | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0* | **Size:** M
 - **Depends on:** C07,F03,S04
 - **Công việc:** Version hóa bảng rule, định nghĩa 12 khoảng giờ và giờ Tý, labels, provenance; xử lý missing rules.
 - **Đầu ra:** packages/calendar-engine/src/culture/; tests/unit/culture/

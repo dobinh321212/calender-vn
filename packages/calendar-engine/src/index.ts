@@ -12,6 +12,12 @@ export const ENGINE_PACKAGE_NAME = "@lich-viet/calendar-engine" as const;
 export const ENGINE_SCHEMA_VERSION = "1.0.0" as const;
 
 export * from "./domain";
+export * from "./solar";
+export * from "./astronomy";
+export * from "./lunar";
+export * from "./holidays";
+export * from "./can-chi";
+export * from "./solar-terms";
 
 export {
   CULTURAL_DISCLAIMER_VI,

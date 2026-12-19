@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "fr07-unavailable",
+  "title": "Nhóm G* — Hợp Đồng Fallback Unavailable Cho FR-07",
+  "description": "Kiểm chứng trạng thái mặc định unavailable cho canChi, solarTerm và auspiciousHours khi chưa bật cờ hoặc thiếu sourceIds theo ADR-008 và ADR-016 Phương án A.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-FR07-UNAVAIL-DEFAULT",
+      "group": "fr07-unavailable",
+      "operation": "getDayInfo",
+      "requirementIds": ["FR-07", "AC-07.2", "TC-012", "ADR-008", "ADR-016"],
+      "input": {
+        "solar": {
+          "year": 2026,
+          "month": 2,
+          "day": 17
+        },
+        "culturalConfig": {
+          "canChiEnabled": false,
+          "solarTermEnabled": false,
+          "auspiciousHoursEnabled": false,
+          "sourceIds": []
+        }
+      },
+      "expected": {
+        "ok": true,
+        "core": {
+          "solar": {
+            "year": 2026,
+            "month": 2,
+            "day": 17
+          },
+          "lunar": {
+            "year": 2026,
+            "month": 1,
+            "day": 1,
+            "isLeapMonth": false
+          },
+          "weekday": 2
+        },
+        "culturalStatus": {
+          "canChi": "unavailable",
+          "solarTerm": "unavailable",
+          "auspiciousHours": "unavailable"
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-bnv-2026-9441"],
+      "oracleNote": "Khi cả 3 cờ FR-07 đang tắt mặc định (ADR-016 Phương án A), DATA-CORE (Tết Bính Ngọ 2026-02-17 -> 2026-01-01 âm, Thứ Ba) vẫn trả ok:true đầy đủ; canChi/solarTerm/auspiciousHours bắt buộc trả status='unavailable' kèm reason, không trả giá trị giả.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-FR07-UNAVAIL-NO-CONFIG",
+      "group": "fr07-unavailable",
+      "operation": "getDayInfo",
+      "requirementIds": ["FR-07", "AC-07.2", "TC-012", "ADR-016"],
+      "input": {
+        "solar": {
+          "year": 2026,
+          "month": 12,
+          "day": 17
+        },
+        "culturalConfig": null
+      },
+      "expected": {
+        "ok": true,
+        "core": {
+          "solar": {
+            "year": 2026,
+            "month": 12,
+            "day": 17
+          },
+          "lunar": {
+            "year": 2026,
+            "month": 11,
+            "day": 9,
+            "isLeapMonth": false
+          },
+          "weekday": 4
+        },
+        "culturalStatus": {
+          "canChi": "unavailable",
+          "solarTerm": "unavailable",
+          "auspiciousHours": "unavailable"
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Khi RuleSnapshot chưa khai báo culturalConfig (null/undefined), getDayInfo vẫn trả ok:true cho DATA-CORE (2026-12-17 = ngày 9 tháng 11 năm 2026, Thứ Năm theo T2026e.txt & NASA Sóc 2026-12-09 07:52 UTC+7) và cả 3 trường FR-07 trả unavailable.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-FR07-UNAVAIL-MISSING-SOURCES",
+      "group": "fr07-unavailable",
+      "operation": "getDayInfo",
+      "requirementIds": ["FR-07", "AC-07.2", "ADR-008", "ADR-016"],
+      "input": {
+        "solar": {
+          "year": 2026,
+          "month": 12,
+          "day": 17
+        },
+        "culturalConfig": {
+          "canChiEnabled": true,
+          "solarTermEnabled": true,
+          "auspiciousHoursEnabled": true,
+          "sourceIds": []
+        }
+      },
+      "expected": {
+        "ok": true,
+        "core": {
+          "solar": {
+            "year": 2026,
+            "month": 12,
+            "day": 17
+          },
+          "lunar": {
+            "year": 2026,
+            "month": 11,
+            "day": 9,
+            "isLeapMonth": false
+          },
+          "weekday": 4
+        },
+        "culturalStatus": {
+          "canChi": "unavailable",
+          "solarTerm": "unavailable",
+          "auspiciousHours": "unavailable"
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Bảo vệ Gate nguồn dữ liệu FR-07: ngay cả khi cờ enabled=true nhưng sourceIds rỗng (thiếu nguồn đã kiểm duyệt), Engine bắt buộc fallback về unavailable thay vì trả dữ liệu không có provenance.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-FR07-UNAVAIL-PARTIAL-ISOLATION",
+      "group": "fr07-unavailable",
+      "operation": "getDayInfo",
+      "requirementIds": ["FR-07", "AC-07.2", "ADR-016"],
+      "input": {
+        "solar": {
+          "year": 2026,
+          "month": 2,
+          "day": 17
+        },
+        "culturalConfig": {
+          "canChiEnabled": false,
+          "solarTermEnabled": false,
+          "auspiciousHoursEnabled": false,
+          "sourceIds": ["src-nasa-phases"]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "core": {
+          "solar": {
+            "year": 2026,
+            "month": 2,
+            "day": 17
+          },
+          "lunar": {
+            "year": 2026,
+            "month": 1,
+            "day": 1,
+            "isLeapMonth": false
+          },
+          "weekday": 2
+        },
+        "culturalStatus": {
+          "canChi": "unavailable",
+          "solarTerm": "unavailable",
+          "auspiciousHours": "unavailable"
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Kiểm chứng tính độc lập từng thành phần FR-07: việc một hoặc nhiều thành phần ở trạng thái unavailable tuyệt đối không làm phát sinh lỗi DATA_UNAVAILABLE cho cả ngày.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

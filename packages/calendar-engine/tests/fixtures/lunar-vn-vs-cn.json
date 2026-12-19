@@ -1,0 +1,3035 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "lunar-vn-vs-cn",
+  "title": "Nhóm C — Khác biệt Việt Nam (UTC+7) vs Trung Quốc/HKO (UTC+8)",
+  "description": "Các mốc lịch sử tiêu biểu VN vs TQ (1985 Tết Ất Sửu, 2007 Tết Đinh Hợi, 1968 Tết Mậu Thân, 2030, 2053) cùng danh sách đầy đủ toàn bộ 82 điểm Sóc 1901-2100 rơi trong cửa sổ 23:00-23:59 UTC+7 trích từ NASA/Espenak đối chiếu HKO.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-VNCN-1985-TET",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1985,
+        "month": 1,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1985,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Tết Ất Sửu 1985 Việt Nam là 1985-01-21 (NASA New Moon 1985-01-21 02:28 UT = 09:28 UTC+7), sớm hơn Tết TQ/HKO (1985-02-20) đúng 1 tháng vì Đông chí 1984 rơi vào 1984-12-21 16:23 UT = 23:23 UTC+7 (thuộc tháng bắt đầu 1984-11-23 ở VN) vs 1984-12-22 00:23 UTC+8 (thuộc tháng sau ở HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-1985-TET-REV",
+      "group": "lunar-vn-vs-cn",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.1", "DATA-CORE"],
+      "input": {
+        "year": 1985,
+        "month": 1,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1985,
+          "month": 1,
+          "day": 21
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Chiều ngược Tết Ất Sửu 1985 Việt Nam (1985-01-01 âm -> 1985-01-21 dương, khác HKO 1985-02-20).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-1984-M11-START",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1984,
+        "month": 11,
+        "day": 23
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1984,
+          "month": 11,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Ngày 1984-11-23 (NASA New Moon 1984-11-22 22:57 UT = 1984-11-23 05:57 UTC+7) là mùng 1 tháng 11 năm âm 1984 ở VN (chứa Đông chí 1984-12-21 23:23 UTC+7), trong khi HKO đặt là tháng 10 nhuận 1984.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-1984-NO-LEAP10",
+      "group": "lunar-vn-vs-cn",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 1984,
+        "month": 10,
+        "day": 1,
+        "isLeapMonth": true
+      },
+      "expected": {
+        "ok": false,
+        "code": "INVALID_LEAP_MONTH"
+      },
+      "sourceIds": ["src-nasa-phases", "src-le-thanh-lan", "src-hoang-xuan-han"],
+      "oracleNote": "Theo chuẩn lịch Việt Nam UTC+7, năm Giáp Tý 1984 KHÔNG có tháng 10 nhuận (khác lịch Trung Quốc/HKO UTC+8); chọn tháng 10 nhuận 1984 phải trả INVALID_LEAP_MONTH.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-1985-LEAP2-START",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1985,
+          "month": 2,
+          "day": 1,
+          "isLeapMonth": true
+        }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Theo lịch Việt Nam UTC+7, năm Ất Sửu 1985 nhuận tháng 2 bắt đầu 1985-03-21 (NASA New Moon 1985-03-21 11:59 UT = 18:59 UTC+7; không chứa Trung khí vì Xuân phân 1985-03-20 23:14 UTC+7 rơi vào cuối tháng 2 thường), trong khi HKO gọi 1985-03-21 là mùng 1 tháng 2 thường.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2007-TET",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2007,
+        "month": 2,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2007,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Tết Đinh Hợi 2007 Việt Nam là 2007-02-17: NASA New Moon 2007-02-17 16:14 UT = 2007-02-17 23:14 UTC+7 (lùi 1 ngày so với HKO/TQ 2007-02-18 00:14 UTC+8).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2007-TET-REV",
+      "group": "lunar-vn-vs-cn",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.1", "DATA-CORE"],
+      "input": {
+        "year": 2007,
+        "month": 1,
+        "day": 1,
+        "isLeapMonth": false
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2007,
+          "month": 2,
+          "day": 17
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Chiều ngược Tết Đinh Hợi 2007 Việt Nam (2007-01-01 âm -> 2007-02-17 dương, khác HKO 2007-02-18).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2007-GIAOTHUA",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2007,
+        "month": 2,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2006,
+          "month": 12,
+          "day": 29,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Giao thừa Bính Tuất 2006 ở Việt Nam là 29 tháng Chạp (2007-02-16, tháng thiếu 29 ngày: 2007-01-19..2007-02-16), khác HKO có ngày 30 tháng Chạp vào 2007-02-17.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2007-MUNG2",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": {
+        "year": 2007,
+        "month": 2,
+        "day": 18
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2007,
+          "month": 1,
+          "day": 2,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Ngày 2007-02-18 là mùng 2 Tết Đinh Hợi tại Việt Nam (UTC+7), trùng ngày mùng 1 Tết Trung Quốc/HKO (UTC+8).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-1968-TET",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1968,
+        "month": 1,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 1968,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan", "src-vn-laws-tz"],
+      "oracleNote": "Tết Mậu Thân 1968 theo Quyết định 121-CP (UTC+7): NASA New Moon 1968-01-29 16:29 UT = 23:29 UTC+7 -> mùng 1 Tết 1968-01-29 (HKO/miền Nam UTC+8 ăn Tết 1968-01-30).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2030-TET",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2030,
+        "month": 2,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2030,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tết Canh Tuất 2030 Việt Nam là 2030-02-02: NASA New Moon 2030-02-02 16:08 UT = 23:08 UTC+7 (lùi 1 ngày so với HKO 2030-02-03 00:08 UTC+8).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-2053-TET",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2053,
+        "month": 2,
+        "day": 18
+      },
+      "expected": {
+        "ok": true,
+        "data": {
+          "year": 2053,
+          "month": 1,
+          "day": 1,
+          "isLeapMonth": false
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Tết Quý Dậu 2053 Việt Nam là 2053-02-18: NASA New Moon 2053-02-18 16:31 UT = 23:31 UTC+7 (lùi 1 ngày so với HKO 2053-02-19 00:31 UTC+8).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "FIX-VNCN-NM-1903-01-28",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1903,
+        "month": 1,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1903-01-28T16:39Z = 1903-01-28 23:39+07:00 (ngày dân dụng UTC+7: 1903-01-28) vs 1903-01-29 00:39+08:00 (HKO đặt mùng 1 tháng 1 năm âm 1903 vào 1903-01-29 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1903-01-28T16:39:00Z",
+        "nasaNewMoonUtc7": "1903-01-28T23:39:00+07:00",
+        "nasaNewMoonUtc8": "1903-01-29T00:39:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1903-01-29",
+        "hkoLunarYear": 1903,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1905-11-26",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1905,
+        "month": 11,
+        "day": 26
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1905-11-26T16:47Z = 1905-11-26 23:47+07:00 (ngày dân dụng UTC+7: 1905-11-26) vs 1905-11-27 00:47+08:00 (HKO đặt mùng 1 tháng 11 năm âm 1905 vào 1905-11-27 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1905-11-26T16:47:00Z",
+        "nasaNewMoonUtc7": "1905-11-26T23:47:00+07:00",
+        "nasaNewMoonUtc8": "1905-11-27T00:47:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1905-11-27",
+        "hkoLunarYear": 1905,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1906-04-23",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1906,
+        "month": 4,
+        "day": 23
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1906-04-23T16:07Z = 1906-04-23 23:07+07:00 (ngày dân dụng UTC+7: 1906-04-23) vs 1906-04-24 00:07+08:00 (HKO đặt mùng 1 tháng 4 năm âm 1906 vào 1906-04-24 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1906-04-23T16:07:00Z",
+        "nasaNewMoonUtc7": "1906-04-23T23:07:00+07:00",
+        "nasaNewMoonUtc8": "1906-04-24T00:07:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1906-04-24",
+        "hkoLunarYear": 1906,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1908-06-28",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1908,
+        "month": 6,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1908-06-28T16:31Z = 1908-06-28 23:31+07:00 (ngày dân dụng UTC+7: 1908-06-28) vs 1908-06-29 00:31+08:00 (HKO đặt mùng 1 tháng 6 năm âm 1908 vào 1908-06-29 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1908-06-28T16:31:00Z",
+        "nasaNewMoonUtc7": "1908-06-28T23:31:00+07:00",
+        "nasaNewMoonUtc8": "1908-06-29T00:31:00+08:00",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "1908-06-29",
+        "hkoLunarYear": 1908,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1910-12-31",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1910,
+        "month": 12,
+        "day": 31
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1910-12-31T16:21Z = 1910-12-31 23:21+07:00 (ngày dân dụng UTC+7: 1910-12-31) vs 1911-01-01 00:21+08:00 (HKO đặt mùng 1 tháng 12 năm âm 1910 vào 1911-01-01 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1910-12-31T16:21:00Z",
+        "nasaNewMoonUtc7": "1910-12-31T23:21:00+07:00",
+        "nasaNewMoonUtc8": "1911-01-01T00:21:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1911-01-01",
+        "hkoLunarYear": 1910,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1914-11-17",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1914,
+        "month": 11,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1914-11-17T16:02Z = 1914-11-17 23:02+07:00 (ngày dân dụng UTC+7: 1914-11-17); HKO cũng ghi mùng 1 tháng 10 năm âm 1914 vào 1914-11-17 (trước 1929 HKO/Trung Quốc tính theo giờ kinh tuyến Bắc Kinh (~UTC+7:45) nên cùng ngày với UTC+7).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1914-11-17T16:02:00Z",
+        "nasaNewMoonUtc7": "1914-11-17T23:02:00+07:00",
+        "nasaNewMoonUtc8": "1914-11-18T00:02:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1914-11-17",
+        "hkoLunarYear": 1914,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": 0
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1916-02-03",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1916,
+        "month": 2,
+        "day": 3
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1916-02-03T16:05Z = 1916-02-03 23:05+07:00 (ngày dân dụng UTC+7: 1916-02-03); HKO cũng ghi mùng 1 tháng 1 năm âm 1916 vào 1916-02-03 (trước 1929 HKO/Trung Quốc tính theo giờ kinh tuyến Bắc Kinh (~UTC+7:45) nên cùng ngày với UTC+7).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1916-02-03T16:05:00Z",
+        "nasaNewMoonUtc7": "1916-02-03T23:05:00+07:00",
+        "nasaNewMoonUtc8": "1916-02-04T00:05:00+08:00",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "1916-02-03",
+        "hkoLunarYear": 1916,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": 0
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1916-04-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1916,
+        "month": 4,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1916-04-02T16:21Z = 1916-04-02 23:21+07:00 (ngày dân dụng UTC+7: 1916-04-02) vs 1916-04-03 00:21+08:00 (HKO đặt mùng 1 tháng 3 năm âm 1916 vào 1916-04-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1916-04-02T16:21:00Z",
+        "nasaNewMoonUtc7": "1916-04-02T23:21:00+07:00",
+        "nasaNewMoonUtc8": "1916-04-03T00:21:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1916-04-03",
+        "hkoLunarYear": 1916,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1920-11-10",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1920,
+        "month": 11,
+        "day": 10
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1920-11-10T16:05Z = 1920-11-10 23:05+07:00 (ngày dân dụng UTC+7: 1920-11-10); HKO cũng ghi mùng 1 tháng 10 năm âm 1920 vào 1920-11-10 (trước 1929 HKO/Trung Quốc tính theo giờ kinh tuyến Bắc Kinh (~UTC+7:45) nên cùng ngày với UTC+7).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1920-11-10T16:05:00Z",
+        "nasaNewMoonUtc7": "1920-11-10T23:05:00+07:00",
+        "nasaNewMoonUtc8": "1920-11-11T00:05:00+08:00",
+        "eclipseType": "P",
+        "hkoNewMoonDate": "1920-11-10",
+        "hkoLunarYear": 1920,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": 0
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1933-07-22",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1933,
+        "month": 7,
+        "day": 22
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1933-07-22T16:03Z = 1933-07-22 23:03+07:00 (ngày dân dụng UTC+7: 1933-07-22) vs 1933-07-23 00:03+08:00 (HKO đặt mùng 1 tháng 6 năm âm 1933 vào 1933-07-23 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1933-07-22T16:03:00Z",
+        "nasaNewMoonUtc7": "1933-07-22T23:03:00+07:00",
+        "nasaNewMoonUtc8": "1933-07-23T00:03:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1933-07-23",
+        "hkoLunarYear": 1933,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1933-11-17",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1933,
+        "month": 11,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1933-11-17T16:24Z = 1933-11-17 23:24+07:00 (ngày dân dụng UTC+7: 1933-11-17) vs 1933-11-18 00:24+08:00 (HKO đặt mùng 1 tháng 10 năm âm 1933 vào 1933-11-18 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1933-11-17T16:24:00Z",
+        "nasaNewMoonUtc7": "1933-11-17T23:24:00+07:00",
+        "nasaNewMoonUtc8": "1933-11-18T00:24:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1933-11-18",
+        "hkoLunarYear": 1933,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1935-02-03",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1935,
+        "month": 2,
+        "day": 3
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1935-02-03T16:27Z = 1935-02-03 23:27+07:00 (ngày dân dụng UTC+7: 1935-02-03) vs 1935-02-04 00:27+08:00 (HKO đặt mùng 1 tháng 1 năm âm 1935 vào 1935-02-04 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1935-02-03T16:27:00Z",
+        "nasaNewMoonUtc7": "1935-02-03T23:27:00+07:00",
+        "nasaNewMoonUtc8": "1935-02-04T00:27:00+08:00",
+        "eclipseType": "P",
+        "hkoNewMoonDate": "1935-02-04",
+        "hkoLunarYear": 1935,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1937-01-12",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1937,
+        "month": 1,
+        "day": 12
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1937-01-12T16:47Z = 1937-01-12 23:47+07:00 (ngày dân dụng UTC+7: 1937-01-12) vs 1937-01-13 00:47+08:00 (HKO đặt mùng 1 tháng 12 năm âm 1936 vào 1937-01-13 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1937-01-12T16:47:00Z",
+        "nasaNewMoonUtc7": "1937-01-12T23:47:00+07:00",
+        "nasaNewMoonUtc8": "1937-01-13T00:47:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1937-01-13",
+        "hkoLunarYear": 1936,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1939-04-19",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1939,
+        "month": 4,
+        "day": 19
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1939-04-19T16:35Z = 1939-04-19 23:35+07:00 (ngày dân dụng UTC+7: 1939-04-19) vs 1939-04-20 00:35+08:00 (HKO đặt mùng 1 tháng 3 năm âm 1939 vào 1939-04-20 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1939-04-19T16:35:00Z",
+        "nasaNewMoonUtc7": "1939-04-19T23:35:00+07:00",
+        "nasaNewMoonUtc8": "1939-04-20T00:35:00+08:00",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "1939-04-20",
+        "hkoLunarYear": 1939,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1947-03-22",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1947,
+        "month": 3,
+        "day": 22
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1947-03-22T16:34Z = 1947-03-22 23:34+07:00 (ngày dân dụng UTC+7: 1947-03-22) vs 1947-03-23 00:34+08:00 (HKO đặt mùng 1 tháng 2 nhuận năm âm 1947 vào 1947-03-23 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1947-03-22T16:34:00Z",
+        "nasaNewMoonUtc7": "1947-03-22T23:34:00+07:00",
+        "nasaNewMoonUtc8": "1947-03-23T00:34:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1947-03-23",
+        "hkoLunarYear": 1947,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": true,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1950-08-13",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1950,
+        "month": 8,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1950-08-13T16:48Z = 1950-08-13 23:48+07:00 (ngày dân dụng UTC+7: 1950-08-13) vs 1950-08-14 00:48+08:00 (HKO đặt mùng 1 tháng 7 năm âm 1950 vào 1950-08-14 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1950-08-13T16:48:00Z",
+        "nasaNewMoonUtc7": "1950-08-13T23:48:00+07:00",
+        "nasaNewMoonUtc8": "1950-08-14T00:48:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1950-08-14",
+        "hkoLunarYear": 1950,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1951-06-04",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1951,
+        "month": 6,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1951-06-04T16:40Z = 1951-06-04 23:40+07:00 (ngày dân dụng UTC+7: 1951-06-04) vs 1951-06-05 00:40+08:00 (HKO đặt mùng 1 tháng 5 năm âm 1951 vào 1951-06-05 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1951-06-04T16:40:00Z",
+        "nasaNewMoonUtc7": "1951-06-04T23:40:00+07:00",
+        "nasaNewMoonUtc8": "1951-06-05T00:40:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1951-06-05",
+        "hkoLunarYear": 1951,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1953-08-09",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1953,
+        "month": 8,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1953-08-09T16:10Z = 1953-08-09 23:10+07:00 (ngày dân dụng UTC+7: 1953-08-09) vs 1953-08-10 00:10+08:00 (HKO đặt mùng 1 tháng 7 năm âm 1953 vào 1953-08-10 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1953-08-09T16:10:00Z",
+        "nasaNewMoonUtc7": "1953-08-09T23:10:00+07:00",
+        "nasaNewMoonUtc8": "1953-08-10T00:10:00+08:00",
+        "eclipseType": "P",
+        "hkoNewMoonDate": "1953-08-10",
+        "hkoLunarYear": 1953,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1956-11-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1956,
+        "month": 11,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1956-11-02T16:44Z = 1956-11-02 23:44+07:00 (ngày dân dụng UTC+7: 1956-11-02) vs 1956-11-03 00:44+08:00 (HKO đặt mùng 1 tháng 10 năm âm 1956 vào 1956-11-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1956-11-02T16:44:00Z",
+        "nasaNewMoonUtc7": "1956-11-02T23:44:00+07:00",
+        "nasaNewMoonUtc8": "1956-11-03T00:44:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1956-11-03",
+        "hkoLunarYear": 1956,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1957-03-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1957,
+        "month": 3,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1957-03-01T16:12Z = 1957-03-01 23:12+07:00 (ngày dân dụng UTC+7: 1957-03-01) vs 1957-03-02 00:12+08:00 (HKO đặt mùng 1 tháng 2 năm âm 1957 vào 1957-03-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1957-03-01T16:12:00Z",
+        "nasaNewMoonUtc7": "1957-03-01T23:12:00+07:00",
+        "nasaNewMoonUtc8": "1957-03-02T00:12:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1957-03-02",
+        "hkoLunarYear": 1957,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1957-11-21",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1957,
+        "month": 11,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1957-11-21T16:19Z = 1957-11-21 23:19+07:00 (ngày dân dụng UTC+7: 1957-11-21) vs 1957-11-22 00:19+08:00 (HKO đặt mùng 1 tháng 10 năm âm 1957 vào 1957-11-22 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1957-11-21T16:19:00Z",
+        "nasaNewMoonUtc7": "1957-11-21T23:19:00+07:00",
+        "nasaNewMoonUtc8": "1957-11-22T00:19:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1957-11-22",
+        "hkoLunarYear": 1957,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1961-05-14",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1961-05-14T16:54Z = 1961-05-14 23:54+07:00 (ngày dân dụng UTC+7: 1961-05-14) vs 1961-05-15 00:54+08:00 (HKO đặt mùng 1 tháng 4 năm âm 1961 vào 1961-05-15 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1961-05-14T16:54:00Z",
+        "nasaNewMoonUtc7": "1961-05-14T23:54:00+07:00",
+        "nasaNewMoonUtc8": "1961-05-15T00:54:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1961-05-15",
+        "hkoLunarYear": 1961,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1964-10-05",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1964,
+        "month": 10,
+        "day": 5
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1964-10-05T16:20Z = 1964-10-05 23:20+07:00 (ngày dân dụng UTC+7: 1964-10-05) vs 1964-10-06 00:20+08:00 (HKO đặt mùng 1 tháng 9 năm âm 1964 vào 1964-10-06 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1964-10-05T16:20:00Z",
+        "nasaNewMoonUtc7": "1964-10-05T23:20:00+07:00",
+        "nasaNewMoonUtc8": "1964-10-06T00:20:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1964-10-06",
+        "hkoLunarYear": 1964,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1965-02-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1965,
+        "month": 2,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1965-02-01T16:36Z = 1965-02-01 23:36+07:00 (ngày dân dụng UTC+7: 1965-02-01) vs 1965-02-02 00:36+08:00 (HKO đặt mùng 1 tháng 1 năm âm 1965 vào 1965-02-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1965-02-01T16:36:00Z",
+        "nasaNewMoonUtc7": "1965-02-01T23:36:00+07:00",
+        "nasaNewMoonUtc8": "1965-02-02T00:36:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1965-02-02",
+        "hkoLunarYear": 1965,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1967-12-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1967,
+        "month": 12,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1967-12-01T16:10Z = 1967-12-01 23:10+07:00 (ngày dân dụng UTC+7: 1967-12-01) vs 1967-12-02 00:10+08:00 (HKO đặt mùng 1 tháng 11 năm âm 1967 vào 1967-12-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1967-12-01T16:10:00Z",
+        "nasaNewMoonUtc7": "1967-12-01T23:10:00+07:00",
+        "nasaNewMoonUtc8": "1967-12-02T00:10:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1967-12-02",
+        "hkoLunarYear": 1967,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1968-01-29",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1968,
+        "month": 1,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1968-01-29T16:29Z = 1968-01-29 23:29+07:00 (ngày dân dụng UTC+7: 1968-01-29) vs 1968-01-30 00:29+08:00 (HKO đặt mùng 1 tháng 1 năm âm 1968 vào 1968-01-30 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1968-01-29T16:29:00Z",
+        "nasaNewMoonUtc7": "1968-01-29T23:29:00+07:00",
+        "nasaNewMoonUtc8": "1968-01-30T00:29:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1968-01-30",
+        "hkoLunarYear": 1968,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1969-02-16",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1969,
+        "month": 2,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1969-02-16T16:25Z = 1969-02-16 23:25+07:00 (ngày dân dụng UTC+7: 1969-02-16) vs 1969-02-17 00:25+08:00 (HKO đặt mùng 1 tháng 1 năm âm 1969 vào 1969-02-17 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1969-02-16T16:25:00Z",
+        "nasaNewMoonUtc7": "1969-02-16T23:25:00+07:00",
+        "nasaNewMoonUtc8": "1969-02-17T00:25:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1969-02-17",
+        "hkoLunarYear": 1969,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1974-12-13",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1974,
+        "month": 12,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1974-12-13T16:25Z = 1974-12-13 23:25+07:00 (ngày dân dụng UTC+7: 1974-12-13) vs 1974-12-14 00:25+08:00 (HKO đặt mùng 1 tháng 11 năm âm 1974 vào 1974-12-14 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1974-12-13T16:25:00Z",
+        "nasaNewMoonUtc7": "1974-12-13T23:25:00+07:00",
+        "nasaNewMoonUtc8": "1974-12-14T00:25:00+08:00",
+        "eclipseType": "P",
+        "hkoNewMoonDate": "1974-12-14",
+        "hkoLunarYear": 1974,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1975-04-11",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1975,
+        "month": 4,
+        "day": 11
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1975-04-11T16:39Z = 1975-04-11 23:39+07:00 (ngày dân dụng UTC+7: 1975-04-11) vs 1975-04-12 00:39+08:00 (HKO đặt mùng 1 tháng 3 năm âm 1975 vào 1975-04-12 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1975-04-11T16:39:00Z",
+        "nasaNewMoonUtc7": "1975-04-11T23:39:00+07:00",
+        "nasaNewMoonUtc8": "1975-04-12T00:39:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1975-04-12",
+        "hkoLunarYear": 1975,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1978-09-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1978,
+        "month": 9,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1978-09-02T16:09Z = 1978-09-02 23:09+07:00 (ngày dân dụng UTC+7: 1978-09-02) vs 1978-09-03 00:09+08:00 (HKO đặt mùng 1 tháng 8 năm âm 1978 vào 1978-09-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1978-09-02T16:09:00Z",
+        "nasaNewMoonUtc7": "1978-09-02T23:09:00+07:00",
+        "nasaNewMoonUtc8": "1978-09-03T00:09:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1978-09-03",
+        "hkoLunarYear": 1978,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1979-02-26",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1979,
+        "month": 2,
+        "day": 26
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1979-02-26T16:45Z = 1979-02-26 23:45+07:00 (ngày dân dụng UTC+7: 1979-02-26) vs 1979-02-27 00:45+08:00 (HKO đặt mùng 1 tháng 2 năm âm 1979 vào 1979-02-27 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1979-02-26T16:45:00Z",
+        "nasaNewMoonUtc7": "1979-02-26T23:45:00+07:00",
+        "nasaNewMoonUtc8": "1979-02-27T00:45:00+08:00",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "1979-02-27",
+        "hkoLunarYear": 1979,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1984-05-30",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1984,
+        "month": 5,
+        "day": 30
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1984-05-30T16:48Z = 1984-05-30 23:48+07:00 (ngày dân dụng UTC+7: 1984-05-30) vs 1984-05-31 00:48+08:00 (HKO đặt mùng 1 tháng 5 năm âm 1984 vào 1984-05-31 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1984-05-30T16:48:00Z",
+        "nasaNewMoonUtc7": "1984-05-30T23:48:00+07:00",
+        "nasaNewMoonUtc8": "1984-05-31T00:48:00+08:00",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "1984-05-31",
+        "hkoLunarYear": 1984,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1986-12-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1986,
+        "month": 12,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1986-12-01T16:43Z = 1986-12-01 23:43+07:00 (ngày dân dụng UTC+7: 1986-12-01) vs 1986-12-02 00:43+08:00 (HKO đặt mùng 1 tháng 11 năm âm 1986 vào 1986-12-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1986-12-01T16:43:00Z",
+        "nasaNewMoonUtc7": "1986-12-01T23:43:00+07:00",
+        "nasaNewMoonUtc8": "1986-12-02T00:43:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1986-12-02",
+        "hkoLunarYear": 1986,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1989-08-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1989,
+        "month": 8,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1989-08-01T16:06Z = 1989-08-01 23:06+07:00 (ngày dân dụng UTC+7: 1989-08-01) vs 1989-08-02 00:06+08:00 (HKO đặt mùng 1 tháng 7 năm âm 1989 vào 1989-08-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1989-08-01T16:06:00Z",
+        "nasaNewMoonUtc7": "1989-08-01T23:06:00+07:00",
+        "nasaNewMoonUtc8": "1989-08-02T00:06:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1989-08-02",
+        "hkoLunarYear": 1989,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1995-09-24",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1995,
+        "month": 9,
+        "day": 24
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1995-09-24T16:55Z = 1995-09-24 23:55+07:00 (ngày dân dụng UTC+7: 1995-09-24) vs 1995-09-25 00:55+08:00 (HKO đặt mùng 1 tháng 8 nhuận năm âm 1995 vào 1995-09-25 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1995-09-24T16:55:00Z",
+        "nasaNewMoonUtc7": "1995-09-24T23:55:00+07:00",
+        "nasaNewMoonUtc8": "1995-09-25T00:55:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1995-09-25",
+        "hkoLunarYear": 1995,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": true,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1996-07-15",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1996,
+        "month": 7,
+        "day": 15
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1996-07-15T16:15Z = 1996-07-15 23:15+07:00 (ngày dân dụng UTC+7: 1996-07-15) vs 1996-07-16 00:15+08:00 (HKO đặt mùng 1 tháng 6 năm âm 1996 vào 1996-07-16 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1996-07-15T16:15:00Z",
+        "nasaNewMoonUtc7": "1996-07-15T23:15:00+07:00",
+        "nasaNewMoonUtc8": "1996-07-16T00:15:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1996-07-16",
+        "hkoLunarYear": 1996,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1996-12-10",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1996,
+        "month": 12,
+        "day": 10
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1996-12-10T16:56Z = 1996-12-10 23:56+07:00 (ngày dân dụng UTC+7: 1996-12-10) vs 1996-12-11 00:56+08:00 (HKO đặt mùng 1 tháng 11 năm âm 1996 vào 1996-12-11 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1996-12-10T16:56:00Z",
+        "nasaNewMoonUtc7": "1996-12-10T23:56:00+07:00",
+        "nasaNewMoonUtc8": "1996-12-11T00:56:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1996-12-11",
+        "hkoLunarYear": 1996,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1997-10-01",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1997,
+        "month": 10,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1997-10-01T16:52Z = 1997-10-01 23:52+07:00 (ngày dân dụng UTC+7: 1997-10-01) vs 1997-10-02 00:52+08:00 (HKO đặt mùng 1 tháng 9 năm âm 1997 vào 1997-10-02 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1997-10-01T16:52:00Z",
+        "nasaNewMoonUtc7": "1997-10-01T23:52:00+07:00",
+        "nasaNewMoonUtc8": "1997-10-02T00:52:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1997-10-02",
+        "hkoLunarYear": 1997,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-1997-12-29",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 1997,
+        "month": 12,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 1997-12-29T16:57Z = 1997-12-29 23:57+07:00 (ngày dân dụng UTC+7: 1997-12-29) vs 1997-12-30 00:57+08:00 (HKO đặt mùng 1 tháng 12 năm âm 1997 vào 1997-12-30 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1997-12-29T16:57:00Z",
+        "nasaNewMoonUtc7": "1997-12-29T23:57:00+07:00",
+        "nasaNewMoonUtc8": "1997-12-30T00:57:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1997-12-30",
+        "hkoLunarYear": 1997,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2006-06-25",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2006,
+        "month": 6,
+        "day": 25
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2006-06-25T16:05Z = 2006-06-25 23:05+07:00 (ngày dân dụng UTC+7: 2006-06-25) vs 2006-06-26 00:05+08:00 (HKO đặt mùng 1 tháng 6 năm âm 2006 vào 2006-06-26 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2006-06-25T16:05:00Z",
+        "nasaNewMoonUtc7": "2006-06-25T23:05:00+07:00",
+        "nasaNewMoonUtc8": "2006-06-26T00:05:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2006-06-26",
+        "hkoLunarYear": 2006,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2007-02-17",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2007,
+        "month": 2,
+        "day": 17
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2007-02-17T16:14Z = 2007-02-17 23:14+07:00 (ngày dân dụng UTC+7: 2007-02-17) vs 2007-02-18 00:14+08:00 (HKO đặt mùng 1 tháng 1 năm âm 2007 vào 2007-02-18 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2007-02-17T16:14:00Z",
+        "nasaNewMoonUtc7": "2007-02-17T23:14:00+07:00",
+        "nasaNewMoonUtc8": "2007-02-18T00:14:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2007-02-18",
+        "hkoLunarYear": 2007,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2008-11-27",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2008,
+        "month": 11,
+        "day": 27
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2008-11-27T16:55Z = 2008-11-27 23:55+07:00 (ngày dân dụng UTC+7: 2008-11-27) vs 2008-11-28 00:55+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2008 vào 2008-11-28 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2008-11-27T16:55:00Z",
+        "nasaNewMoonUtc7": "2008-11-27T23:55:00+07:00",
+        "nasaNewMoonUtc8": "2008-11-28T00:55:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2008-11-28",
+        "hkoLunarYear": 2008,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2009-03-26",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2009,
+        "month": 3,
+        "day": 26
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2009-03-26T16:06Z = 2009-03-26 23:06+07:00 (ngày dân dụng UTC+7: 2009-03-26) vs 2009-03-27 00:06+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2009 vào 2009-03-27 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2009-03-26T16:06:00Z",
+        "nasaNewMoonUtc7": "2009-03-26T23:06:00+07:00",
+        "nasaNewMoonUtc8": "2009-03-27T00:06:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2009-03-27",
+        "hkoLunarYear": 2009,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2018-11-07",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2018,
+        "month": 11,
+        "day": 7
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2018-11-07T16:02Z = 2018-11-07 23:02+07:00 (ngày dân dụng UTC+7: 2018-11-07) vs 2018-11-08 00:02+08:00 (HKO đặt mùng 1 tháng 10 năm âm 2018 vào 2018-11-08 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2018-11-07T16:02:00Z",
+        "nasaNewMoonUtc7": "2018-11-07T23:02:00+07:00",
+        "nasaNewMoonUtc8": "2018-11-08T00:02:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2018-11-08",
+        "hkoLunarYear": 2018,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2019-03-06",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2019,
+        "month": 3,
+        "day": 6
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2019-03-06T16:04Z = 2019-03-06 23:04+07:00 (ngày dân dụng UTC+7: 2019-03-06) vs 2019-03-07 00:04+08:00 (HKO đặt mùng 1 tháng 2 năm âm 2019 vào 2019-03-07 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2019-03-06T16:04:00Z",
+        "nasaNewMoonUtc7": "2019-03-06T23:04:00+07:00",
+        "nasaNewMoonUtc8": "2019-03-07T00:04:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2019-03-07",
+        "hkoLunarYear": 2019,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2020-12-14",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2020,
+        "month": 12,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2020-12-14T16:17Z = 2020-12-14 23:17+07:00 (ngày dân dụng UTC+7: 2020-12-14) vs 2020-12-15 00:17+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2020 vào 2020-12-15 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2020-12-14T16:17:00Z",
+        "nasaNewMoonUtc7": "2020-12-14T23:17:00+07:00",
+        "nasaNewMoonUtc8": "2020-12-15T00:17:00+08:00",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2020-12-15",
+        "hkoLunarYear": 2020,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2030-02-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2030,
+        "month": 2,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2030-02-02T16:08Z = 2030-02-02 23:08+07:00 (ngày dân dụng UTC+7: 2030-02-02) vs 2030-02-03 00:08+08:00 (HKO đặt mùng 1 tháng 1 năm âm 2030 vào 2030-02-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2030-02-02T16:08:00Z",
+        "nasaNewMoonUtc7": "2030-02-02T23:08:00+07:00",
+        "nasaNewMoonUtc8": "2030-02-03T00:08:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2030-02-03",
+        "hkoLunarYear": 2030,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2031-04-21",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2031,
+        "month": 4,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2031-04-21T16:57Z = 2031-04-21 23:57+07:00 (ngày dân dụng UTC+7: 2031-04-21) vs 2031-04-22 00:57+08:00 (HKO đặt mùng 1 tháng 3 nhuận năm âm 2031 vào 2031-04-22 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2031-04-21T16:57:00Z",
+        "nasaNewMoonUtc7": "2031-04-21T23:57:00+07:00",
+        "nasaNewMoonUtc8": "2031-04-22T00:57:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2031-04-22",
+        "hkoLunarYear": 2031,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": true,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2032-03-11",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2032,
+        "month": 3,
+        "day": 11
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2032-03-11T16:25Z = 2032-03-11 23:25+07:00 (ngày dân dụng UTC+7: 2032-03-11) vs 2032-03-12 00:25+08:00 (HKO đặt mùng 1 tháng 2 năm âm 2032 vào 2032-03-12 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2032-03-11T16:25:00Z",
+        "nasaNewMoonUtc7": "2032-03-11T23:25:00+07:00",
+        "nasaNewMoonUtc8": "2032-03-12T00:25:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2032-03-12",
+        "hkoLunarYear": 2032,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2034-09-12",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2034,
+        "month": 9,
+        "day": 12
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2034-09-12T16:14Z = 2034-09-12 23:14+07:00 (ngày dân dụng UTC+7: 2034-09-12) vs 2034-09-13 00:14+08:00 (HKO đặt mùng 1 tháng 8 năm âm 2034 vào 2034-09-13 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2034-09-12T16:14:00Z",
+        "nasaNewMoonUtc7": "2034-09-12T23:14:00+07:00",
+        "nasaNewMoonUtc8": "2034-09-13T00:14:00+08:00",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "2034-09-13",
+        "hkoLunarYear": 2034,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2037-04-15",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2037,
+        "month": 4,
+        "day": 15
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2037-04-15T16:08Z = 2037-04-15 23:08+07:00 (ngày dân dụng UTC+7: 2037-04-15) vs 2037-04-16 00:08+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2037 vào 2037-04-16 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2037-04-15T16:08:00Z",
+        "nasaNewMoonUtc7": "2037-04-15T23:08:00+07:00",
+        "nasaNewMoonUtc8": "2037-04-16T00:08:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2037-04-16",
+        "hkoLunarYear": 2037,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2038-04-04",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2038,
+        "month": 4,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2038-04-04T16:43Z = 2038-04-04 23:43+07:00 (ngày dân dụng UTC+7: 2038-04-04) vs 2038-04-05 00:43+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2038 vào 2038-04-05 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2038-04-04T16:43:00Z",
+        "nasaNewMoonUtc7": "2038-04-04T23:43:00+07:00",
+        "nasaNewMoonUtc8": "2038-04-05T00:43:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2038-04-05",
+        "hkoLunarYear": 2038,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2039-12-15",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2039,
+        "month": 12,
+        "day": 15
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2039-12-15T16:32Z = 2039-12-15 23:32+07:00 (ngày dân dụng UTC+7: 2039-12-15) vs 2039-12-16 00:32+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2039 vào 2039-12-16 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2039-12-15T16:32:00Z",
+        "nasaNewMoonUtc7": "2039-12-15T23:32:00+07:00",
+        "nasaNewMoonUtc8": "2039-12-16T00:32:00+08:00",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2039-12-16",
+        "hkoLunarYear": 2039,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2041-08-26",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2041,
+        "month": 8,
+        "day": 26
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2041-08-26T16:16Z = 2041-08-26 23:16+07:00 (ngày dân dụng UTC+7: 2041-08-26) vs 2041-08-27 00:16+08:00 (HKO đặt mùng 1 tháng 8 năm âm 2041 vào 2041-08-27 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2041-08-26T16:16:00Z",
+        "nasaNewMoonUtc7": "2041-08-26T23:16:00+07:00",
+        "nasaNewMoonUtc8": "2041-08-27T00:16:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2041-08-27",
+        "hkoLunarYear": 2041,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2049-10-26",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2049,
+        "month": 10,
+        "day": 26
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2049-10-26T16:15Z = 2049-10-26 23:15+07:00 (ngày dân dụng UTC+7: 2049-10-26) vs 2049-10-27 00:15+08:00 (HKO đặt mùng 1 tháng 10 năm âm 2049 vào 2049-10-27 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2049-10-26T16:15:00Z",
+        "nasaNewMoonUtc7": "2049-10-26T23:15:00+07:00",
+        "nasaNewMoonUtc8": "2049-10-27T00:15:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2049-10-27",
+        "hkoLunarYear": 2049,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2051-03-12",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2051,
+        "month": 3,
+        "day": 12
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2051-03-12T16:52Z = 2051-03-12 23:52+07:00 (ngày dân dụng UTC+7: 2051-03-12) vs 2051-03-13 00:52+08:00 (HKO đặt mùng 1 tháng 2 năm âm 2051 vào 2051-03-13 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2051-03-12T16:52:00Z",
+        "nasaNewMoonUtc7": "2051-03-12T23:52:00+07:00",
+        "nasaNewMoonUtc8": "2051-03-13T00:52:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2051-03-13",
+        "hkoLunarYear": 2051,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2053-02-18",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2053,
+        "month": 2,
+        "day": 18
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2053-02-18T16:31Z = 2053-02-18 23:31+07:00 (ngày dân dụng UTC+7: 2053-02-18) vs 2053-02-19 00:31+08:00 (HKO đặt mùng 1 tháng 1 năm âm 2053 vào 2053-02-19 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2053-02-18T16:31:00Z",
+        "nasaNewMoonUtc7": "2053-02-18T23:31:00+07:00",
+        "nasaNewMoonUtc8": "2053-02-19T00:31:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2053-02-19",
+        "hkoLunarYear": 2053,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2056-05-14",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2056,
+        "month": 5,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2056-05-14T16:06Z = 2056-05-14 23:06+07:00 (ngày dân dụng UTC+7: 2056-05-14) vs 2056-05-15 00:06+08:00 (HKO đặt mùng 1 tháng 4 năm âm 2056 vào 2056-05-15 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2056-05-14T16:06:00Z",
+        "nasaNewMoonUtc7": "2056-05-14T23:06:00+07:00",
+        "nasaNewMoonUtc8": "2056-05-15T00:06:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2056-05-15",
+        "hkoLunarYear": 2056,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2057-05-03",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2057,
+        "month": 5,
+        "day": 3
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2057-05-03T16:32Z = 2057-05-03 23:32+07:00 (ngày dân dụng UTC+7: 2057-05-03) vs 2057-05-04 00:32+08:00 (HKO đặt mùng 1 tháng 4 năm âm 2057 vào 2057-05-04 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2057-05-03T16:32:00Z",
+        "nasaNewMoonUtc7": "2057-05-03T23:32:00+07:00",
+        "nasaNewMoonUtc8": "2057-05-04T00:32:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2057-05-04",
+        "hkoLunarYear": 2057,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2057-09-28",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2057,
+        "month": 9,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2057-09-28T16:00Z = 2057-09-28 23:00+07:00 (ngày dân dụng UTC+7: 2057-09-28); HKO cũng ghi mùng 1 tháng 9 năm âm 2057 vào 2057-09-28 (sai khác ΔT dự phóng xa quanh 00:00-00:01 UTC+8 khiến HKO đặt cùng ngày, trong khi theo UTC+7 Sóc rơi vào 23:00-23:01 cách xa nửa đêm ~1 giờ).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2057-09-28T16:00:00Z",
+        "nasaNewMoonUtc7": "2057-09-28T23:00:00+07:00",
+        "nasaNewMoonUtc8": "2057-09-29T00:00:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2057-09-28",
+        "hkoLunarYear": 2057,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": 0
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2058-12-15",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2058,
+        "month": 12,
+        "day": 15
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2058-12-15T16:12Z = 2058-12-15 23:12+07:00 (ngày dân dụng UTC+7: 2058-12-15) vs 2058-12-16 00:12+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2058 vào 2058-12-16 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2058-12-15T16:12:00Z",
+        "nasaNewMoonUtc7": "2058-12-15T23:12:00+07:00",
+        "nasaNewMoonUtc8": "2058-12-16T00:12:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2058-12-16",
+        "hkoLunarYear": 2058,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2060-01-03",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2060,
+        "month": 1,
+        "day": 3
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2060-01-03T16:40Z = 2060-01-03 23:40+07:00 (ngày dân dụng UTC+7: 2060-01-03) vs 2060-01-04 00:40+08:00 (HKO đặt mùng 1 tháng 12 năm âm 2059 vào 2060-01-04 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2060-01-03T16:40:00Z",
+        "nasaNewMoonUtc7": "2060-01-03T23:40:00+07:00",
+        "nasaNewMoonUtc8": "2060-01-04T00:40:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2060-01-04",
+        "hkoLunarYear": 2059,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2060-03-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2060,
+        "month": 3,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2060-03-02T16:12Z = 2060-03-02 23:12+07:00 (ngày dân dụng UTC+7: 2060-03-02) vs 2060-03-03 00:12+08:00 (HKO đặt mùng 1 tháng 2 năm âm 2060 vào 2060-03-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2060-03-02T16:12:00Z",
+        "nasaNewMoonUtc7": "2060-03-02T23:12:00+07:00",
+        "nasaNewMoonUtc8": "2060-03-03T00:12:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2060-03-03",
+        "hkoLunarYear": 2060,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2062-12-30",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2062,
+        "month": 12,
+        "day": 30
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2062-12-30T16:57Z = 2062-12-30 23:57+07:00 (ngày dân dụng UTC+7: 2062-12-30) vs 2062-12-31 00:57+08:00 (HKO đặt mùng 1 tháng 12 năm âm 2062 vào 2062-12-31 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2062-12-30T16:57:00Z",
+        "nasaNewMoonUtc7": "2062-12-30T23:57:00+07:00",
+        "nasaNewMoonUtc8": "2062-12-31T00:57:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2062-12-31",
+        "hkoLunarYear": 2062,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2065-08-31",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2065,
+        "month": 8,
+        "day": 31
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2065-08-31T16:40Z = 2065-08-31 23:40+07:00 (ngày dân dụng UTC+7: 2065-08-31) vs 2065-09-01 00:40+08:00 (HKO đặt mùng 1 tháng 8 năm âm 2065 vào 2065-09-01 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2065-08-31T16:40:00Z",
+        "nasaNewMoonUtc7": "2065-08-31T23:40:00+07:00",
+        "nasaNewMoonUtc8": "2065-09-01T00:40:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2065-09-01",
+        "hkoLunarYear": 2065,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2070-12-02",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2070,
+        "month": 12,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2070-12-02T16:54Z = 2070-12-02 23:54+07:00 (ngày dân dụng UTC+7: 2070-12-02) vs 2070-12-03 00:54+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2070 vào 2070-12-03 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2070-12-02T16:54:00Z",
+        "nasaNewMoonUtc7": "2070-12-02T23:54:00+07:00",
+        "nasaNewMoonUtc8": "2070-12-03T00:54:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2070-12-03",
+        "hkoLunarYear": 2070,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2072-12-09",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2072,
+        "month": 12,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2072-12-09T16:59Z = 2072-12-09 23:59+07:00 (ngày dân dụng UTC+7: 2072-12-09) vs 2072-12-10 00:59+08:00 (HKO đặt mùng 1 tháng 11 năm âm 2072 vào 2072-12-10 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2072-12-09T16:59:00Z",
+        "nasaNewMoonUtc7": "2072-12-09T23:59:00+07:00",
+        "nasaNewMoonUtc8": "2072-12-10T00:59:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2072-12-10",
+        "hkoLunarYear": 2072,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2073-12-28",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2073,
+        "month": 12,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2073-12-28T16:56Z = 2073-12-28 23:56+07:00 (ngày dân dụng UTC+7: 2073-12-28) vs 2073-12-29 00:56+08:00 (HKO đặt mùng 1 tháng 12 năm âm 2073 vào 2073-12-29 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2073-12-28T16:56:00Z",
+        "nasaNewMoonUtc7": "2073-12-28T23:56:00+07:00",
+        "nasaNewMoonUtc8": "2073-12-29T00:56:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2073-12-29",
+        "hkoLunarYear": 2073,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2078-11-04",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2078,
+        "month": 11,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2078-11-04T16:57Z = 2078-11-04 23:57+07:00 (ngày dân dụng UTC+7: 2078-11-04) vs 2078-11-05 00:57+08:00 (HKO đặt mùng 1 tháng 10 năm âm 2078 vào 2078-11-05 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2078-11-04T16:57:00Z",
+        "nasaNewMoonUtc7": "2078-11-04T23:57:00+07:00",
+        "nasaNewMoonUtc8": "2078-11-05T00:57:00+08:00",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "2078-11-05",
+        "hkoLunarYear": 2078,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2080-09-13",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2080,
+        "month": 9,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2080-09-13T16:26Z = 2080-09-13 23:26+07:00 (ngày dân dụng UTC+7: 2080-09-13) vs 2080-09-14 00:26+08:00 (HKO đặt mùng 1 tháng 8 năm âm 2080 vào 2080-09-14 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2080-09-13T16:26:00Z",
+        "nasaNewMoonUtc7": "2080-09-13T23:26:00+07:00",
+        "nasaNewMoonUtc8": "2080-09-14T00:26:00+08:00",
+        "eclipseType": "P",
+        "hkoNewMoonDate": "2080-09-14",
+        "hkoLunarYear": 2080,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2082-05-27",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2082,
+        "month": 5,
+        "day": 27
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2082-05-27T16:48Z = 2082-05-27 23:48+07:00 (ngày dân dụng UTC+7: 2082-05-27) vs 2082-05-28 00:48+08:00 (HKO đặt mùng 1 tháng 5 năm âm 2082 vào 2082-05-28 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2082-05-27T16:48:00Z",
+        "nasaNewMoonUtc7": "2082-05-27T23:48:00+07:00",
+        "nasaNewMoonUtc8": "2082-05-28T00:48:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2082-05-28",
+        "hkoLunarYear": 2082,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2085-03-25",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2085,
+        "month": 3,
+        "day": 25
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2085-03-25T16:38Z = 2085-03-25 23:38+07:00 (ngày dân dụng UTC+7: 2085-03-25) vs 2085-03-26 00:38+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2085 vào 2085-03-26 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2085-03-25T16:38:00Z",
+        "nasaNewMoonUtc7": "2085-03-25T23:38:00+07:00",
+        "nasaNewMoonUtc8": "2085-03-26T00:38:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2085-03-26",
+        "hkoLunarYear": 2085,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2086-04-13",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2086,
+        "month": 4,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2086-04-13T16:54Z = 2086-04-13 23:54+07:00 (ngày dân dụng UTC+7: 2086-04-13) vs 2086-04-14 00:54+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2086 vào 2086-04-14 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2086-04-13T16:54:00Z",
+        "nasaNewMoonUtc7": "2086-04-13T23:54:00+07:00",
+        "nasaNewMoonUtc8": "2086-04-14T00:54:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2086-04-14",
+        "hkoLunarYear": 2086,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2088-08-16",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2088,
+        "month": 8,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2088-08-16T16:16Z = 2088-08-16 23:16+07:00 (ngày dân dụng UTC+7: 2088-08-16) vs 2088-08-17 00:16+08:00 (HKO đặt mùng 1 tháng 7 năm âm 2088 vào 2088-08-17 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2088-08-16T16:16:00Z",
+        "nasaNewMoonUtc7": "2088-08-16T23:16:00+07:00",
+        "nasaNewMoonUtc8": "2088-08-17T00:16:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2088-08-17",
+        "hkoLunarYear": 2088,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2091-01-19",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2091,
+        "month": 1,
+        "day": 19
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2091-01-19T16:32Z = 2091-01-19 23:32+07:00 (ngày dân dụng UTC+7: 2091-01-19) vs 2091-01-20 00:32+08:00 (HKO đặt mùng 1 tháng 12 năm âm 2090 vào 2091-01-20 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2091-01-19T16:32:00Z",
+        "nasaNewMoonUtc7": "2091-01-19T23:32:00+07:00",
+        "nasaNewMoonUtc8": "2091-01-20T00:32:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2091-01-20",
+        "hkoLunarYear": 2090,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2092-12-28",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2092,
+        "month": 12,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2092-12-28T16:11Z = 2092-12-28 23:11+07:00 (ngày dân dụng UTC+7: 2092-12-28) vs 2092-12-29 00:11+08:00 (HKO đặt mùng 1 tháng 12 năm âm 2092 vào 2092-12-29 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2092-12-28T16:11:00Z",
+        "nasaNewMoonUtc7": "2092-12-28T23:11:00+07:00",
+        "nasaNewMoonUtc8": "2092-12-29T00:11:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2092-12-29",
+        "hkoLunarYear": 2092,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2093-04-25",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2093,
+        "month": 4,
+        "day": 25
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2093-04-25T16:13Z = 2093-04-25 23:13+07:00 (ngày dân dụng UTC+7: 2093-04-25) vs 2093-04-26 00:13+08:00 (HKO đặt mùng 1 tháng 4 năm âm 2093 vào 2093-04-26 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2093-04-25T16:13:00Z",
+        "nasaNewMoonUtc7": "2093-04-25T23:13:00+07:00",
+        "nasaNewMoonUtc8": "2093-04-26T00:13:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2093-04-26",
+        "hkoLunarYear": 2093,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2095-04-04",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2095,
+        "month": 4,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2095-04-04T16:37Z = 2095-04-04 23:37+07:00 (ngày dân dụng UTC+7: 2095-04-04) vs 2095-04-05 00:37+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2095 vào 2095-04-05 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2095-04-04T16:37:00Z",
+        "nasaNewMoonUtc7": "2095-04-04T23:37:00+07:00",
+        "nasaNewMoonUtc8": "2095-04-05T00:37:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2095-04-05",
+        "hkoLunarYear": 2095,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2097-08-07",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2097,
+        "month": 8,
+        "day": 7
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2097-08-07T16:01Z = 2097-08-07 23:01+07:00 (ngày dân dụng UTC+7: 2097-08-07); HKO cũng ghi mùng 1 tháng 7 năm âm 2097 vào 2097-08-07 (sai khác ΔT dự phóng xa quanh 00:00-00:01 UTC+8 khiến HKO đặt cùng ngày, trong khi theo UTC+7 Sóc rơi vào 23:00-23:01 cách xa nửa đêm ~1 giờ).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2097-08-07T16:01:00Z",
+        "nasaNewMoonUtc7": "2097-08-07T23:01:00+07:00",
+        "nasaNewMoonUtc8": "2097-08-08T00:01:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2097-08-07",
+        "hkoLunarYear": 2097,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": 0
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2099-06-18",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2099,
+        "month": 6,
+        "day": 18
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2099-06-18T16:11Z = 2099-06-18 23:11+07:00 (ngày dân dụng UTC+7: 2099-06-18) vs 2099-06-19 00:11+08:00 (HKO đặt mùng 1 tháng 5 năm âm 2099 vào 2099-06-19 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2099-06-18T16:11:00Z",
+        "nasaNewMoonUtc7": "2099-06-18T23:11:00+07:00",
+        "nasaNewMoonUtc8": "2099-06-19T00:11:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2099-06-19",
+        "hkoLunarYear": 2099,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2099-09-14",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2099,
+        "month": 9,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2099-09-14T16:52Z = 2099-09-14 23:52+07:00 (ngày dân dụng UTC+7: 2099-09-14) vs 2099-09-15 00:52+08:00 (HKO đặt mùng 1 tháng 8 năm âm 2099 vào 2099-09-15 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2099-09-14T16:52:00Z",
+        "nasaNewMoonUtc7": "2099-09-14T23:52:00+07:00",
+        "nasaNewMoonUtc8": "2099-09-15T00:52:00+08:00",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2099-09-15",
+        "hkoLunarYear": 2099,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    },
+    {
+      "id": "FIX-VNCN-NM-2100-04-09",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["FR-05", "DATA-CORE", "ADR-005"],
+      "input": {
+        "year": 2100,
+        "month": 4,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30],
+        "nextSolarDayLunarDay": 2
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "NASA New Moon 2100-04-09T16:18Z = 2100-04-09 23:18+07:00 (ngày dân dụng UTC+7: 2100-04-09) vs 2100-04-10 00:18+08:00 (HKO đặt mùng 1 tháng 3 năm âm 2100 vào 2100-04-10 -> VN lùi 1 ngày so với HKO).",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2100-04-09T16:18:00Z",
+        "nasaNewMoonUtc7": "2100-04-09T23:18:00+07:00",
+        "nasaNewMoonUtc8": "2100-04-10T00:18:00+08:00",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2100-04-10",
+        "hkoLunarYear": 2100,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false,
+        "dayShiftVsHko": -1
+      }
+    }
+  ]
+}

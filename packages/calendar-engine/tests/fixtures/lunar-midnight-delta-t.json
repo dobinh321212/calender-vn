@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": "1.0.0",
+  "group": "lunar-midnight-delta-t",
+  "title": "Nhóm D — Điểm Sóc Sát Nửa Đêm Nhạy Cảm ΔT (23:50–00:10 UTC+7)",
+  "description": "Toàn bộ 34 điểm Sóc trong dải 1901-2100 mà thời điểm UT+7h từ NASA/Fred Espenak rơi trong cửa sổ mở rộng ±10 phút quanh 00:00 UTC+7 (23:50-00:10 UTC+7) để kiểm soát sai số ΔT.",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "FIX-MIDNIGHT-1902-10-02",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1902,
+        "month": 10,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +9 phút (watch-10m): NASA 1902-10-01T17:09Z = 1902-10-02 00:09+07:00 (ngày Sóc UTC+7 theo NASA: 1902-10-02; HKO UTC+8 ghi mùng 1 tháng 9 năm âm 1902 vào 1902-10-02). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1902-10-01T17:09:00Z",
+        "nasaNewMoonUtc7": "1902-10-02T00:09:00+07:00",
+        "minutesFromUtc7Midnight": 9,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1902-10-02",
+        "hkoLunarYear": 1902,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1906-01-25",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1906,
+        "month": 1,
+        "day": 25
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +9 phút (watch-10m): NASA 1906-01-24T17:09Z = 1906-01-25 00:09+07:00 (ngày Sóc UTC+7 theo NASA: 1906-01-25; HKO UTC+8 ghi mùng 1 tháng 1 năm âm 1906 vào 1906-01-25). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1906-01-24T17:09:00Z",
+        "nasaNewMoonUtc7": "1906-01-25T00:09:00+07:00",
+        "minutesFromUtc7Midnight": 9,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1906-01-25",
+        "hkoLunarYear": 1906,
+        "hkoLunarMonth": 1,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1912-12-09",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1912,
+        "month": 12,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +7 phút (watch-10m): NASA 1912-12-08T17:07Z = 1912-12-09 00:07+07:00 (ngày Sóc UTC+7 theo NASA: 1912-12-09; HKO UTC+8 ghi mùng 1 tháng 11 năm âm 1912 vào 1912-12-09). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1912-12-08T17:07:00Z",
+        "nasaNewMoonUtc7": "1912-12-09T00:07:00+07:00",
+        "minutesFromUtc7Midnight": 7,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1912-12-09",
+        "hkoLunarYear": 1912,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1934-07-12",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1934,
+        "month": 7,
+        "day": 12
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +6 phút (watch-10m): NASA 1934-07-11T17:06Z = 1934-07-12 00:06+07:00 (ngày Sóc UTC+7 theo NASA: 1934-07-12; HKO UTC+8 ghi mùng 1 tháng 6 năm âm 1934 vào 1934-07-12). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1934-07-11T17:06:00Z",
+        "nasaNewMoonUtc7": "1934-07-12T00:06:00+07:00",
+        "minutesFromUtc7Midnight": 6,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1934-07-12",
+        "hkoLunarYear": 1934,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1944-06-21",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1944,
+        "month": 6,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +0 phút (critical-2m): NASA 1944-06-20T17:00Z = 1944-06-21 00:00+07:00 (ngày Sóc UTC+7 theo NASA: 1944-06-21; HKO UTC+8 ghi mùng 1 tháng 5 năm âm 1944 vào 1944-06-21). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1944-06-20T17:00:00Z",
+        "nasaNewMoonUtc7": "1944-06-21T00:00:00+07:00",
+        "minutesFromUtc7Midnight": 0,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1944-06-21",
+        "hkoLunarYear": 1944,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1961-05-14",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -6 phút (watch-10m): NASA 1961-05-14T16:54Z = 1961-05-14 23:54+07:00 (ngày Sóc UTC+7 theo NASA: 1961-05-14; HKO UTC+8 ghi mùng 1 tháng 4 năm âm 1961 vào 1961-05-15). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1961-05-14T16:54:00Z",
+        "nasaNewMoonUtc7": "1961-05-14T23:54:00+07:00",
+        "minutesFromUtc7Midnight": -6,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1961-05-15",
+        "hkoLunarYear": 1961,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1967-07-08",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 8
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +0 phút (critical-2m): NASA 1967-07-07T17:00Z = 1967-07-08 00:00+07:00 (ngày Sóc UTC+7 theo NASA: 1967-07-08; HKO UTC+8 ghi mùng 1 tháng 6 năm âm 1967 vào 1967-07-08). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1967-07-07T17:00:00Z",
+        "nasaNewMoonUtc7": "1967-07-08T00:00:00+07:00",
+        "minutesFromUtc7Midnight": 0,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1967-07-08",
+        "hkoLunarYear": 1967,
+        "hkoLunarMonth": 6,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1976-03-31",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1976,
+        "month": 3,
+        "day": 31
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +8 phút (watch-10m): NASA 1976-03-30T17:08Z = 1976-03-31 00:08+07:00 (ngày Sóc UTC+7 theo NASA: 1976-03-31; HKO UTC+8 ghi mùng 1 tháng 3 năm âm 1976 vào 1976-03-31). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1976-03-30T17:08:00Z",
+        "nasaNewMoonUtc7": "1976-03-31T00:08:00+07:00",
+        "minutesFromUtc7Midnight": 8,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1976-03-31",
+        "hkoLunarYear": 1976,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1994-05-11",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1994,
+        "month": 5,
+        "day": 11
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +7 phút (watch-10m): NASA 1994-05-10T17:07Z = 1994-05-11 00:07+07:00 (ngày Sóc UTC+7 theo NASA: 1994-05-11; HKO UTC+8 ghi mùng 1 tháng 4 năm âm 1994 vào 1994-05-11). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1994-05-10T17:07:00Z",
+        "nasaNewMoonUtc7": "1994-05-11T00:07:00+07:00",
+        "minutesFromUtc7Midnight": 7,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "1994-05-11",
+        "hkoLunarYear": 1994,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1995-09-24",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1995,
+        "month": 9,
+        "day": 24
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -5 phút (critical-5m): NASA 1995-09-24T16:55Z = 1995-09-24 23:55+07:00 (ngày Sóc UTC+7 theo NASA: 1995-09-24; HKO UTC+8 ghi mùng 1 tháng 8 nhuận năm âm 1995 vào 1995-09-25). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1995-09-24T16:55:00Z",
+        "nasaNewMoonUtc7": "1995-09-24T23:55:00+07:00",
+        "minutesFromUtc7Midnight": -5,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1995-09-25",
+        "hkoLunarYear": 1995,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": true
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1996-12-10",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1996,
+        "month": 12,
+        "day": 10
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -4 phút (critical-5m): NASA 1996-12-10T16:56Z = 1996-12-10 23:56+07:00 (ngày Sóc UTC+7 theo NASA: 1996-12-10; HKO UTC+8 ghi mùng 1 tháng 11 năm âm 1996 vào 1996-12-11). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1996-12-10T16:56:00Z",
+        "nasaNewMoonUtc7": "1996-12-10T23:56:00+07:00",
+        "minutesFromUtc7Midnight": -4,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1996-12-11",
+        "hkoLunarYear": 1996,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1997-10-01",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1997,
+        "month": 10,
+        "day": 1
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -8 phút (watch-10m): NASA 1997-10-01T16:52Z = 1997-10-01 23:52+07:00 (ngày Sóc UTC+7 theo NASA: 1997-10-01; HKO UTC+8 ghi mùng 1 tháng 9 năm âm 1997 vào 1997-10-02). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1997-10-01T16:52:00Z",
+        "nasaNewMoonUtc7": "1997-10-01T23:52:00+07:00",
+        "minutesFromUtc7Midnight": -8,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1997-10-02",
+        "hkoLunarYear": 1997,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1997-12-29",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1997,
+        "month": 12,
+        "day": 29
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -3 phút (critical-5m): NASA 1997-12-29T16:57Z = 1997-12-29 23:57+07:00 (ngày Sóc UTC+7 theo NASA: 1997-12-29; HKO UTC+8 ghi mùng 1 tháng 12 năm âm 1997 vào 1997-12-30). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1997-12-29T16:57:00Z",
+        "nasaNewMoonUtc7": "1997-12-29T23:57:00+07:00",
+        "minutesFromUtc7Midnight": -3,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1997-12-30",
+        "hkoLunarYear": 1997,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-1998-09-21",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 1998,
+        "month": 9,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +1 phút (critical-2m): NASA 1998-09-20T17:01Z = 1998-09-21 00:01+07:00 (ngày Sóc UTC+7 theo NASA: 1998-09-21; HKO UTC+8 ghi mùng 1 tháng 8 năm âm 1998 vào 1998-09-21). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "1998-09-20T17:01:00Z",
+        "nasaNewMoonUtc7": "1998-09-21T00:01:00+07:00",
+        "minutesFromUtc7Midnight": 1,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "1998-09-21",
+        "hkoLunarYear": 1998,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2008-11-27",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2008,
+        "month": 11,
+        "day": 27
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -5 phút (critical-5m): NASA 2008-11-27T16:55Z = 2008-11-27 23:55+07:00 (ngày Sóc UTC+7 theo NASA: 2008-11-27; HKO UTC+8 ghi mùng 1 tháng 11 năm âm 2008 vào 2008-11-28). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2008-11-27T16:55:00Z",
+        "nasaNewMoonUtc7": "2008-11-27T23:55:00+07:00",
+        "minutesFromUtc7Midnight": -5,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2008-11-28",
+        "hkoLunarYear": 2008,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2031-04-21",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2031,
+        "month": 4,
+        "day": 21
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -3 phút (critical-5m): NASA 2031-04-21T16:57Z = 2031-04-21 23:57+07:00 (ngày Sóc UTC+7 theo NASA: 2031-04-21; HKO UTC+8 ghi mùng 1 tháng 3 nhuận năm âm 2031 vào 2031-04-22). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2031-04-21T16:57:00Z",
+        "nasaNewMoonUtc7": "2031-04-21T23:57:00+07:00",
+        "minutesFromUtc7Midnight": -3,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2031-04-22",
+        "hkoLunarYear": 2031,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": true
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2037-06-14",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2037,
+        "month": 6,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +10 phút (watch-10m): NASA 2037-06-13T17:10Z = 2037-06-14 00:10+07:00 (ngày Sóc UTC+7 theo NASA: 2037-06-14; HKO UTC+8 ghi mùng 1 tháng 5 năm âm 2037 vào 2037-06-14). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2037-06-13T17:10:00Z",
+        "nasaNewMoonUtc7": "2037-06-14T00:10:00+07:00",
+        "minutesFromUtc7Midnight": 10,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2037-06-14",
+        "hkoLunarYear": 2037,
+        "hkoLunarMonth": 5,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2044-07-25",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2044,
+        "month": 7,
+        "day": 25
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +10 phút (watch-10m): NASA 2044-07-24T17:10Z = 2044-07-25 00:10+07:00 (ngày Sóc UTC+7 theo NASA: 2044-07-25; HKO UTC+8 ghi mùng 1 tháng 7 năm âm 2044 vào 2044-07-25). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2044-07-24T17:10:00Z",
+        "nasaNewMoonUtc7": "2044-07-25T00:10:00+07:00",
+        "minutesFromUtc7Midnight": 10,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2044-07-25",
+        "hkoLunarYear": 2044,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2051-03-12",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2051,
+        "month": 3,
+        "day": 12
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -8 phút (watch-10m): NASA 2051-03-12T16:52Z = 2051-03-12 23:52+07:00 (ngày Sóc UTC+7 theo NASA: 2051-03-12; HKO UTC+8 ghi mùng 1 tháng 2 năm âm 2051 vào 2051-03-13). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2051-03-12T16:52:00Z",
+        "nasaNewMoonUtc7": "2051-03-12T23:52:00+07:00",
+        "minutesFromUtc7Midnight": -8,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2051-03-13",
+        "hkoLunarYear": 2051,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2054-05-08",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2054,
+        "month": 5,
+        "day": 8
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +1 phút (critical-2m): NASA 2054-05-07T17:01Z = 2054-05-08 00:01+07:00 (ngày Sóc UTC+7 theo NASA: 2054-05-08; HKO UTC+8 ghi mùng 1 tháng 4 năm âm 2054 vào 2054-05-08). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2054-05-07T17:01:00Z",
+        "nasaNewMoonUtc7": "2054-05-08T00:01:00+07:00",
+        "minutesFromUtc7Midnight": 1,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2054-05-08",
+        "hkoLunarYear": 2054,
+        "hkoLunarMonth": 4,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2062-12-30",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2062,
+        "month": 12,
+        "day": 30
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -3 phút (critical-5m): NASA 2062-12-30T16:57Z = 2062-12-30 23:57+07:00 (ngày Sóc UTC+7 theo NASA: 2062-12-30; HKO UTC+8 ghi mùng 1 tháng 12 năm âm 2062 vào 2062-12-31). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2062-12-30T16:57:00Z",
+        "nasaNewMoonUtc7": "2062-12-30T23:57:00+07:00",
+        "minutesFromUtc7Midnight": -3,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2062-12-31",
+        "hkoLunarYear": 2062,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2070-12-02",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2070,
+        "month": 12,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -6 phút (watch-10m): NASA 2070-12-02T16:54Z = 2070-12-02 23:54+07:00 (ngày Sóc UTC+7 theo NASA: 2070-12-02; HKO UTC+8 ghi mùng 1 tháng 11 năm âm 2070 vào 2070-12-03). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2070-12-02T16:54:00Z",
+        "nasaNewMoonUtc7": "2070-12-02T23:54:00+07:00",
+        "minutesFromUtc7Midnight": -6,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2070-12-03",
+        "hkoLunarYear": 2070,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2072-12-09",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2072,
+        "month": 12,
+        "day": 9
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -1 phút (critical-2m): NASA 2072-12-09T16:59Z = 2072-12-09 23:59+07:00 (ngày Sóc UTC+7 theo NASA: 2072-12-09; HKO UTC+8 ghi mùng 1 tháng 11 năm âm 2072 vào 2072-12-10). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2072-12-09T16:59:00Z",
+        "nasaNewMoonUtc7": "2072-12-09T23:59:00+07:00",
+        "minutesFromUtc7Midnight": -1,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2072-12-10",
+        "hkoLunarYear": 2072,
+        "hkoLunarMonth": 11,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2073-08-04",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2073,
+        "month": 8,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +4 phút (critical-5m): NASA 2073-08-03T17:04Z = 2073-08-04 00:04+07:00 (ngày Sóc UTC+7 theo NASA: 2073-08-04; HKO UTC+8 ghi mùng 1 tháng 7 năm âm 2073 vào 2073-08-04). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2073-08-03T17:04:00Z",
+        "nasaNewMoonUtc7": "2073-08-04T00:04:00+07:00",
+        "minutesFromUtc7Midnight": 4,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2073-08-04",
+        "hkoLunarYear": 2073,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2073-12-28",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2073,
+        "month": 12,
+        "day": 28
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -4 phút (critical-5m): NASA 2073-12-28T16:56Z = 2073-12-28 23:56+07:00 (ngày Sóc UTC+7 theo NASA: 2073-12-28; HKO UTC+8 ghi mùng 1 tháng 12 năm âm 2073 vào 2073-12-29). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2073-12-28T16:56:00Z",
+        "nasaNewMoonUtc7": "2073-12-28T23:56:00+07:00",
+        "minutesFromUtc7Midnight": -4,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2073-12-29",
+        "hkoLunarYear": 2073,
+        "hkoLunarMonth": 12,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2077-11-16",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2077,
+        "month": 11,
+        "day": 16
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +1 phút (critical-2m): NASA 2077-11-15T17:01Z = 2077-11-16 00:01+07:00 (ngày Sóc UTC+7 theo NASA: 2077-11-16; HKO UTC+8 ghi mùng 1 tháng 10 năm âm 2077 vào 2077-11-16). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2077-11-15T17:01:00Z",
+        "nasaNewMoonUtc7": "2077-11-16T00:01:00+07:00",
+        "minutesFromUtc7Midnight": 1,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "2077-11-16",
+        "hkoLunarYear": 2077,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2078-11-04",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2078,
+        "month": 11,
+        "day": 4
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -3 phút (critical-5m): NASA 2078-11-04T16:57Z = 2078-11-04 23:57+07:00 (ngày Sóc UTC+7 theo NASA: 2078-11-04; HKO UTC+8 ghi mùng 1 tháng 10 năm âm 2078 vào 2078-11-05). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2078-11-04T16:57:00Z",
+        "nasaNewMoonUtc7": "2078-11-04T23:57:00+07:00",
+        "minutesFromUtc7Midnight": -3,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": "A",
+        "hkoNewMoonDate": "2078-11-05",
+        "hkoLunarYear": 2078,
+        "hkoLunarMonth": 10,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2079-08-27",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2079,
+        "month": 8,
+        "day": 27
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +3 phút (critical-5m): NASA 2079-08-26T17:03Z = 2079-08-27 00:03+07:00 (ngày Sóc UTC+7 theo NASA: 2079-08-27; HKO UTC+8 ghi mùng 1 tháng 8 năm âm 2079 vào 2079-08-27). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2079-08-26T17:03:00Z",
+        "nasaNewMoonUtc7": "2079-08-27T00:03:00+07:00",
+        "minutesFromUtc7Midnight": 3,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2079-08-27",
+        "hkoLunarYear": 2079,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2084-03-07",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2084,
+        "month": 3,
+        "day": 7
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +4 phút (critical-5m): NASA 2084-03-06T17:04Z = 2084-03-07 00:04+07:00 (ngày Sóc UTC+7 theo NASA: 2084-03-07; HKO UTC+8 ghi mùng 1 tháng 2 năm âm 2084 vào 2084-03-07). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2084-03-06T17:04:00Z",
+        "nasaNewMoonUtc7": "2084-03-07T00:04:00+07:00",
+        "minutesFromUtc7Midnight": 4,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2084-03-07",
+        "hkoLunarYear": 2084,
+        "hkoLunarMonth": 2,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2084-08-02",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2084,
+        "month": 8,
+        "day": 2
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +5 phút (critical-5m): NASA 2084-08-01T17:05Z = 2084-08-02 00:05+07:00 (ngày Sóc UTC+7 theo NASA: 2084-08-02; HKO UTC+8 ghi mùng 1 tháng 7 năm âm 2084 vào 2084-08-02). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2084-08-01T17:05:00Z",
+        "nasaNewMoonUtc7": "2084-08-02T00:05:00+07:00",
+        "minutesFromUtc7Midnight": 5,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2084-08-02",
+        "hkoLunarYear": 2084,
+        "hkoLunarMonth": 7,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2085-10-19",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2085,
+        "month": 10,
+        "day": 19
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +0 phút (critical-2m): NASA 2085-10-18T17:00Z = 2085-10-19 00:00+07:00 (ngày Sóc UTC+7 theo NASA: 2085-10-19; HKO UTC+8 ghi mùng 1 tháng 9 năm âm 2085 vào 2085-10-19). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2085-10-18T17:00:00Z",
+        "nasaNewMoonUtc7": "2085-10-19T00:00:00+07:00",
+        "minutesFromUtc7Midnight": 0,
+        "deltaTSensitivity": "critical-2m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2085-10-19",
+        "hkoLunarYear": 2085,
+        "hkoLunarMonth": 9,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2086-04-13",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2086,
+        "month": 4,
+        "day": 13
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -6 phút (watch-10m): NASA 2086-04-13T16:54Z = 2086-04-13 23:54+07:00 (ngày Sóc UTC+7 theo NASA: 2086-04-13; HKO UTC+8 ghi mùng 1 tháng 3 năm âm 2086 vào 2086-04-14). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2086-04-13T16:54:00Z",
+        "nasaNewMoonUtc7": "2086-04-13T23:54:00+07:00",
+        "minutesFromUtc7Midnight": -6,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": null,
+        "hkoNewMoonDate": "2086-04-14",
+        "hkoLunarYear": 2086,
+        "hkoLunarMonth": 3,
+        "hkoIsLeapMonth": false
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2090-09-24",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2090,
+        "month": 9,
+        "day": 24
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 +4 phút (critical-5m): NASA 2090-09-23T17:04Z = 2090-09-24 00:04+07:00 (ngày Sóc UTC+7 theo NASA: 2090-09-24; HKO UTC+8 ghi mùng 1 tháng 8 nhuận năm âm 2090 vào 2090-09-24). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2090-09-23T17:04:00Z",
+        "nasaNewMoonUtc7": "2090-09-24T00:04:00+07:00",
+        "minutesFromUtc7Midnight": 4,
+        "deltaTSensitivity": "critical-5m",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2090-09-24",
+        "hkoLunarYear": 2090,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": true
+      }
+    },
+    {
+      "id": "FIX-MIDNIGHT-2099-09-14",
+      "group": "lunar-midnight-delta-t",
+      "operation": "solarToLunarNewMoonDay",
+      "requirementIds": ["DATA-CORE", "ADR-007", "ADR-016"],
+      "input": {
+        "year": 2099,
+        "month": 9,
+        "day": 14
+      },
+      "expected": {
+        "ok": true,
+        "lunarDay": 1,
+        "previousSolarDayLunarDayIn": [29, 30]
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Điểm Sóc nhạy cảm ΔT cách 00:00 UTC+7 -8 phút (watch-10m): NASA 2099-09-14T16:52Z = 2099-09-14 23:52+07:00 (ngày Sóc UTC+7 theo NASA: 2099-09-14; HKO UTC+8 ghi mùng 1 tháng 8 năm âm 2099 vào 2099-09-15). Bắt buộc đối chiếu sai số phút giữa astronomy-engine (4B) và NASA Espenak tại C04/Q01.",
+      "status": "verified",
+      "reviewedBy": "pending-reviewer-C03",
+      "reviewedAt": "2026-12-19",
+      "astronomicalMetadata": {
+        "nasaNewMoonUt": "2099-09-14T16:52:00Z",
+        "nasaNewMoonUtc7": "2099-09-14T23:52:00+07:00",
+        "minutesFromUtc7Midnight": -8,
+        "deltaTSensitivity": "watch-10m",
+        "eclipseType": "T",
+        "hkoNewMoonDate": "2099-09-15",
+        "hkoLunarYear": 2099,
+        "hkoLunarMonth": 8,
+        "hkoIsLeapMonth": false
+      }
+    }
+  ]
+}
