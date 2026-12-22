@@ -610,7 +610,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W03 — Implement shared DateNavigator và date picker
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W01,W02,C12
 - **Công việc:** Previous/next/today, month/year picker, disabled biên, label, keyboard; dùng route + engine date arithmetic.
 - **Đầu ra:** apps/web/src/components/calendar/DateNavigator/; tests/
@@ -618,7 +618,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W04 — Implement DayHero và DayDetail components
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W01,C12
 - **Công việc:** Render dương/âm, Can Chi, tiết khí, lễ, hour table, unavailable, disclaimer, sources; component nhận DayInfo.
 - **Đầu ra:** apps/web/src/components/calendar/day/
@@ -626,7 +626,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W05 — Implement calendar grid và cell components
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W01,C12,W03
 - **Công việc:** Calendar cells đa trạng thái, lunar labels, month leap indicator, adjacent cells, focus/keyboard, legends, compact-year variants.
 - **Đầu ra:** apps/web/src/components/calendar/grid/
@@ -634,7 +634,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W06 — Implement SCR-01 Homepage
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W03,W04,W05,U04
 - **Công việc:** Render Hôm nay VN, hero, mini month, day navigation, upcoming holiday, links; cache policy cho home.
 - **Đầu ra:** apps/web/src/app/page.tsx; features/home/
@@ -642,7 +642,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W07 — Implement SCR-02 Day detail route
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W03,W04,U05
 - **Công việc:** SSR day, parse date, prev/next/today, copy link, holiday/culture groups, month link, metadata integration.
 - **Đầu ra:** apps/web/src/app/lich-ngay/[date]/page.tsx; features/day/
@@ -650,7 +650,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W08 — Implement SCR-03 Month page
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W03,W05,W04,U06
 - **Công việc:** Full grid, selected/day preview, query day normalization, month prev/next/pickers, adjacent cells, events list.
 - **Đầu ra:** apps/web/src/app/lich-thang/[year]/[month]/page.tsx; features/month/
@@ -658,7 +658,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W09 — Implement SCR-04 Year page
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W03,W05,U07
 - **Công việc:** Render mini grids 12 months, year picker, now, links, highlights; limit calculation work.
 - **Đầu ra:** apps/web/src/app/lich-nam/[year]/page.tsx; features/year/
@@ -666,7 +666,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W10 — Implement converter form và validation
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,C12,U08
 - **Công việc:** Hai chiều, input ngày/tháng/năm, lunar month options, change invalid field, field errors, keyboard, reset.
 - **Đầu ra:** apps/web/src/features/converter/; components/form/

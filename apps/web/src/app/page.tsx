@@ -1,66 +1,97 @@
-import { AppShell, type ShellMetaDto } from "@/components/layout";
-import { getVietnamToday, VIETNAM_TIMEZONE } from "@/lib/date";
-import { getCalendarMeta } from "@/server/calendar";
+import type { Metadata } from "next";
+import { HomePageView } from "@/features/home";
+import {
+  formatLunarSubtitleVi,
+  formatSolarDateDdMmYyyy,
+  getWeekdayLabelVi,
+  type HomeViewDto,
+} from "@/lib/calendar";
+import { getVietnamToday } from "@/lib/date";
+import { resolveAllowIndexing, resolveSiteUrl, serializeJsonLd } from "@/lib/seo";
+import { getHomeView } from "@/server/calendar";
 
 export const dynamic = "force-dynamic";
 
-function formatSolarDateShort(year: number, month: number, day: number): string {
-  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${String(year).padStart(4, "0")}`;
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = resolveSiteUrl();
+  const allowIndexing = resolveAllowIndexing();
+  const homeResult = await getHomeView();
+
+  const robots = allowIndexing ? { index: true, follow: true } : { index: false, follow: false };
+
+  if (!homeResult.ok) {
+    return {
+      metadataBase: new URL(siteUrl),
+      title: "Lịch Việt — Tra cứu Lịch Vạn Niên Việt Nam",
+      description:
+        "Website tra cứu Lịch Vạn Niên Việt Nam theo chuẩn múi giờ Asia/Ho_Chi_Minh: lịch âm dương, lịch tháng, lịch năm, đổi ngày và ngày lễ.",
+      alternates: { canonical: "/" },
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const { todaySolar, today } = homeResult.data.data;
+  const solarDdMmYyyy = formatSolarDateDdMmYyyy(todaySolar);
+  const weekdayLabel = getWeekdayLabelVi(today.dayInfo.weekday);
+  const lunarSubtitle = formatLunarSubtitleVi(today.dayInfo.lunar);
+
+  const canChiSnippet =
+    today.dayInfo.canChi.status === "verified"
+      ? ` Ngày ${today.dayInfo.canChi.value.day}, tháng ${today.dayInfo.canChi.value.month}, năm ${today.dayInfo.canChi.value.year}.`
+      : "";
+
+  const title = `Lịch Việt — Lịch Âm Dương Hôm Nay (${solarDdMmYyyy})`;
+  const description = `Hôm nay ${weekdayLabel}, ${solarDdMmYyyy} dương lịch nhằm ${lunarSubtitle} âm lịch.${canChiSnippet} Xem lịch tháng, đổi ngày âm dương và ngày lễ Việt Nam.`;
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      type: "website",
+      locale: "vi_VN",
+      url: "/",
+      title,
+      description,
+      siteName: "Lịch Việt",
+    },
+    robots,
+  };
 }
 
 export default async function HomePage() {
-  const vnToday = getVietnamToday();
-  const metaResult = await getCalendarMeta();
+  const homeResult = await getHomeView();
+  const fallbackToday = getVietnamToday();
 
-  const shellMeta: ShellMetaDto | undefined = metaResult.ok
+  const homeView: HomeViewDto | null = homeResult.ok ? homeResult.data.data : null;
+  const siteUrl = resolveSiteUrl();
+
+  const webSiteJsonLd = homeView
     ? {
-        rulesVersion: metaResult.data.data.rulesVersion,
-        supportedSolarRange: metaResult.data.data.supportedSolarRange,
-        verifiedSolarRange: metaResult.data.data.verifiedSolarRange,
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Lịch Việt",
+        url: siteUrl,
+        inLanguage: "vi-VN",
       }
-    : undefined;
+    : null;
 
   return (
-    <AppShell activeNav="today" hideBreadcrumb vnToday={vnToday} meta={shellMeta}>
-      <section className="relative rounded-2xl border border-[var(--lv-color-border-subtle)] bg-[var(--lv-color-surface)] p-5 shadow-[var(--lv-shadow-card)] sm:p-6 lg:p-8">
-        <p className="text-xs font-semibold tracking-wider text-[var(--lv-color-primary)] uppercase">
-          App Shell · Thiết kế chuẩn bị MVP
-        </p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--lv-color-text-primary)] lg:text-[2rem]">
-          Lịch Việt — Không gian tra cứu Lịch Vạn Niên
-        </h1>
-        <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[var(--lv-color-text-secondary)]">
-          Hệ thống design tokens, typography tiếng Việt tự lưu trữ, khung điều hướng App Shell, đồng
-          hồ chuẩn Việt Nam và dịch vụ lịch đã sẵn sàng cho các màn hình tra cứu lịch âm dương ở các
-          task tiếp theo.
-        </p>
-        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--lv-color-border-subtle)] pt-6 text-sm sm:grid-cols-3">
-          <div className="min-w-0">
-            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
-              Hôm nay (UTC+7)
-            </dt>
-            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
-              {formatSolarDateShort(vnToday.year, vnToday.month, vnToday.day)}
-            </dd>
-          </div>
-          <div className="min-w-0">
-            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
-              Phiên bản quy tắc
-            </dt>
-            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
-              {shellMeta ? shellMeta.rulesVersion : "Đang kết nối dữ liệu"}
-            </dd>
-          </div>
-          <div className="min-w-0">
-            <dt className="text-xs font-medium text-[var(--lv-color-text-secondary)]">
-              Múi giờ chuẩn
-            </dt>
-            <dd className="lv-tabular mt-1 font-mono text-xs font-semibold text-[var(--lv-color-text-primary)]">
-              {VIETNAM_TIMEZONE}
-            </dd>
-          </div>
-        </dl>
-      </section>
-    </AppShell>
+    <>
+      {webSiteJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteJsonLd) }}
+        />
+      ) : null}
+      <HomePageView
+        homeView={homeView}
+        fallbackToday={fallbackToday}
+        errorMessage={homeResult.ok ? undefined : homeResult.message}
+      />
+    </>
   );
 }

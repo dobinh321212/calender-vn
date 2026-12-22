@@ -29,7 +29,9 @@ import {
 import {
   buildDayPath,
   buildMonthPath,
+  buildYearPath,
   createVietnamClockAdapter,
+  getVietnamClockSnapshot,
   type ClockAdapter,
 } from "@/lib/date";
 import { createRuleRepository, resolveRuleRepositoryMode } from "@/server/db/rule-repository";
@@ -88,9 +90,34 @@ export interface MonthGridDto extends Omit<MonthGrid, "weeks"> {
   readonly todaySolar: SolarDate;
 }
 
+export interface MonthNavigationLinks {
+  readonly prevMonth: { readonly year: number; readonly month: number } | null;
+  readonly nextMonth: { readonly year: number; readonly month: number } | null;
+  readonly yearPath: string;
+}
+
+export interface MonthViewDto {
+  readonly grid: MonthGridDto;
+  readonly todaySolar: SolarDate;
+  readonly selectedDay: number;
+  readonly selectedDayInfo: DayInfo;
+  readonly selectedDayView: DayViewDto;
+  readonly monthHolidays: readonly HolidayOccurrence[];
+  readonly monthEvents: readonly HolidayOccurrence[];
+  readonly navigation: MonthNavigationLinks;
+  readonly meta: CalendarMetaDto;
+}
+
 export interface YearOverviewDto extends YearOverview {
   readonly todaySolar: SolarDate;
   readonly isCurrentYear: boolean;
+}
+
+export interface YearViewDto {
+  readonly overview: YearOverviewDto;
+  readonly vnToday: SolarDate;
+  readonly supportedRange: SolarRange;
+  readonly meta: CalendarMetaDto;
 }
 
 export interface HolidaysYearQuery {
@@ -103,6 +130,22 @@ export interface HolidaysYearDto {
   readonly occurrences: readonly HolidayOccurrence[];
   readonly hasOfficialOverridesForYear: boolean;
   readonly sources: readonly RuleSourceRecord[];
+}
+
+export type UpcomingHolidayDto = HolidayOccurrence;
+
+export interface UpcomingHolidaysOptions {
+  readonly limit?: number;
+  readonly includeMonthly?: boolean;
+}
+
+export interface HomeViewDto {
+  readonly todaySolar: SolarDate;
+  readonly nextVnMidnightUtcMs: number;
+  readonly today: DayViewDto;
+  readonly monthGrid: MonthGridDto;
+  readonly upcomingHolidays: readonly UpcomingHolidayDto[];
+  readonly meta: CalendarMetaDto;
 }
 
 export interface SolarToLunarConversionDto {
@@ -151,11 +194,22 @@ export interface CalendarService {
   getDayInfoBySolar(solar: SolarDate): Promise<Result<ServiceResponse<DayInfo>>>;
   getDayViewBySolar(solar: SolarDate): Promise<Result<ServiceResponse<DayViewDto>>>;
   getMonthGridBySolar(year: number, month: number): Promise<Result<ServiceResponse<MonthGridDto>>>;
+  getMonthView(
+    year: number,
+    month: number,
+    selectedDayInput?: number | null,
+  ): Promise<Result<ServiceResponse<MonthViewDto>>>;
   getYearOverviewByYear(year: number): Promise<Result<ServiceResponse<YearOverviewDto>>>;
+  getYearView(year: number): Promise<Result<ServiceResponse<YearViewDto>>>;
   getHolidaysByYear(
     solarYear: number,
     query?: HolidaysYearQuery,
   ): Promise<Result<ServiceResponse<HolidaysYearDto>>>;
+  getUpcomingHolidays(
+    fromSolar?: SolarDate,
+    options?: UpcomingHolidaysOptions,
+  ): Promise<Result<ServiceResponse<readonly UpcomingHolidayDto[]>>>;
+  getHomeView(now?: Date): Promise<Result<ServiceResponse<HomeViewDto>>>;
   convertSolarToLunar(
     solar: SolarDate,
   ): Promise<Result<ServiceResponse<SolarToLunarConversionDto>>>;
@@ -189,6 +243,111 @@ interface ResolvedEngineContext {
 
 function sameSolarDate(a: SolarDate, b: SolarDate): boolean {
   return a.year === b.year && a.month === b.month && a.day === b.day;
+}
+
+function buildCalendarMetaDto(
+  snapshot: RuleSnapshot,
+  engine: Readonly<CalendarEngine>,
+): CalendarMetaDto {
+  const cultural = snapshot.culturalRuleSet;
+  const canChiStatus: DataStatus =
+    cultural.canChi.enabled && cultural.canChi.availability === "verified"
+      ? "verified"
+      : "unavailable";
+  const solarTermStatus: DataStatus =
+    cultural.solarTerm.enabled && cultural.solarTerm.availability === "verified"
+      ? "verified"
+      : "unavailable";
+  const auspiciousHoursStatus: DataStatus =
+    cultural.auspiciousHours.enabled && cultural.auspiciousHours.availability === "verified"
+      ? "verified"
+      : "unavailable";
+
+  return {
+    timezone: engine.config.timezone,
+    utcOffsetMinutes: engine.config.utcOffsetMinutes,
+    weekStartsOn: engine.config.weekStartsOn,
+    engineVersion: engine.config.engineVersion,
+    rulesVersion: snapshot.rulesVersion,
+    supportedSolarRange: {
+      minSolarYear: engine.config.minSolarYear,
+      maxSolarYear: engine.config.maxSolarYear,
+    },
+    verifiedSolarRange: engine.config.verifiedSolarRange,
+    culturalAvailability: {
+      canChi: canChiStatus,
+      solarTerm: solarTermStatus,
+      auspiciousHours: auspiciousHoursStatus,
+      disclaimer: cultural.auspiciousHours.disclaimer || CULTURAL_DISCLAIMER_VI,
+    },
+    sources: snapshot.sources.filter((source) => source.status === "published"),
+  };
+}
+
+function buildEnrichedMonthGridDto(grid: MonthGrid, vnToday: SolarDate): MonthGridDto {
+  const enrichedWeeks = grid.weeks.map((week) =>
+    Object.freeze(
+      week.map((cell) =>
+        Object.freeze<MonthGridCellDto>({
+          ...cell,
+          isToday: sameSolarDate(cell.solar, vnToday),
+        }),
+      ),
+    ),
+  );
+
+  return {
+    year: grid.year,
+    month: grid.month,
+    weekStartsOn: grid.weekStartsOn,
+    weeks: Object.freeze(enrichedWeeks),
+    rulesVersion: grid.rulesVersion,
+    todaySolar: vnToday,
+  };
+}
+
+function resolveUpcomingHolidaysFromEngine(
+  engine: Readonly<CalendarEngine>,
+  fromSolar: SolarDate,
+  options: UpcomingHolidaysOptions = {},
+): Result<readonly UpcomingHolidayDto[]> {
+  const rawLimit = options.limit ?? 5;
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(12, Math.floor(rawLimit))) : 5;
+  const includeMonthly = options.includeMonthly ?? false;
+
+  const isEligible = (occ: HolidayOccurrence): boolean =>
+    includeMonthly || occ.significance !== "monthly-observance";
+
+  const currentYearResult = engine.getHolidays(fromSolar.year);
+  if (!currentYearResult.ok) {
+    return currentYearResult;
+  }
+
+  const upcoming: HolidayOccurrence[] = currentYearResult.data.filter(
+    (occ) => compareSolarDates(occ.solarDate, fromSolar) >= 0 && isEligible(occ),
+  );
+
+  if (upcoming.length < limit && fromSolar.year < engine.config.maxSolarYear) {
+    const nextYearResult = engine.getHolidays(fromSolar.year + 1);
+    if (!nextYearResult.ok) {
+      return nextYearResult;
+    }
+
+    for (const occ of nextYearResult.data) {
+      if (!isEligible(occ)) {
+        continue;
+      }
+      upcoming.push(occ);
+      if (upcoming.length >= limit) {
+        break;
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    data: Object.freeze(upcoming.slice(0, limit)),
+  };
 }
 
 function buildServiceMeta(
@@ -345,7 +504,7 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
     }
   };
 
-  return {
+  const service: CalendarService = {
     invalidateSnapshotCache(): void {
       cachedEntry = null;
       lastLoadWasDegraded = false;
@@ -359,44 +518,11 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       }
 
       const { snapshot, engine, degraded } = ctx.data;
-      const cultural = snapshot.culturalRuleSet;
-      const canChiStatus: DataStatus =
-        cultural.canChi.enabled && cultural.canChi.availability === "verified"
-          ? "verified"
-          : "unavailable";
-      const solarTermStatus: DataStatus =
-        cultural.solarTerm.enabled && cultural.solarTerm.availability === "verified"
-          ? "verified"
-          : "unavailable";
-      const auspiciousHoursStatus: DataStatus =
-        cultural.auspiciousHours.enabled && cultural.auspiciousHours.availability === "verified"
-          ? "verified"
-          : "unavailable";
-
-      const metaDto: CalendarMetaDto = {
-        timezone: engine.config.timezone,
-        utcOffsetMinutes: engine.config.utcOffsetMinutes,
-        weekStartsOn: engine.config.weekStartsOn,
-        engineVersion: engine.config.engineVersion,
-        rulesVersion: snapshot.rulesVersion,
-        supportedSolarRange: {
-          minSolarYear: engine.config.minSolarYear,
-          maxSolarYear: engine.config.maxSolarYear,
-        },
-        verifiedSolarRange: engine.config.verifiedSolarRange,
-        culturalAvailability: {
-          canChi: canChiStatus,
-          solarTerm: solarTermStatus,
-          auspiciousHours: auspiciousHoursStatus,
-          disclaimer: cultural.auspiciousHours.disclaimer || CULTURAL_DISCLAIMER_VI,
-        },
-        sources: snapshot.sources.filter((source) => source.status === "published"),
-      };
 
       return {
         ok: true,
         data: {
-          data: metaDto,
+          data: buildCalendarMetaDto(snapshot, engine),
           meta: buildServiceMeta(snapshot, engine, degraded),
         },
       };
@@ -506,27 +632,107 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       }
 
       const vnToday = clock.getTodaySolar();
-      const enrichedWeeks = gridResult.data.weeks.map((week) =>
-        Object.freeze(
-          week.map((cell) =>
-            Object.freeze<MonthGridCellDto>({
-              ...cell,
-              isToday: sameSolarDate(cell.solar, vnToday),
-            }),
-          ),
-        ),
-      );
+
+      return {
+        ok: true,
+        data: {
+          data: buildEnrichedMonthGridDto(gridResult.data, vnToday),
+          meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
+    async getMonthView(
+      year: number,
+      month: number,
+      selectedDayInput?: number | null,
+    ): Promise<Result<ServiceResponse<MonthViewDto>>> {
+      const ctx = await resolveEngineContext();
+      if (!ctx.ok) {
+        return ctx;
+      }
+
+      const { snapshot, engine, degraded } = ctx.data;
+      const gridResult = engine.getMonthGrid(year, month);
+      if (!gridResult.ok) {
+        return gridResult;
+      }
+
+      const vnToday = clock.getTodaySolar();
+      const enrichedGrid = buildEnrichedMonthGridDto(gridResult.data, vnToday);
+      const currentMonthCells = enrichedGrid.weeks.flat().filter((cell) => cell.isCurrentMonth);
+      const daysInTargetMonth = currentMonthCells.length;
+
+      let selectedDay: number;
+      if (
+        selectedDayInput !== undefined &&
+        selectedDayInput !== null &&
+        Number.isSafeInteger(selectedDayInput) &&
+        selectedDayInput >= 1 &&
+        selectedDayInput <= daysInTargetMonth
+      ) {
+        selectedDay = selectedDayInput;
+      } else if (year === vnToday.year && month === vnToday.month) {
+        selectedDay = vnToday.day;
+      } else {
+        selectedDay = 1;
+      }
+
+      const selectedSolar: SolarDate = { year, month, day: selectedDay };
+      const selectedDayResult = engine.getDayInfo(selectedSolar);
+      if (!selectedDayResult.ok) {
+        return selectedDayResult;
+      }
+
+      const prevDayRes = addSolarDays(selectedDayResult.data.solar, -1, engine.config);
+      const nextDayRes = addSolarDays(selectedDayResult.data.solar, 1, engine.config);
+
+      const selectedDayInfo: DayInfo = Object.freeze({
+        ...selectedDayResult.data,
+        isToday: compareSolarDates(selectedDayResult.data.solar, vnToday) === 0,
+      });
+
+      const selectedDayView: DayViewDto = {
+        dayInfo: selectedDayInfo,
+        navigation: {
+          prevDate: prevDayRes.ok ? prevDayRes.data : null,
+          nextDate: nextDayRes.ok ? nextDayRes.data : null,
+          monthPath: buildMonthPath(year, month),
+        },
+      };
+
+      const monthHolidays = Object.freeze(currentMonthCells.flatMap((cell) => cell.holidays));
+
+      const prevMonth =
+        year > engine.config.minSolarYear || month > 1
+          ? month === 1
+            ? { year: year - 1, month: 12 }
+            : { year, month: month - 1 }
+          : null;
+      const nextMonth =
+        year < engine.config.maxSolarYear || month < 12
+          ? month === 12
+            ? { year: year + 1, month: 1 }
+            : { year, month: month + 1 }
+          : null;
 
       return {
         ok: true,
         data: {
           data: {
-            year: gridResult.data.year,
-            month: gridResult.data.month,
-            weekStartsOn: gridResult.data.weekStartsOn,
-            weeks: Object.freeze(enrichedWeeks),
-            rulesVersion: gridResult.data.rulesVersion,
+            grid: enrichedGrid,
             todaySolar: vnToday,
+            selectedDay,
+            selectedDayInfo,
+            selectedDayView,
+            monthHolidays,
+            monthEvents: monthHolidays,
+            navigation: {
+              prevMonth,
+              nextMonth,
+              yearPath: buildYearPath(year),
+            },
+            meta: buildCalendarMetaDto(snapshot, engine),
           },
           meta: buildServiceMeta(snapshot, engine, degraded),
         },
@@ -556,6 +762,34 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
             isCurrentYear: overviewResult.data.year === vnToday.year,
           },
           meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
+    async getYearView(year: number): Promise<Result<ServiceResponse<YearViewDto>>> {
+      const overviewRes = await service.getYearOverviewByYear(year);
+      if (!overviewRes.ok) {
+        return overviewRes;
+      }
+
+      const metaRes = await service.getCalendarMeta();
+      if (!metaRes.ok) {
+        return metaRes;
+      }
+
+      const overview = overviewRes.data.data;
+      const meta = metaRes.data.data;
+
+      return {
+        ok: true,
+        data: {
+          data: {
+            overview,
+            vnToday: overview.todaySolar,
+            supportedRange: meta.supportedSolarRange,
+            meta,
+          },
+          meta: overviewRes.data.meta,
         },
       };
     },
@@ -600,6 +834,90 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
             hasOfficialOverridesForYear: overridesResult.data,
             sources: snapshot.sources.filter((source) => source.status === "published"),
           },
+          meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
+    async getUpcomingHolidays(
+      fromSolar?: SolarDate,
+      options?: UpcomingHolidaysOptions,
+    ): Promise<Result<ServiceResponse<readonly UpcomingHolidayDto[]>>> {
+      const ctx = await resolveEngineContext();
+      if (!ctx.ok) {
+        return ctx;
+      }
+
+      const { snapshot, engine, degraded } = ctx.data;
+      const anchorDate = fromSolar ?? clock.getTodaySolar();
+      const upcomingResult = resolveUpcomingHolidaysFromEngine(engine, anchorDate, options);
+      if (!upcomingResult.ok) {
+        return upcomingResult;
+      }
+
+      return {
+        ok: true,
+        data: {
+          data: upcomingResult.data,
+          meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
+    async getHomeView(now?: Date): Promise<Result<ServiceResponse<HomeViewDto>>> {
+      const ctx = await resolveEngineContext();
+      if (!ctx.ok) {
+        return ctx;
+      }
+
+      const { snapshot, engine, degraded } = ctx.data;
+      const clockSnapshot = now ? getVietnamClockSnapshot(now) : clock.getClockSnapshot();
+      const vnToday = clockSnapshot.solar;
+
+      const dayResult = engine.getDayInfo(vnToday);
+      if (!dayResult.ok) {
+        return dayResult;
+      }
+
+      const gridResult = engine.getMonthGrid(vnToday.year, vnToday.month);
+      if (!gridResult.ok) {
+        return gridResult;
+      }
+
+      const upcomingResult = resolveUpcomingHolidaysFromEngine(engine, vnToday, {
+        limit: 5,
+        includeMonthly: false,
+      });
+      if (!upcomingResult.ok) {
+        return upcomingResult;
+      }
+
+      const prevRes = addSolarDays(dayResult.data.solar, -1, engine.config);
+      const nextRes = addSolarDays(dayResult.data.solar, 1, engine.config);
+
+      const homeView: HomeViewDto = {
+        todaySolar: vnToday,
+        nextVnMidnightUtcMs: clockSnapshot.nextMidnightUtcMs,
+        today: {
+          dayInfo: Object.freeze({
+            ...dayResult.data,
+            isToday: true,
+          }),
+          navigation: {
+            prevDate: prevRes.ok ? prevRes.data : null,
+            nextDate: nextRes.ok ? nextRes.data : null,
+            monthPath: buildMonthPath(dayResult.data.solar.year, dayResult.data.solar.month),
+          },
+        },
+        monthGrid: buildEnrichedMonthGridDto(gridResult.data, vnToday),
+        upcomingHolidays: upcomingResult.data,
+        meta: buildCalendarMetaDto(snapshot, engine),
+      };
+
+      return {
+        ok: true,
+        data: {
+          data: homeView,
           meta: buildServiceMeta(snapshot, engine, degraded),
         },
       };
@@ -776,6 +1094,8 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       }
     },
   };
+
+  return service;
 }
 
 const defaultCalendarService = createCalendarService();
@@ -800,12 +1120,28 @@ export function getMonthGridBySolar(year: number, month: number) {
   return defaultCalendarService.getMonthGridBySolar(year, month);
 }
 
+export function getMonthView(year: number, month: number, selectedDayInput?: number | null) {
+  return defaultCalendarService.getMonthView(year, month, selectedDayInput);
+}
+
 export function getYearOverviewByYear(year: number) {
   return defaultCalendarService.getYearOverviewByYear(year);
 }
 
+export function getYearView(year: number) {
+  return defaultCalendarService.getYearView(year);
+}
+
 export function getHolidaysByYear(solarYear: number, query?: HolidaysYearQuery) {
   return defaultCalendarService.getHolidaysByYear(solarYear, query);
+}
+
+export function getUpcomingHolidays(fromSolar?: SolarDate, options?: UpcomingHolidaysOptions) {
+  return defaultCalendarService.getUpcomingHolidays(fromSolar, options);
+}
+
+export function getHomeView(now?: Date) {
+  return defaultCalendarService.getHomeView(now);
 }
 
 export function convertSolarToLunar(solar: SolarDate) {

@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** W — Web Implementation (15 task)
 - **Mục tiêu Phase:** Triển khai UI từng màn hình, shared components, SEO và security.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** W02,C12,U08
 
@@ -30,4 +30,4 @@
 - **Hành động bắt buộc:** Khi bắt đầu task này, nếu chưa có ảnh/mockup hoặc asset đã duyệt từ Chủ dự án, **AI phải dừng lại hỏi Chủ dự án cung cấp/xác nhận** trước khi viết UI code.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-22`): Dependencies `W02`, `C12`, `U08` đã `DONE` (`SCR-05` mockups Desktop & Mobile Web đã duyệt tại `U08`/`U13`/`G02`). Giao Developer Agent triển khai `apps/web/src/components/form/` (shared form fields/error/segmented toggle touch `>= 44px`), `apps/web/src/features/converter/` (`ConverterForm` hai chiều Dương ↔ Âm, `LunarMonthOptions` thực tế từ `/api/v1/calendar/lunar-months/[lunarYear]`, selector `Tháng thường` / `Tháng nhuận` không dùng `month = 13`, validate theo số ngày thực tế & từ chối ngày sai ngay dưới trường nhập, xóa kết quả cũ khi sửa input/đổi chiều, chống race condition `AbortController` + `requestId`, nút `Đổi ngày` & `Đặt lại`), và API OpenAPI `/api/v1/calendar/convert/*` + `/lunar-months/[lunarYear]` + tests.*
