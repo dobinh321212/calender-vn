@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import type { ReactNode } from "react";
+import { resolveSiteUrl } from "@/lib/seo";
 import "../styles/globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -11,6 +12,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(resolveSiteUrl()),
   title: "Lịch Việt — Tra cứu Lịch Vạn Niên Việt Nam",
   description:
     "Website tra cứu Lịch Vạn Niên Việt Nam theo chuẩn múi giờ Asia/Ho_Chi_Minh: lịch âm dương, lịch tháng, lịch năm, đổi ngày và ngày lễ.",

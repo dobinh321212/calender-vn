@@ -666,7 +666,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W10 — Implement converter form và validation
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,C12,U08
 - **Công việc:** Hai chiều, input ngày/tháng/năm, lunar month options, change invalid field, field errors, keyboard, reset.
 - **Đầu ra:** apps/web/src/features/converter/; components/form/
@@ -674,7 +674,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W11 — Implement SCR-05 Converter result page
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W10,W03
 - **Công việc:** Gọi engine cùng contract, render result, copy, link lịch ngày, region announce, methodology note.
 - **Đầu ra:** apps/web/src/app/doi-ngay-am-duong/page.tsx; features/converter/result/
@@ -682,7 +682,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W12 — Implement SCR-06 Holidays page
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W03,C12,U09
 - **Công việc:** Year path, grouped list/filter, category, dates, source note, empty state, navigation.
 - **Đầu ra:** apps/web/src/app/ngay-le/; features/holidays/
@@ -690,7 +690,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W13 — Implement SCR-07 support pages và error states
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W01,W02,U10,C12
 - **Công việc:** Methodology, supported range, source and methodology, 404/out-of-range, retry/feedback nếu có, source version.
 - **Đầu ra:** apps/web/src/app/gioi-thieu/; chinh-sach/; error/not-found; content/
@@ -698,7 +698,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W14 — Implement SEO và URL/caching policy
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W06,W07,W08,W09,W11,W12,W13
 - **Công việc:** Canonical, titles, metadata, crawlable SSR HTML, index selector, redirects, sitemap, staging noindex, version cache invalidation.
 - **Đầu ra:** apps/web/src/lib/seo/; sitemap.ts; robots.ts; render/cache config
@@ -706,7 +706,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### W15 — Implement security, logging và resilience
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W14,S14,F04
 - **Công việc:** Validation abuse/range, content escaping, CSP nếu phù hợp, secrets, request/error codes, no PII, performance and deployment readiness.
 - **Đầu ra:** security headers/config; error logging; monitoring config; docs/operations.md

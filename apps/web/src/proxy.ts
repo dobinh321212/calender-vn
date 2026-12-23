@@ -1,13 +1,42 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { parseIsoDayRouteParam, parseMonthRouteParams, parseYearRouteParam } from "@/lib/date";
+import {
+  applySecurityHeaders,
+  buildSecurityHeaders,
+  validateRequestUrlSafety,
+} from "@/lib/security";
+import { resolveAllowIndexing } from "@/lib/seo";
 
 export const config = {
-  matcher: ["/lich-ngay/:path*", "/lich-thang/:path*", "/lich-nam/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|api/|healthz|robots\\.txt|sitemap.*\\.xml).*)",
+  ],
 };
+
+function nextWithRobotsPolicy(request: NextRequest): NextResponse {
+  const response = NextResponse.next();
+  applySecurityHeaders(response.headers);
+
+  if (!resolveAllowIndexing()) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
+
+  const { searchParams } = request.nextUrl;
+  if (
+    searchParams.has("day") ||
+    searchParams.has("category") ||
+    searchParams.has("includeMonthly")
+  ) {
+    response.headers.set("X-Robots-Tag", "noindex, follow");
+  }
+
+  return response;
+}
 
 function rewriteStatus404(
   request: NextRequest,
-  basePath: "/lich-ngay" | "/lich-thang" | "/lich-nam",
+  basePath: "/lich-ngay" | "/lich-thang" | "/lich-nam" | "/ngay-le",
   kind: "out-of-range" | "invalid-date",
 ): NextResponse {
   const targetUrl = request.nextUrl.clone();
@@ -22,10 +51,26 @@ function rewriteStatus404(
   return NextResponse.rewrite(targetUrl, {
     status: 404,
     headers: {
+      ...buildSecurityHeaders(),
       "X-Robots-Tag": "noindex, nofollow",
       "Cache-Control": "no-store, must-revalidate",
     },
   });
+}
+
+function resolveFallbackBasePath(
+  pathname: string,
+): "/lich-ngay" | "/lich-thang" | "/lich-nam" | "/ngay-le" {
+  if (pathname.startsWith("/lich-thang")) {
+    return "/lich-thang";
+  }
+  if (pathname.startsWith("/lich-nam")) {
+    return "/lich-nam";
+  }
+  if (pathname.startsWith("/ngay-le")) {
+    return "/ngay-le";
+  }
+  return "/lich-ngay";
 }
 
 function safeDecodeSegment(raw: string): string | null {
@@ -37,20 +82,43 @@ function safeDecodeSegment(raw: string): string | null {
 }
 
 /**
- * Intercepts `/lich-ngay/*` and `/lich-thang/*` requests before RSC streaming so
- * malformed, impossible Gregorian, and out-of-range dates/months return a real
- * HTTP `404` alongside full SSR `<body>` HTML for `SCR-07` (`TC-017`, `D-S12-01`),
- * instead of Next.js 16's empty `__next_error__` shell on runtime `notFound()`.
+ * Intercepts public Web routes before RSC streaming:
+ * 1. Attaches multi-layer `X-Robots-Tag` headers (`noindex, nofollow` when non-production
+ *    or `ALLOW_INDEXING !== "true"`, and `noindex, follow` for `?day=`/`?category=`/`?includeMonthly=`
+ *    in production) (`S12` §6.3).
+ * 2. Rewrites malformed, impossible Gregorian, and out-of-range `/lich-ngay/*`,
+ *    `/lich-thang/*`, `/lich-nam/*`, and `/ngay-le/*` routes to `SCR-07` with HTTP `404`
+ *    alongside full SSR `<body>` HTML (`TC-017`, `D-S12-01`).
  */
 export function proxy(request: NextRequest): NextResponse {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
 
-  if (pathname.length > 1 && pathname.endsWith("/")) {
+  if (
+    pathname.startsWith("/api/") ||
+    pathname === "/healthz" ||
+    pathname === "/robots.txt" ||
+    /^\/sitemap.*\.xml$/.test(pathname) ||
+    pathname.startsWith("/_next/")
+  ) {
     return NextResponse.next();
   }
 
-  if (pathname === "/lich-ngay" || pathname === "/lich-thang" || pathname === "/lich-nam") {
-    return NextResponse.next();
+  const urlSafety = validateRequestUrlSafety(`${pathname}${search}`);
+  if (!urlSafety.ok) {
+    return rewriteStatus404(request, resolveFallbackBasePath(pathname), "invalid-date");
+  }
+
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return nextWithRobotsPolicy(request);
+  }
+
+  if (
+    pathname === "/lich-ngay" ||
+    pathname === "/lich-thang" ||
+    pathname === "/lich-nam" ||
+    pathname === "/ngay-le"
+  ) {
+    return nextWithRobotsPolicy(request);
   }
 
   if (pathname.startsWith("/lich-ngay/")) {
@@ -70,7 +138,7 @@ export function proxy(request: NextRequest): NextResponse {
 
     const parsed = parseIsoDayRouteParam(segment);
     if (parsed.ok) {
-      return NextResponse.next();
+      return nextWithRobotsPolicy(request);
     }
 
     const kind = parsed.reason === "out-of-range" ? "out-of-range" : "invalid-date";
@@ -91,7 +159,7 @@ export function proxy(request: NextRequest): NextResponse {
 
       const parsedYear = parseYearRouteParam(yearSegment);
       if (parsedYear.ok) {
-        return NextResponse.next();
+        return nextWithRobotsPolicy(request);
       }
 
       const kind = parsedYear.reason === "out-of-range" ? "out-of-range" : "invalid-date";
@@ -111,7 +179,7 @@ export function proxy(request: NextRequest): NextResponse {
 
     const parsedMonth = parseMonthRouteParams(yearSegment, monthSegment);
     if (parsedMonth.ok) {
-      return NextResponse.next();
+      return nextWithRobotsPolicy(request);
     }
 
     const kind = parsedMonth.reason === "out-of-range" ? "out-of-range" : "invalid-date";
@@ -135,12 +203,36 @@ export function proxy(request: NextRequest): NextResponse {
 
     const parsedYear = parseYearRouteParam(yearSegment);
     if (parsedYear.ok) {
-      return NextResponse.next();
+      return nextWithRobotsPolicy(request);
     }
 
     const kind = parsedYear.reason === "out-of-range" ? "out-of-range" : "invalid-date";
     return rewriteStatus404(request, "/lich-nam", kind);
   }
 
-  return NextResponse.next();
+  if (pathname.startsWith("/ngay-le/")) {
+    if (pathname.startsWith("/ngay-le/trang-thai")) {
+      return rewriteStatus404(request, "/ngay-le", "invalid-date");
+    }
+
+    const yearMatch = /^\/ngay-le\/([^/]+)$/.exec(pathname);
+    if (!yearMatch || !yearMatch[1]) {
+      return rewriteStatus404(request, "/ngay-le", "invalid-date");
+    }
+
+    const yearSegment = safeDecodeSegment(yearMatch[1]);
+    if (yearSegment === null) {
+      return rewriteStatus404(request, "/ngay-le", "invalid-date");
+    }
+
+    const parsedYear = parseYearRouteParam(yearSegment);
+    if (parsedYear.ok) {
+      return nextWithRobotsPolicy(request);
+    }
+
+    const kind = parsedYear.reason === "out-of-range" ? "out-of-range" : "invalid-date";
+    return rewriteStatus404(request, "/ngay-le", kind);
+  }
+
+  return nextWithRobotsPolicy(request);
 }

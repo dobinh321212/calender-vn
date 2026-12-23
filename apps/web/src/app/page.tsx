@@ -7,17 +7,14 @@ import {
   type HomeViewDto,
 } from "@/lib/calendar";
 import { getVietnamToday } from "@/lib/date";
-import { resolveAllowIndexing, resolveSiteUrl, serializeJsonLd } from "@/lib/seo";
+import { isPublicIndexingEnabled, resolveSiteUrl, serializeJsonLd } from "@/lib/seo";
 import { getHomeView } from "@/server/calendar";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = resolveSiteUrl();
-  const allowIndexing = resolveAllowIndexing();
   const homeResult = await getHomeView();
-
-  const robots = allowIndexing ? { index: true, follow: true } : { index: false, follow: false };
 
   if (!homeResult.ok) {
     return {
@@ -29,6 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
       robots: { index: false, follow: false },
     };
   }
+
+  const allowIndexing = isPublicIndexingEnabled(
+    process.env,
+    homeResult.data.data.meta.verifiedSolarRange,
+  );
+  const robots = allowIndexing ? { index: true, follow: true } : { index: false, follow: false };
 
   const { todaySolar, today } = homeResult.data.data;
   const solarDdMmYyyy = formatSolarDateDdMmYyyy(todaySolar);

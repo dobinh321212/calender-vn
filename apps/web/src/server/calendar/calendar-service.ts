@@ -34,7 +34,9 @@ import {
   getVietnamClockSnapshot,
   type ClockAdapter,
 } from "@/lib/date";
+import { computeNotableDayWindow, isNotableDayForSeo } from "@/lib/seo";
 import { createRuleRepository, resolveRuleRepositoryMode } from "@/server/db/rule-repository";
+import { logThrottledEvent } from "@/server/observability";
 
 export const LKG_MAX_AGE_MS = 15 * 60 * 1000;
 export const DEFAULT_SNAPSHOT_PROBE_TTL_MS = 30 * 1000;
@@ -125,11 +127,34 @@ export interface HolidaysYearQuery {
   readonly includeMonthly?: boolean;
 }
 
+export interface HolidaysViewOptions {
+  readonly category?: "all" | HolidayCategory;
+  readonly includeMonthly?: boolean;
+}
+
+export interface HolidayCategoryCountsDto {
+  readonly all: number;
+  readonly "public-holiday": number;
+  readonly commemoration: number;
+  readonly tradition: number;
+}
+
 export interface HolidaysYearDto {
   readonly year: number;
   readonly occurrences: readonly HolidayOccurrence[];
   readonly hasOfficialOverridesForYear: boolean;
   readonly sources: readonly RuleSourceRecord[];
+}
+
+export interface HolidaysViewDto {
+  readonly year: number;
+  readonly items: readonly HolidayOccurrence[];
+  readonly hasOfficialOverrides: boolean;
+  readonly sources: readonly RuleSourceRecord[];
+  readonly counts: HolidayCategoryCountsDto;
+  readonly vnToday: SolarDate;
+  readonly supportedRange: SolarRange;
+  readonly meta: CalendarMetaDto;
 }
 
 export type UpcomingHolidayDto = HolidayOccurrence;
@@ -179,6 +204,7 @@ export interface LunarMonthsDto {
 
 export interface CalendarHealthDto {
   readonly status: "ok" | "degraded" | "unavailable";
+  readonly reason?: "lkg-active";
   readonly checks: {
     readonly engine: "up" | "down";
     readonly repository: "up" | "down";
@@ -186,6 +212,13 @@ export interface CalendarHealthDto {
   readonly repositoryMode: RuleRepositoryMode;
   readonly rulesVersion?: string;
   readonly timestampUtc: string;
+}
+
+export interface SitemapDatasetDto {
+  readonly meta: CalendarMetaDto;
+  readonly vnToday: SolarDate;
+  readonly publishedAt?: string;
+  readonly notableDayPaths: readonly string[];
 }
 
 export interface CalendarService {
@@ -205,6 +238,10 @@ export interface CalendarService {
     solarYear: number,
     query?: HolidaysYearQuery,
   ): Promise<Result<ServiceResponse<HolidaysYearDto>>>;
+  getHolidaysView(
+    solarYear: number,
+    options?: HolidaysViewOptions,
+  ): Promise<Result<ServiceResponse<HolidaysViewDto>>>;
   getUpcomingHolidays(
     fromSolar?: SolarDate,
     options?: UpcomingHolidaysOptions,
@@ -213,10 +250,18 @@ export interface CalendarService {
   convertSolarToLunar(
     solar: SolarDate,
   ): Promise<Result<ServiceResponse<SolarToLunarConversionDto>>>;
+  convertSolarToLunarView(
+    input: SolarDate,
+  ): Promise<Result<ServiceResponse<SolarToLunarConversionDto>>>;
   convertLunarToSolar(
     lunar: LunarDate,
   ): Promise<Result<ServiceResponse<LunarToSolarConversionDto>>>;
+  convertLunarToSolarView(
+    input: LunarDate,
+  ): Promise<Result<ServiceResponse<LunarToSolarConversionDto>>>;
   getLunarMonthOptions(lunarYear: number): Promise<Result<ServiceResponse<LunarMonthsDto>>>;
+  getLunarMonthOptionsView(lunarYear: number): Promise<Result<ServiceResponse<LunarMonthsDto>>>;
+  getSitemapDataset(): Promise<Result<ServiceResponse<SitemapDatasetDto>>>;
   getHealthStatus(): Promise<CalendarHealthDto>;
   invalidateSnapshotCache(): void;
 }
@@ -482,6 +527,19 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
 
       if (isLkgValidAt(attemptMs) && cachedEntry !== null) {
         lastLoadWasDegraded = true;
+        logThrottledEvent(
+          "calendar:lkg_fallback",
+          {
+            level: "warn",
+            event: "calendar.repository.lkg_fallback",
+            errorCode: "DATA_UNAVAILABLE",
+            meta: {
+              rulesVersion: cachedEntry.snapshot.rulesVersion,
+            },
+          },
+          60_000,
+          attemptMs,
+        );
         return {
           ok: true,
           data: {
@@ -494,6 +552,16 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
 
       cachedEntry = null;
       lastLoadWasDegraded = false;
+      logThrottledEvent(
+        "calendar:data_unavailable",
+        {
+          level: "error",
+          event: "calendar.repository.unavailable",
+          errorCode: "DATA_UNAVAILABLE",
+        },
+        60_000,
+        attemptMs,
+      );
       return toDataUnavailableError();
     })();
 
@@ -839,6 +907,76 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       };
     },
 
+    async getHolidaysView(
+      solarYear: number,
+      options: HolidaysViewOptions = {},
+    ): Promise<Result<ServiceResponse<HolidaysViewDto>>> {
+      const ctx = await resolveEngineContext();
+      if (!ctx.ok) {
+        return ctx;
+      }
+
+      const { snapshot, engine, degraded } = ctx.data;
+      const holidaysResult = engine.getHolidays(solarYear);
+      if (!holidaysResult.ok) {
+        return holidaysResult;
+      }
+
+      const overridesResult = hasOfficialOverridesForYear(solarYear, snapshot, engine.config);
+      if (!overridesResult.ok) {
+        return overridesResult;
+      }
+
+      const includeMonthly = options.includeMonthly ?? false;
+      const baseItems = holidaysResult.data.filter(
+        (occ) => includeMonthly || occ.significance !== "monthly-observance",
+      );
+
+      let publicHolidayCount = 0;
+      let commemorationCount = 0;
+      let traditionCount = 0;
+      for (const occ of baseItems) {
+        if (occ.category === "public-holiday") {
+          publicHolidayCount += 1;
+        } else if (occ.category === "commemoration") {
+          commemorationCount += 1;
+        } else if (occ.category === "tradition") {
+          traditionCount += 1;
+        }
+      }
+
+      const categoryFilter = options.category ?? "all";
+      const items =
+        categoryFilter === "all"
+          ? baseItems
+          : baseItems.filter((occ) => occ.category === categoryFilter);
+
+      const meta = buildCalendarMetaDto(snapshot, engine);
+      const vnToday = clock.getTodaySolar();
+
+      return {
+        ok: true,
+        data: {
+          data: {
+            year: solarYear,
+            items: Object.freeze(items),
+            hasOfficialOverrides: overridesResult.data,
+            sources: meta.sources,
+            counts: {
+              all: baseItems.length,
+              "public-holiday": publicHolidayCount,
+              commemoration: commemorationCount,
+              tradition: traditionCount,
+            },
+            vnToday,
+            supportedRange: meta.supportedSolarRange,
+            meta,
+          },
+          meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
     async getUpcomingHolidays(
       fromSolar?: SolarDate,
       options?: UpcomingHolidaysOptions,
@@ -959,6 +1097,12 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       };
     },
 
+    async convertSolarToLunarView(
+      input: SolarDate,
+    ): Promise<Result<ServiceResponse<SolarToLunarConversionDto>>> {
+      return service.convertSolarToLunar(input);
+    },
+
     async convertLunarToSolar(
       lunar: LunarDate,
     ): Promise<Result<ServiceResponse<LunarToSolarConversionDto>>> {
@@ -1000,6 +1144,12 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
       };
     },
 
+    async convertLunarToSolarView(
+      input: LunarDate,
+    ): Promise<Result<ServiceResponse<LunarToSolarConversionDto>>> {
+      return service.convertLunarToSolar(input);
+    },
+
     async getLunarMonthOptions(
       lunarYear: number,
     ): Promise<Result<ServiceResponse<LunarMonthsDto>>> {
@@ -1020,6 +1170,52 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
           data: {
             lunarYear,
             months: monthsResult.data,
+          },
+          meta: buildServiceMeta(snapshot, engine, degraded),
+        },
+      };
+    },
+
+    async getLunarMonthOptionsView(
+      lunarYear: number,
+    ): Promise<Result<ServiceResponse<LunarMonthsDto>>> {
+      return service.getLunarMonthOptions(lunarYear);
+    },
+
+    async getSitemapDataset(): Promise<Result<ServiceResponse<SitemapDatasetDto>>> {
+      const ctx = await resolveEngineContext();
+      if (!ctx.ok) {
+        return ctx;
+      }
+
+      const { snapshot, engine, degraded } = ctx.data;
+      const meta = buildCalendarMetaDto(snapshot, engine);
+      const vnToday = clock.getTodaySolar();
+      const notableYears = computeNotableDayWindow(vnToday.year, meta.verifiedSolarRange);
+      const pathSet = new Set<string>();
+
+      for (const year of notableYears) {
+        const holidaysRes = engine.getHolidays(year);
+        if (!holidaysRes.ok) {
+          continue;
+        }
+        for (const occ of holidaysRes.data) {
+          if (isNotableDayForSeo([occ])) {
+            pathSet.add(buildDayPath(occ.solarDate));
+          }
+        }
+      }
+
+      const notableDayPaths = Object.freeze(Array.from(pathSet).sort());
+
+      return {
+        ok: true,
+        data: {
+          data: {
+            meta,
+            vnToday,
+            ...(snapshot.publishedAt ? { publishedAt: snapshot.publishedAt } : {}),
+            notableDayPaths,
           },
           meta: buildServiceMeta(snapshot, engine, degraded),
         },
@@ -1049,6 +1245,7 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
         if (isLkgValidAt(nowMs) && cachedEntry !== null) {
           return {
             status: "degraded",
+            reason: "lkg-active",
             checks: {
               engine: "up",
               repository: "down",
@@ -1072,6 +1269,7 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
         if (isLkgValidAt(nowMs) && cachedEntry !== null) {
           return {
             status: "degraded",
+            reason: "lkg-active",
             checks: {
               engine: "up",
               repository: "down",
@@ -1136,6 +1334,10 @@ export function getHolidaysByYear(solarYear: number, query?: HolidaysYearQuery) 
   return defaultCalendarService.getHolidaysByYear(solarYear, query);
 }
 
+export function getHolidaysView(solarYear: number, options?: HolidaysViewOptions) {
+  return defaultCalendarService.getHolidaysView(solarYear, options);
+}
+
 export function getUpcomingHolidays(fromSolar?: SolarDate, options?: UpcomingHolidaysOptions) {
   return defaultCalendarService.getUpcomingHolidays(fromSolar, options);
 }
@@ -1148,12 +1350,28 @@ export function convertSolarToLunar(solar: SolarDate) {
   return defaultCalendarService.convertSolarToLunar(solar);
 }
 
+export function convertSolarToLunarView(input: SolarDate) {
+  return defaultCalendarService.convertSolarToLunarView(input);
+}
+
 export function convertLunarToSolar(lunar: LunarDate) {
   return defaultCalendarService.convertLunarToSolar(lunar);
 }
 
+export function convertLunarToSolarView(input: LunarDate) {
+  return defaultCalendarService.convertLunarToSolarView(input);
+}
+
 export function getLunarMonthOptions(lunarYear: number) {
   return defaultCalendarService.getLunarMonthOptions(lunarYear);
+}
+
+export function getLunarMonthOptionsView(lunarYear: number) {
+  return defaultCalendarService.getLunarMonthOptionsView(lunarYear);
+}
+
+export function getSitemapDataset() {
+  return defaultCalendarService.getSitemapDataset();
 }
 
 export function getCalendarHealthStatus() {

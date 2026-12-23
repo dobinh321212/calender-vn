@@ -1,7 +1,14 @@
-import { NextResponse } from "next/server";
+import type { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSafeEdgeTtlUntilVietnamMidnight, getVietnamToday } from "@/lib/date";
 import { getMonthGridBySolar } from "@/server/calendar";
+import {
+  buildApiErrorResponse,
+  buildApiSuccessResponse,
+  createApiRequestId,
+  guardCalendarApiRequest,
+  logAndBuildInternalErrorResponse,
+} from "../_shared";
 
 export const dynamic = "force-dynamic";
 
@@ -19,22 +26,6 @@ const monthQuerySchema = z.object({
       return Number.isSafeInteger(parsed) && parsed >= 1 && parsed <= 12;
     }, "Tháng dương lịch phải nằm trong khoảng 1–12 (cấm month = 13)."),
 });
-
-function createRequestId(): string {
-  try {
-    return `req-${crypto.randomUUID()}`;
-  } catch {
-    return `req-${Date.now().toString(36)}`;
-  }
-}
-
-function buildErrorHeaders(requestId: string): Record<string, string> {
-  return {
-    "Cache-Control": "no-store, must-revalidate",
-    "X-Robots-Tag": "noindex, nofollow",
-    "X-Request-Id": requestId,
-  };
-}
 
 function buildMonthCacheControl(year: number, month: number): string {
   const now = new Date();
@@ -54,7 +45,11 @@ function buildMonthCacheControl(year: number, month: number): string {
 }
 
 export async function GET(request: Request): Promise<NextResponse> {
-  const requestId = createRequestId();
+  const requestId = createApiRequestId();
+  const guardResponse = guardCalendarApiRequest(request, "/api/v1/calendar/month", requestId);
+  if (guardResponse) {
+    return guardResponse;
+  }
 
   try {
     const { searchParams } = new URL(request.url);
@@ -75,20 +70,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       const firstMessage =
         parsedQuery.error.issues[0]?.message ?? "Tham số năm/tháng dương lịch không hợp lệ.";
 
-      return NextResponse.json(
-        {
-          error: {
-            code: "INVALID_DATE",
-            message: firstMessage,
-            fields,
-          },
-          meta: { requestId },
-        },
-        {
-          status: 422,
-          headers: buildErrorHeaders(requestId),
-        },
-      );
+      return buildApiErrorResponse(422, requestId, "INVALID_DATE", firstMessage, fields);
     }
 
     const year = Number(parsedQuery.data.year);
@@ -97,38 +79,18 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (!result.ok) {
       if (result.code === "DATA_UNAVAILABLE") {
-        return NextResponse.json(
-          {
-            error: {
-              code: "DATA_UNAVAILABLE",
-              message: "Dữ liệu quy tắc lịch hiện chưa sẵn sàng. Vui lòng thử lại sau.",
-            },
-            meta: { requestId },
-          },
-          {
-            status: 503,
-            headers: buildErrorHeaders(requestId),
-          },
+        return buildApiErrorResponse(
+          503,
+          requestId,
+          "DATA_UNAVAILABLE",
+          "Dữ liệu quy tắc lịch hiện chưa sẵn sàng. Vui lòng thử lại sau.",
         );
       }
 
       const fieldKey = result.field === "month" ? "month" : "year";
-      return NextResponse.json(
-        {
-          error: {
-            code: result.code,
-            message: result.message,
-            fields: {
-              [fieldKey]: result.message,
-            },
-          },
-          meta: { requestId },
-        },
-        {
-          status: 422,
-          headers: buildErrorHeaders(requestId),
-        },
-      );
+      return buildApiErrorResponse(422, requestId, result.code, result.message, {
+        [fieldKey]: result.message,
+      });
     }
 
     const { data: grid, meta } = result.data;
@@ -153,40 +115,18 @@ export async function GET(request: Request): Promise<NextResponse> {
       rulesVersion: grid.rulesVersion,
     };
 
-    return NextResponse.json(
-      {
-        data: openApiGrid,
-        meta: {
-          rulesVersion: meta.rulesVersion,
-          engineVersion: meta.engineVersion,
-          timezone: meta.timezone,
-          supportedRange: meta.supportedRange,
-          verifiedRange: meta.verifiedRange,
-          requestId,
-        },
-      },
-      {
-        status: 200,
-        headers: {
-          "Cache-Control": buildMonthCacheControl(year, month),
-          "X-Robots-Tag": "noindex, nofollow",
-          "X-Request-Id": requestId,
-        },
-      },
+    return buildApiSuccessResponse(
+      openApiGrid,
+      meta,
+      requestId,
+      buildMonthCacheControl(year, month),
     );
-  } catch {
-    return NextResponse.json(
-      {
-        error: {
-          code: "INTERNAL_ERROR",
-          message: "Chưa thể tải dữ liệu lịch. Vui lòng thử lại.",
-        },
-        meta: { requestId },
-      },
-      {
-        status: 500,
-        headers: buildErrorHeaders(requestId),
-      },
+  } catch (error) {
+    return logAndBuildInternalErrorResponse(
+      "/api/v1/calendar/month",
+      requestId,
+      "Chưa thể tải dữ liệu lịch. Vui lòng thử lại.",
+      error,
     );
   }
 }

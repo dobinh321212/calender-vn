@@ -68,5 +68,11 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [W07 Implement SCR-02 Day detail route (done).md](./W07%20Implement%20SCR-02%20Day%20detail%20route%20(done).md)
   - [W08 Implement SCR-03 Month page (done).md](./W08%20Implement%20SCR-03%20Month%20page%20(done).md)
   - [W09 Implement SCR-04 Year page (done).md](./W09%20Implement%20SCR-04%20Year%20page%20(done).md)
-- `inprogress`: [W10 Implement converter form và validation.md](./W10%20Implement%20converter%20form%20v%C3%A0%20validation.md) (`IN_PROGRESS`)
-- `open`: `W11` – `X11` (31 task còn lại)
+  - [W10 Implement converter form và validation (done).md](./W10%20Implement%20converter%20form%20v%C3%A0%20validation%20(done).md)
+  - [W11 Implement SCR-05 Converter result page (done).md](./W11%20Implement%20SCR-05%20Converter%20result%20page%20(done).md)
+  - [W12 Implement SCR-06 Holidays page (done).md](./W12%20Implement%20SCR-06%20Holidays%20page%20(done).md)
+  - [W13 Implement SCR-07 support pages và error states (done).md](./W13%20Implement%20SCR-07%20support%20pages%20v%C3%A0%20error%20states%20(done).md)
+  - [W14 Implement SEO và URL-caching policy (done).md](./W14%20Implement%20SEO%20v%C3%A0%20URL-caching%20policy%20(done).md)
+  - [W15 Implement security, logging và resilience (done).md](./W15%20Implement%20security%2C%20logging%20v%C3%A0%20resilience%20(done).md)
+- `inprogress`: *(Chưa có task nào — vừa hoàn tất Phase W `W01`–`W15` (`65/91`), chuẩn bị khởi chạy Phase Q từ `Q01`)*
+- `open`: `Q01` – `X11` (26 task còn lại)

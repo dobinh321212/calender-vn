@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** W — Web Implementation (15 task)
 - **Mục tiêu Phase:** Triển khai UI từng màn hình, shared components, SEO và security.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done`
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** W02,C12,U08
 
@@ -16,9 +16,9 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] AC-05 validation.
-- [ ] tháng nhuận không ambiguous.
-- [ ] invalid days reject, result stale cleared/marked.
+- [x] AC-05 validation.
+- [x] tháng nhuận không ambiguous.
+- [x] invalid days reject, result stale cleared/marked.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -30,4 +30,5 @@
 - **Hành động bắt buộc:** Khi bắt đầu task này, nếu chưa có ảnh/mockup hoặc asset đã duyệt từ Chủ dự án, **AI phải dừng lại hỏi Chủ dự án cung cấp/xác nhận** trước khi viết UI code.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Đang thực hiện (`IN_PROGRESS`, `2026-12-22`): Dependencies `W02`, `C12`, `U08` đã `DONE` (`SCR-05` mockups Desktop & Mobile Web đã duyệt tại `U08`/`U13`/`G02`). Giao Developer Agent triển khai `apps/web/src/components/form/` (shared form fields/error/segmented toggle touch `>= 44px`), `apps/web/src/features/converter/` (`ConverterForm` hai chiều Dương ↔ Âm, `LunarMonthOptions` thực tế từ `/api/v1/calendar/lunar-months/[lunarYear]`, selector `Tháng thường` / `Tháng nhuận` không dùng `month = 13`, validate theo số ngày thực tế & từ chối ngày sai ngay dưới trường nhập, xóa kết quả cũ khi sửa input/đổi chiều, chống race condition `AbortController` + `requestId`, nút `Đổi ngày` & `Đặt lại`), và API OpenAPI `/api/v1/calendar/convert/*` + `/lunar-months/[lunarYear]` + tests.*
+- *Bàn giao kiểm định (`IN_REVIEW`, `2026-12-23`): Đã hoàn tất DTO (`LunarMonthOptionDto`, `SolarToLunarResultDto`, `LunarToSolarResultDto`), bổ sung `convertSolarToLunarView`, `convertLunarToSolarView`, `getLunarMonthOptionsView` trong `CalendarService`, 3 OpenAPI Route Handlers (`/api/v1/calendar/convert/solar-to-lunar`, `/api/v1/calendar/convert/lunar-to-solar`, `/api/v1/calendar/lunar-months/[lunarYear]`), shared form components (`apps/web/src/components/form/`), `apps/web/src/features/converter/` (`converter-state.ts`, `ConverterForm.tsx`), styles trong `apps/web/src/styles/globals.css`, và `apps/web/tests/converter-form.test.tsx`.*
+- **Nghiệm thu (`DONE`, `2026-12-23`):** Independent Reviewer Agent (`bbbff2bd`) kiểm tra độc lập và xác nhận **`APPROVED`** (`0` Blocker/Major; `1` Minor cải thiện focus async `422` server error chuyển xử lý kèm tại `W11`): `NODE_ENV=production pnpm check` exit `0` (`310/310` Engine tests, `158/158` Web tests gồm `12/12` `converter-form.test.tsx`, `next build` thành công), `pnpm calendar:validate` pass, `TZ=Asia/Ho_Chi_Minh` pass `158/158` Web tests, `0` `.env*` tracked, và live HTTP check trên `http://127.0.0.1:3000` xác nhận `GET /convert/solar-to-lunar` (`200`/`422`), `GET /convert/lunar-to-solar` (`200`/`422` chặn `month=13`), `GET /lunar-months/2033` (`200`) / `1800` (`422`), `POST` (`405`), kèm `X-Robots-Tag: noindex, nofollow`. Mở khóa `W11`.

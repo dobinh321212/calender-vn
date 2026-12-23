@@ -165,6 +165,26 @@ export interface YearViewDto {
   readonly meta: CalendarMetaDto;
 }
 
+export type HolidayCategoryFilterDto = "all" | HolidayCategoryDto;
+
+export interface HolidayCategoryCountsDto {
+  readonly all: number;
+  readonly "public-holiday": number;
+  readonly commemoration: number;
+  readonly tradition: number;
+}
+
+export interface HolidaysViewDto {
+  readonly year: number;
+  readonly items: readonly HolidayOccurrenceDto[];
+  readonly hasOfficialOverrides: boolean;
+  readonly sources: readonly RuleSourceDto[];
+  readonly counts: HolidayCategoryCountsDto;
+  readonly vnToday: SolarDateDto;
+  readonly supportedRange: SolarRangeDto;
+  readonly meta: CalendarMetaDto;
+}
+
 export type RuleLifecycleStatusDto = "draft" | "published" | "retired";
 
 export type RuleSourceTypeDto =
@@ -275,4 +295,83 @@ export interface CellHolidayMarkerMeta {
   readonly ariaSummary: string;
   readonly hasOfficialDayOff: boolean;
   readonly hasAnnotateSwap: boolean;
+}
+
+export type LunarRangeCoverageDto = "full-in-range" | "partial-in-range" | "out-of-range";
+
+/** Lunar month entry for a given lunar year (`month = 1..12` + `isLeapMonth`). */
+export interface LunarMonthOptionDto {
+  readonly lunarYear: number;
+  readonly month: number; // Integer 1..12 (never 13)
+  readonly isLeapMonth: boolean;
+  readonly daysInMonth: 29 | 30;
+  readonly label: string;
+  readonly solarStart: SolarDateDto;
+  readonly solarEnd: SolarDateDto;
+  readonly rangeCoverage: LunarRangeCoverageDto;
+}
+
+export interface LunarMonthsDto {
+  readonly lunarYear: number;
+  readonly months: readonly LunarMonthOptionDto[];
+}
+
+export interface SolarToLunarResultDto {
+  readonly solar: SolarDateDto;
+  readonly lunar: LunarDateDto;
+  readonly weekday: WeekdayDto;
+  readonly isToday?: boolean;
+  readonly lunarLabelVi: string;
+  readonly canChi: CulturalInfoDto<CanChiDto>;
+  readonly holidays: readonly HolidayOccurrenceDto[];
+  readonly dayDetailPath: string;
+  readonly rulesVersion: string;
+}
+
+export interface LunarToSolarResultDto {
+  readonly lunar: LunarDateDto;
+  readonly solar: SolarDateDto;
+  readonly weekday: WeekdayDto;
+  readonly isToday?: boolean;
+  readonly lunarLabelVi: string;
+  readonly canChi: CulturalInfoDto<CanChiDto>;
+  readonly holidays: readonly HolidayOccurrenceDto[];
+  readonly dayDetailPath: string;
+  readonly rulesVersion: string;
+}
+
+export type ApiErrorCodeDto =
+  | "INVALID_DATE"
+  | "OUT_OF_SUPPORTED_RANGE"
+  | "INVALID_LEAP_MONTH"
+  | "INVALID_LUNAR_DAY"
+  | "DATA_UNAVAILABLE"
+  | "INVALID_QUERY_PARAM"
+  | "NOT_FOUND"
+  | "RATE_LIMITED"
+  | "INTERNAL_ERROR";
+
+export interface ApiResponseMetaDto {
+  readonly rulesVersion: string;
+  readonly engineVersion: string;
+  readonly timezone: "Asia/Ho_Chi_Minh";
+  readonly supportedRange: SolarRangeDto;
+  readonly verifiedRange: SolarRangeDto | null;
+  readonly requestId: string;
+}
+
+export interface ApiErrorResponseDto {
+  readonly error: {
+    readonly code: ApiErrorCodeDto;
+    readonly message: string;
+    readonly fields?: Readonly<Record<string, string>>;
+  };
+  readonly meta: {
+    readonly requestId: string;
+  };
+}
+
+export interface ApiSuccessResponseDto<T> {
+  readonly data: T;
+  readonly meta: ApiResponseMetaDto;
 }
