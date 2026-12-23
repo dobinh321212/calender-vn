@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 
 export const DEFAULT_RATE_LIMIT_WINDOW_MS = 60_000;
 export const DEFAULT_RATE_LIMIT_MAX_REQUESTS = 120;
+export const DEFAULT_LOCAL_RATE_LIMIT_MAX_REQUESTS = 1200;
 export const DEFAULT_RATE_LIMIT_MAX_ENTRIES = 10_000;
 
 export interface RateLimiterOptions {
@@ -208,12 +209,14 @@ function parsePositiveEnvInt(raw: string | undefined, fallback: number): number 
 }
 
 function resolveEnvLimiterConfig() {
+  const defaultMaxRequests =
+    process.env.APP_ENV === "local"
+      ? DEFAULT_LOCAL_RATE_LIMIT_MAX_REQUESTS
+      : DEFAULT_RATE_LIMIT_MAX_REQUESTS;
+
   return {
     enabled: process.env.RATE_LIMIT_ENABLED !== "false",
-    maxRequests: parsePositiveEnvInt(
-      process.env.RATE_LIMIT_MAX_REQUESTS,
-      DEFAULT_RATE_LIMIT_MAX_REQUESTS,
-    ),
+    maxRequests: parsePositiveEnvInt(process.env.RATE_LIMIT_MAX_REQUESTS, defaultMaxRequests),
     windowMs: parsePositiveEnvInt(process.env.RATE_LIMIT_WINDOW_MS, DEFAULT_RATE_LIMIT_WINDOW_MS),
   };
 }

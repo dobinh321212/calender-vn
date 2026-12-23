@@ -720,7 +720,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q01 — QA độc lập Calendar Engine và provenance
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** C12,G01
 - **Công việc:** Review source, license, expected vs actual, edge/timezone/month leap, exhaustive/property where feasible; lập defects.
 - **Đầu ra:** docs/test/reports/engine-qa.md; regression fixtures
@@ -728,7 +728,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q02 — Viết/chạy integration và E2E cho navigation
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W06,W07,W08,W09,W11,W12,W13,G01
 - **Công việc:** Test home/day/month/year, prev/next/invalid URL, adjacent month, deep link, query, back/forward/reload, no JS HTML where relevant.
 - **Đầu ra:** apps/web/tests/e2e/navigation.spec.ts; report navigation
@@ -736,7 +736,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q03 — Viết/chạy E2E đổi ngày và ngày lễ
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** W11,W12,C12,G01
 - **Công việc:** Hai chiều, regular/leap, invalid, bound, submit/copy/link, holiday filters, source missing.
 - **Đầu ra:** apps/web/tests/e2e/converter-holidays.spec.ts; report

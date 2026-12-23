@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtureSetVersion": "q01-regression-2026.1",
+  "generatedAt": "2026-12-23",
+  "targetSolarRange": {
+    "minSolarYear": 1901,
+    "maxSolarYear": 2100
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "utcOffsetMinutes": 420,
+  "independenceGuarantee": "Toàn bộ giá trị expected trong tệp regression Q01 này được tổng hợp và đối chiếu độc lập trực tiếp từ bộ oracle đã kiểm chứng của C03/S01–S05/C07–C09/v2026.2 (ISO 8601 Gregorian, NASA/Fred Espenak UT, HKO 1901–2100, GS. Hoàng Xuân Hãn, PGS.TS. Lê Thành Lân, BLLĐ 2019 45/2019/QH14, Luật 74/2006/QH11, Thông báo 9441/TB-BNV, quy tắc cổ truyền 12 Thần Sát H1). Tuyệt đối không dùng output của packages/calendar-engine làm oracle.",
+  "sources": [
+    {
+      "id": "src-gregorian-iso",
+      "title": "Chuẩn lịch Gregorian & ISO 8601:2019",
+      "publisher": "ISO",
+      "version": "ISO 8601:2019",
+      "license": "Chuẩn mở quốc tế"
+    },
+    {
+      "id": "src-nasa-phases",
+      "title": "Six Millennium Catalog of Phases of the Moon (1801–2200 UT)",
+      "publisher": "NASA / Fred Espenak (AstroPixels)",
+      "version": "phases1801/1901/2001/2101",
+      "license": "Permission freely granted to reproduce data when accompanied by acknowledgment"
+    },
+    {
+      "id": "src-hko-calendar",
+      "title": "Gregorian-Lunar Calendar Conversion Table (1901–2100, UTC+8)",
+      "publisher": "Hong Kong Observatory (HKO / DATA.GOV.HK)",
+      "version": "T1901e.txt – T2100e.txt",
+      "license": "HKSARG Open Data Terms of Use"
+    },
+    {
+      "id": "src-hko-solar-terms",
+      "title": "Hong Kong Observatory (HKO) — 24 Solar Terms (1901–2100)",
+      "publisher": "Hong Kong Observatory / DATA.GOV.HK",
+      "version": "1901-2100",
+      "license": "HKSARG Open Data Terms"
+    },
+    {
+      "id": "src-astronomy-engine",
+      "title": "astronomy-engine v2.1.19 (Don Cross / cosinekitty)",
+      "publisher": "Don Cross (Open Source MIT)",
+      "version": "2.1.19",
+      "license": "MIT License"
+    },
+    {
+      "id": "src-hoang-xuan-han",
+      "title": "Lịch và lịch Việt Nam",
+      "publisher": "GS. Hoàng Xuân Hãn",
+      "version": "1982",
+      "license": "Tham chiếu quy ước lịch pháp"
+    },
+    {
+      "id": "src-le-thanh-lan",
+      "title": "Lịch hai mươi mốt thế kỷ (0001–2100)",
+      "publisher": "PGS.TS. Lê Thành Lân",
+      "version": "0001–2100",
+      "license": "Đối chiếu kiểm chứng các mốc lịch sử Việt Nam"
+    },
+    {
+      "id": "src-vn-laws-tz",
+      "title": "Quyết định 121-CP (1967) & Quyết định 134/2002/QĐ-TTg (2002)",
+      "publisher": "Chính phủ CHXHCN Việt Nam",
+      "version": "121-CP & 134/2002/QĐ-TTg",
+      "license": "Văn bản quy phạm pháp luật công khai"
+    },
+    {
+      "id": "src-vn-labor-code-2019",
+      "title": "Bộ luật Lao động năm 2019 (Điều 112 — Nghỉ lễ, tết)",
+      "publisher": "Quốc hội nước CHXHCN Việt Nam",
+      "version": "45/2019/QH14",
+      "license": "Văn bản quy phạm pháp luật công khai"
+    },
+    {
+      "id": "src-vn-historical-labor-laws",
+      "title": "Luật số 74/2006/QH11 (bổ sung Giỗ Tổ Hùng Vương từ 2007) & BLLĐ 1994/2012",
+      "publisher": "Quốc hội nước CHXHCN Việt Nam",
+      "version": "74/2006/QH11 & 10/2012/QH13",
+      "license": "Văn bản quy phạm pháp luật công khai"
+    },
+    {
+      "id": "src-vn-gov-announcements",
+      "title": "Thông báo Chính phủ / Bộ Nội vụ về lịch nghỉ lễ, Tết hằng năm (bao gồm 9441/TB-BNV năm 2026)",
+      "publisher": "Bộ Nội vụ / Văn phòng Chính phủ (chinhphu.vn)",
+      "version": "9441/TB-BNV",
+      "license": "Thông báo hành chính công khai của cơ quan Nhà nước CHXHCN Việt Nam",
+      "v2026SourceKey": "src-vn-bnv-2026-9441"
+    },
+    {
+      "id": "src-vn-editorial-commemorations",
+      "title": "Danh mục ngày kỷ niệm và ngày truyền thống phổ biến tại Việt Nam (Biên tập Lịch Việt)",
+      "publisher": "Nhóm biên tập dự án Lịch Việt",
+      "version": "2026.2",
+      "license": "Nội dung tự biên tập thuộc dự án Lịch Việt"
+    },
+    {
+      "id": "src-truyen-thong-hoang-dao",
+      "title": "Quy tắc cổ truyền 12 Thần Sát Hoàng đạo / Hắc đạo (H1 Civil-day)",
+      "publisher": "Hệ thống tri thức văn hóa truyền thống",
+      "version": "H1-civil-day-v1",
+      "license": "Tri thức văn hóa truyền thống công cộng"
+    }
+  ],
+  "cases": [
+    {
+      "id": "QA-VNCN-1968-01-29",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "ADR-005"],
+      "input": { "year": 1968, "month": 1, "day": 29 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 1968, "month": 1, "day": 1, "isLeapMonth": false }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan", "src-vn-laws-tz"],
+      "oracleNote": "Tết Mậu Thân 1968 tại miền Bắc / chuẩn QĐ 121-CP (UTC+7): NASA New Moon 1968-01-29 16:29 UT = 23:29 UTC+7 -> Mùng 1 Tết rơi vào 1968-01-29, sớm hơn 1 ngày so với TQ/HKO (1968-01-30 00:29 UTC+8)."
+    },
+    {
+      "id": "QA-VNCN-1968-01-30",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "ADR-005"],
+      "input": { "year": 1968, "month": 1, "day": 30 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 1968, "month": 1, "day": 2, "isLeapMonth": false }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan", "src-vn-laws-tz"],
+      "oracleNote": "Ngày 1968-01-30 là Mùng 1 Tết ở TQ/HKO (UTC+8), nhưng theo chuẩn Việt Nam UTC+7 (hồi tố thống nhất QĐ 121-CP) là Mùng 2 Tết Mậu Thân."
+    },
+    {
+      "id": "QA-VNCN-1985-01-21",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "ADR-005"],
+      "input": { "year": 1985, "month": 1, "day": 21 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 1985, "month": 1, "day": 1, "isLeapMonth": false }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Tết Ất Sửu 1985 ở Việt Nam rơi vào 1985-01-21 (NASA New Moon 1985-01-21 02:28 UT = 09:28 UTC+7), sớm hơn TQ/HKO (1985-02-20) đúng 1 tháng do Đông chí 1984 rơi vào 23:23 UTC+7 ngày 21/12/1984."
+    },
+    {
+      "id": "QA-VNCN-1985-01-21-REV",
+      "group": "lunar-vn-vs-cn",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.1"],
+      "input": { "year": 1985, "month": 1, "day": 1, "isLeapMonth": false },
+      "expected": {
+        "ok": true,
+        "data": { "year": 1985, "month": 1, "day": 21 }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han"
+      ],
+      "oracleNote": "Chiều ngược Âm -> Dương cho Mùng 1 Tết Ất Sửu 1985 tại Việt Nam phải trả 1985-01-21."
+    },
+    {
+      "id": "QA-VNCN-2007-02-17",
+      "group": "lunar-vn-vs-cn",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.1", "ADR-005"],
+      "input": { "year": 2007, "month": 2, "day": 17 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 2007, "month": 1, "day": 1, "isLeapMonth": false }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Tết Đinh Hợi 2007 tại Việt Nam rơi vào 2007-02-17: NASA New Moon 2007-02-17 16:14 UT = 23:14 UTC+7 (lùi 1 ngày so với TQ/HKO 2007-02-18 00:14 UTC+8)."
+    },
+    {
+      "id": "QA-VNCN-2007-02-17-REV",
+      "group": "lunar-vn-vs-cn",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.1"],
+      "input": { "year": 2007, "month": 1, "day": 1, "isLeapMonth": false },
+      "expected": {
+        "ok": true,
+        "data": { "year": 2007, "month": 2, "day": 17 }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Chiều ngược Âm -> Dương cho Mùng 1 Tết Đinh Hợi 2007 tại Việt Nam phải trả 2007-02-17."
+    },
+    {
+      "id": "QA-LEAP-2033-M11-START",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": { "year": 2033, "month": 12, "day": 22 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 2033, "month": 11, "day": 1, "isLeapMonth": true }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Chu kỳ 2033–2034: NASA New Moon 2033-12-21 18:47 UT = 2033-12-22 01:47 UTC+7; tháng đầu tiên không chứa Trung khí sau Đông chí 2033 là tháng 11 nhuận (2033-12-22..2034-01-19)."
+    },
+    {
+      "id": "QA-LEAP-2033-M11-START-REV",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": { "year": 2033, "month": 11, "day": 1, "isLeapMonth": true },
+      "expected": {
+        "ok": true,
+        "data": { "year": 2033, "month": 12, "day": 22 }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Chiều ngược 01/11 nhuận năm 2033 phải trả 2033-12-22 (khác tháng 11 thường 2033-11-22)."
+    },
+    {
+      "id": "QA-LEAP-2033-M11-END",
+      "group": "lunar-leap-months",
+      "operation": "solarToLunar",
+      "requirementIds": ["FR-05", "AC-05.2", "DATA-CORE"],
+      "input": { "year": 2034, "month": 1, "day": 19 },
+      "expected": {
+        "ok": true,
+        "data": { "year": 2033, "month": 11, "day": 29, "isLeapMonth": true }
+      },
+      "sourceIds": [
+        "src-nasa-phases",
+        "src-hko-calendar",
+        "src-hoang-xuan-han",
+        "src-le-thanh-lan"
+      ],
+      "oracleNote": "Ngày cuối tháng 11 nhuận 2033 (tháng thiếu 29 ngày) là 2034-01-19 theo T2034e.txt và NASA Sóc 2034-01-20 17:02 UTC+7."
+    },
+    {
+      "id": "QA-LEAP-2033-M11-DAY30-INV",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2"],
+      "input": { "year": 2033, "month": 11, "day": 30, "isLeapMonth": true },
+      "expected": { "ok": false, "code": "INVALID_LUNAR_DAY" },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-hoang-xuan-han"],
+      "oracleNote": "Tháng 11 nhuận năm 2033 chỉ có 29 ngày; nhập ngày 30 bắt buộc trả INVALID_LUNAR_DAY và không tự động chuẩn hóa."
+    },
+    {
+      "id": "QA-LEAP-REJECT-MONTH13",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "DATA-CORE"],
+      "input": { "year": 2033, "month": 13, "day": 1, "isLeapMonth": false },
+      "expected": { "ok": false, "code": "INVALID_DATE" },
+      "sourceIds": ["src-hoang-xuan-han", "src-le-thanh-lan"],
+      "oracleNote": "Cấm tuyệt đối month = 13 cho tháng nhuận (luôn dùng month 1..12 + isLeapMonth: boolean); input month=13 phải bị từ chối với INVALID_DATE."
+    },
+    {
+      "id": "QA-LEAP-INV-2026-M06",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2"],
+      "input": { "year": 2026, "month": 6, "day": 1, "isLeapMonth": true },
+      "expected": { "ok": false, "code": "INVALID_LEAP_MONTH" },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "Năm Bính Ngọ 2026 có 12 tháng (không nhuận); chọn isLeapMonth: true phải trả INVALID_LEAP_MONTH."
+    },
+    {
+      "id": "QA-LEAP-INV-1984-M10",
+      "group": "lunar-leap-months",
+      "operation": "lunarToSolar",
+      "requirementIds": ["FR-05", "AC-05.2"],
+      "input": { "year": 1984, "month": 10, "day": 1, "isLeapMonth": true },
+      "expected": { "ok": false, "code": "INVALID_LEAP_MONTH" },
+      "sourceIds": ["src-nasa-phases", "src-le-thanh-lan", "src-hoang-xuan-han"],
+      "oracleNote": "Theo chuẩn lịch Việt Nam UTC+7, năm Giáp Tý 1984 không nhuận tháng 10 (khác HKO UTC+8); phải trả INVALID_LEAP_MONTH."
+    },
+    {
+      "id": "QA-SOL-CENTURY-1900",
+      "group": "solar-lunar-boundaries",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-02.3", "AC-05.3"],
+      "input": { "year": 1900, "month": 2, "day": 29 },
+      "expected": { "ok": false, "code": "INVALID_DATE" },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 1900 chia hết 100 nhưng không chia hết 400 -> không nhuận Gregorian; ưu tiên INVALID_DATE trước OUT_OF_SUPPORTED_RANGE."
+    },
+    {
+      "id": "QA-SOL-CENTURY-2000",
+      "group": "solar-lunar-boundaries",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-04.1"],
+      "input": { "year": 2000, "month": 2, "day": 29 },
+      "expected": { "ok": true, "data": { "year": 2000, "month": 2, "day": 29 } },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2000 chia hết 400 -> năm nhuận thế kỷ Gregorian (366 ngày)."
+    },
+    {
+      "id": "QA-SOL-CENTURY-2100",
+      "group": "solar-lunar-boundaries",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.1", "AC-02.3", "AC-04.1"],
+      "input": { "year": 2100, "month": 2, "day": 29 },
+      "expected": { "ok": false, "code": "INVALID_DATE" },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Năm 2100 chia hết 100 nhưng không chia hết 400 -> không nhuận Gregorian (365 ngày)."
+    },
+    {
+      "id": "QA-SOL-NO-NORMALIZE-FEB31",
+      "group": "solar-lunar-boundaries",
+      "operation": "validateSolarDate",
+      "requirementIds": ["AC-02.3", "AC-05.3"],
+      "input": { "year": 2026, "month": 2, "day": 31 },
+      "expected": { "ok": false, "code": "INVALID_DATE" },
+      "sourceIds": ["src-gregorian-iso"],
+      "oracleNote": "Cấm silent normalization ngày 31/02 sang tháng 3."
+    },
+    {
+      "id": "QA-BND-LOW-1901-01-01",
+      "group": "solar-lunar-boundaries",
+      "operation": "solarBoundaryMin",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": { "year": 1901, "month": 1, "day": 1 },
+      "expected": {
+        "ok": true,
+        "lunar": { "year": 1900, "month": 11, "day": 11, "isLeapMonth": false },
+        "prevDateCode": "OUT_OF_SUPPORTED_RANGE",
+        "gridPrevCellDisabled": true
+      },
+      "sourceIds": ["src-gregorian-iso", "src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Biên dưới 1901-01-01 = 11/11/1900 âm (NASA 1900-12-22 07:01 UTC+7, T1901e.txt); bước lùi -1 ngày hoặc ô liền kề 1900-12-31 phải bị chặn OUT_OF_SUPPORTED_RANGE / isBoundaryDisabled=true."
+    },
+    {
+      "id": "QA-BND-LOW-OOR-1900-11-10",
+      "group": "solar-lunar-boundaries",
+      "operation": "lunarToSolar",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": { "year": 1900, "month": 11, "day": 10, "isLeapMonth": false },
+      "expected": { "ok": false, "code": "OUT_OF_SUPPORTED_RANGE" },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "10/11/1900 âm = 1900-12-31 dương (< 1901-01-01) -> trả OUT_OF_SUPPORTED_RANGE."
+    },
+    {
+      "id": "QA-BND-HIGH-2100-12-31",
+      "group": "solar-lunar-boundaries",
+      "operation": "solarBoundaryMax",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": { "year": 2100, "month": 12, "day": 31 },
+      "expected": {
+        "ok": true,
+        "lunar": { "year": 2100, "month": 12, "day": 1, "isLeapMonth": false },
+        "nextDateCode": "OUT_OF_SUPPORTED_RANGE",
+        "gridNextCellDisabled": true
+      },
+      "sourceIds": ["src-gregorian-iso", "src-nasa-phases", "src-hko-calendar", "src-le-thanh-lan"],
+      "oracleNote": "Biên trên 2100-12-31 = 01/12/2100 âm (NASA 2100-12-30 23:58 UT = 2100-12-31 06:58 UTC+7, T2100e.txt); bước tiến +1 ngày hoặc ô 2101-01-01 phải bị chặn OUT_OF_SUPPORTED_RANGE / isBoundaryDisabled=true."
+    },
+    {
+      "id": "QA-BND-HIGH-OOR-2100-12-02",
+      "group": "solar-lunar-boundaries",
+      "operation": "lunarToSolar",
+      "requirementIds": ["AC-02.2", "ADR-006"],
+      "input": { "year": 2100, "month": 12, "day": 2, "isLeapMonth": false },
+      "expected": { "ok": false, "code": "OUT_OF_SUPPORTED_RANGE" },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar"],
+      "oracleNote": "02/12/2100 âm = 2101-01-01 dương (> 2100-12-31) -> trả OUT_OF_SUPPORTED_RANGE."
+    },
+    {
+      "id": "QA-HOL-GIOTO-2006-PRE-LAW",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.3", "ADR-014"],
+      "input": { "year": 2006, "includeMonthlyObservances": false },
+      "expected": {
+        "hasGioToPublicHolidayRule": false,
+        "anyOfficialDayOffOnLunar10M3": false
+      },
+      "sourceIds": ["src-vn-historical-labor-laws", "src-vn-labor-code-2019"],
+      "oracleNote": "Luật 74/2006/QH11 chỉ bổ sung Giỗ Tổ Hùng Vương làm ngày nghỉ lễ hưởng nguyên lương từ năm 2007 (effectiveFromYear=2007); không hồi tố isOfficialDayOff=true cho năm 2006."
+    },
+    {
+      "id": "QA-HOL-GIOTO-2007-LAW",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.1", "AC-06.3", "ADR-014"],
+      "input": { "year": 2007, "includeMonthlyObservances": false },
+      "expected": {
+        "hasGioToPublicHolidayRule": true,
+        "gioToSolarDate": { "year": 2007, "month": 4, "day": 26 },
+        "gioToLunarDate": { "year": 2007, "month": 3, "day": 10, "isLeapMonth": false },
+        "gioToIsOfficialDayOff": true
+      },
+      "sourceIds": ["src-vn-historical-labor-laws", "src-vn-labor-code-2019", "src-hko-calendar"],
+      "oracleNote": "Từ năm 2007 theo Luật 74/2006/QH11 & Điều 112 BLLĐ 2019, 10/3/2007 âm (2007-04-26 theo T2007e.txt & UTC+7) là ngày nghỉ lễ chính thức (isOfficialDayOff=true)."
+    },
+    {
+      "id": "QA-HOL-GIOTO-2026",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.1", "ADR-014"],
+      "input": { "year": 2026, "includeMonthlyObservances": false },
+      "expected": {
+        "hasGioToPublicHolidayRule": true,
+        "gioToSolarDate": { "year": 2026, "month": 4, "day": 26 },
+        "gioToLunarDate": { "year": 2026, "month": 3, "day": 10, "isLeapMonth": false },
+        "gioToIsOfficialDayOff": true
+      },
+      "sourceIds": ["src-vn-labor-code-2019", "src-vn-historical-labor-laws", "src-hko-calendar"],
+      "oracleNote": "Năm 2026 theo Điều 112 BLLĐ 2019: Giỗ Tổ Hùng Vương 10/3/2026 âm rơi vào 2026-04-26 (khớp T2026e.txt & UTC+7) với isOfficialDayOff=true."
+    },
+    {
+      "id": "QA-HOL-TET-2026-9441",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.1", "AC-06.3", "ADR-014"],
+      "input": { "year": 2026, "includeMonthlyObservances": false },
+      "expected": {
+        "tetOfficialDayOffDates": [
+          "2026-02-16",
+          "2026-02-17",
+          "2026-02-18",
+          "2026-02-19",
+          "2026-02-20"
+        ],
+        "announcementRef": "Thông báo 9441/TB-BNV"
+      },
+      "sourceIds": ["src-vn-gov-announcements", "src-vn-labor-code-2019", "src-hko-calendar"],
+      "oracleNote": "Thông báo 9441/TB-BNV (Bộ Nội vụ): lịch nghỉ Tết Nguyên đán Bính Ngọ 2026 gồm 5 ngày liên tục 16/02/2026 (29 tháng Chạp Ất Tỵ) đến 20/02/2026 (Mùng 4 Tết), không trùng lặp rule Mùng 1 Tết."
+    },
+    {
+      "id": "QA-HOL-SWAP-2026-08-22",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.3", "ADR-014"],
+      "input": { "year": 2026, "includeMonthlyObservances": false },
+      "expected": {
+        "swapRuleKey": "vn-2026-swap-22-08",
+        "swapSolarDate": { "year": 2026, "month": 8, "day": 22 },
+        "swapIsOfficialDayOff": false,
+        "announcementRef": "Thông báo 9441/TB-BNV"
+      },
+      "sourceIds": ["src-vn-gov-announcements", "src-vn-labor-code-2019"],
+      "oracleNote": "Theo Thông báo 9441/TB-BNV, thứ Bảy 22/08/2026 là ngày làm việc bù cho thứ Hai 31/08/2026 (annotate-swap), bắt buộc isOfficialDayOff=false."
+    },
+    {
+      "id": "QA-HOL-NO-OVR-2030",
+      "group": "holidays-v2026-2",
+      "operation": "holidayAudit",
+      "requirementIds": ["FR-06", "AC-06.3", "ADR-014"],
+      "input": { "year": 2030, "includeMonthlyObservances": false },
+      "expected": {
+        "hasOfficialOverridesForYear": false,
+        "officialAnnouncementCount": 0
+      },
+      "sourceIds": ["src-vn-labor-code-2019", "src-vn-gov-announcements"],
+      "oracleNote": "Năm 2030 chưa có thông báo nghỉ bù hằng năm -> không được tự suy đoán lịch nghỉ bù/hoán đổi (hasOfficialOverridesForYear=false, 0 dateBasis='official-announcement')."
+    },
+    {
+      "id": "QA-HOL-FILTER-DRAFT-RETIRED",
+      "group": "holidays-v2026-2",
+      "operation": "draftRetiredFilter",
+      "requirementIds": ["FR-06", "AC-06.3", "DATA-REF"],
+      "input": { "year": 2026 },
+      "expected": {
+        "leakedDraftOrRetiredCount": 0
+      },
+      "sourceIds": ["src-vn-editorial-commemorations", "src-vn-gov-announcements"],
+      "oracleNote": "Bản ghi rule/override có status='draft'|'retired' hoặc tham chiếu source chưa published tuyệt đối không được lọt vào runtime public."
+    },
+    {
+      "id": "QA-FR07-V2026-1-UNAVAILABLE",
+      "group": "fr07-provenance",
+      "operation": "dayInfoV2026_1",
+      "requirementIds": ["FR-07", "AC-07.2", "ADR-016"],
+      "input": { "year": 2026, "month": 2, "day": 17 },
+      "expected": {
+        "ok": true,
+        "coreLunar": { "year": 2026, "month": 1, "day": 1, "isLeapMonth": false },
+        "weekday": 2,
+        "culturalStatus": {
+          "canChi": "unavailable",
+          "solarTerm": "unavailable",
+          "auspiciousHours": "unavailable"
+        }
+      },
+      "sourceIds": ["src-nasa-phases", "src-hko-calendar", "src-vn-gov-announcements"],
+      "oracleNote": "Phiên bản v2026.1 giữ FR-07 tắt/unavailable nhưng DATA-CORE (Mùng 1 Tết Bính Ngọ 2026-02-17 = Thứ Ba) vẫn trả ok:true đầy đủ."
+    },
+    {
+      "id": "QA-FR07-V2026-2-TET-2026",
+      "group": "fr07-provenance",
+      "operation": "dayInfoV2026_2",
+      "requirementIds": ["FR-07", "AC-07.1", "AC-07.3", "ADR-008"],
+      "input": { "year": 2026, "month": 2, "day": 17 },
+      "expected": {
+        "ok": true,
+        "coreLunar": { "year": 2026, "month": 1, "day": 1, "isLeapMonth": false },
+        "canChi": {
+          "year": "Bính Ngọ",
+          "month": "Canh Dần",
+          "day": "Nhâm Tuất",
+          "conventionId": "vn-canchi-tet-lunar-v1"
+        },
+        "solarTerm": {
+          "name": "Lập xuân",
+          "isTransitionDay": false,
+          "startedOn": { "year": 2026, "month": 2, "day": 4 }
+        },
+        "auspiciousHoursSegmentCount": 13,
+        "goodHourBranches": ["Dần", "Thìn", "Tỵ", "Thân", "Dậu", "Hợi"],
+        "disclaimer": "Thông tin ngày tốt, giờ tốt dựa trên quan niệm văn hóa dân gian, chỉ mang tính tham khảo."
+      },
+      "sourceIds": [
+        "src-le-thanh-lan",
+        "src-hoang-xuan-han",
+        "src-hko-solar-terms",
+        "src-astronomy-engine",
+        "src-truyen-thong-hoang-dao",
+        "src-vn-laws-tz"
+      ],
+      "oracleNote": "v2026.2 (2026-02-17 = Mùng 1 Tết Bính Ngọ): Can Chi Hệ A Bính Ngọ / Canh Dần / Nhâm Tuất (C07), Tiết Lập xuân khởi 2026-02-04 (T2026e.txt & C08), 13 đoạn giờ Hoàng đạo H1 ngày Tuất (Dần, Thìn, Tỵ, Thân, Dậu, Hợi) kèm disclaimer và sourceIds published."
+    },
+    {
+      "id": "QA-FR07-V2026-2-XUAN-PHAN-2026",
+      "group": "fr07-provenance",
+      "operation": "dayInfoV2026_2",
+      "requirementIds": ["FR-07", "AC-07.1", "ADR-008"],
+      "input": { "year": 2026, "month": 3, "day": 20 },
+      "expected": {
+        "ok": true,
+        "coreLunar": { "year": 2026, "month": 2, "day": 2, "isLeapMonth": false },
+        "canChi": {
+          "year": "Bính Ngọ",
+          "month": "Tân Mão",
+          "day": "Quý Tỵ",
+          "conventionId": "vn-canchi-tet-lunar-v1"
+        },
+        "solarTerm": {
+          "name": "Xuân phân",
+          "isTransitionDay": true,
+          "transitionAt": "2026-03-20T21:45:36+07:00",
+          "previousTermName": "Kinh trập",
+          "startedOn": { "year": 2026, "month": 3, "day": 20 }
+        },
+        "auspiciousHoursSegmentCount": 13,
+        "goodHourBranches": ["Sửu", "Thìn", "Ngọ", "Mùi", "Tuất", "Hợi"],
+        "disclaimer": "Thông tin ngày tốt, giờ tốt dựa trên quan niệm văn hóa dân gian, chỉ mang tính tham khảo."
+      },
+      "sourceIds": [
+        "src-astronomy-engine",
+        "src-hko-solar-terms",
+        "src-le-thanh-lan",
+        "src-truyen-thong-hoang-dao",
+        "src-vn-laws-tz"
+      ],
+      "oracleNote": "2026-03-20 (ngày chuyển tiết Xuân phân 21:45:36+07:00 theo T2026e.txt & C08; trước giờ chuyển là Kinh trập; ngày Quý Tỵ có giờ tốt Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi theo bảng 12 Thần Sát S04 §4.2)."
+    },
+    {
+      "id": "QA-FR07-V2026-2-JDN-2000",
+      "group": "fr07-provenance",
+      "operation": "dayInfoV2026_2",
+      "requirementIds": ["FR-07", "AC-07.1", "ADR-008"],
+      "input": { "year": 2000, "month": 1, "day": 1 },
+      "expected": {
+        "ok": true,
+        "coreLunar": { "year": 1999, "month": 11, "day": 25, "isLeapMonth": false },
+        "canChi": {
+          "year": "Kỷ Mão",
+          "month": "Bính Tý",
+          "day": "Mậu Ngọ",
+          "conventionId": "vn-canchi-tet-lunar-v1"
+        },
+        "solarTerm": {
+          "name": "Đông chí",
+          "isTransitionDay": false,
+          "startedOn": { "year": 1999, "month": 12, "day": 22 }
+        },
+        "auspiciousHoursSegmentCount": 13,
+        "goodHourBranches": ["Tý", "Sửu", "Mão", "Ngọ", "Thân", "Dậu"],
+        "disclaimer": "Thông tin ngày tốt, giờ tốt dựa trên quan niệm văn hóa dân gian, chỉ mang tính tham khảo."
+      },
+      "sourceIds": [
+        "src-le-thanh-lan",
+        "src-hko-calendar",
+        "src-hko-solar-terms",
+        "src-astronomy-engine",
+        "src-truyen-thong-hoang-dao"
+      ],
+      "oracleNote": "Mốc chuẩn thiên văn JDN 2451545 (2000-01-01 = 25/11/1999 âm, Đông chí 1999-12-22 theo T1999e.txt): Kỷ Mão / Bính Tý / Mậu Ngọ; ngày Ngọ giờ tốt Tý, Sửu, Mão, Ngọ, Thân, Dậu."
+    }
+  ]
+}

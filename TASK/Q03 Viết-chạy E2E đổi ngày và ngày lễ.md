@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** Q — Quality Assurance & UAT Preparation (9 task)
 - **Mục tiêu Phase:** Kiểm thử chức năng, dữ liệu, giao diện, accessibility, SEO, bảo mật và regression.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** W11,W12,C12,G01
 
@@ -26,4 +26,4 @@
 - **Ràng buộc Giai đoạn Dev/QA:** Chỉ thực hiện khi `G02` (Design Gate) đã `done`; chạy kiểm tra thật (`typecheck`, `lint`, `test`, `build`) và đính kèm bằng chứng trước khi chuyển `done`.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-23`): Dependencies `W11`, `W12`, `C12`, `Q01`, `G01` đã `DONE`. Giao Developer Agent viết & chạy `apps/web/tests/e2e/converter-holidays.spec.ts` bao phủ `TC-008`–`TC-012` trên Playwright Docker-first (`5` viewports) đối chiếu expected từ fixtures độc lập và xuất báo cáo `docs/test/reports/converter-holidays-e2e.md`.*

@@ -74,5 +74,7 @@ Thư mục này chứa file riêng cho từng task trong [docs/PLAN TASK.md](../
   - [W13 Implement SCR-07 support pages và error states (done).md](./W13%20Implement%20SCR-07%20support%20pages%20v%C3%A0%20error%20states%20(done).md)
   - [W14 Implement SEO và URL-caching policy (done).md](./W14%20Implement%20SEO%20v%C3%A0%20URL-caching%20policy%20(done).md)
   - [W15 Implement security, logging và resilience (done).md](./W15%20Implement%20security%2C%20logging%20v%C3%A0%20resilience%20(done).md)
-- `inprogress`: *(Chưa có task nào — vừa hoàn tất Phase W `W01`–`W15` (`65/91`), chuẩn bị khởi chạy Phase Q từ `Q01`)*
-- `open`: `Q01` – `X11` (26 task còn lại)
+  - [Q01 QA độc lập Calendar Engine và provenance (done).md](./Q01%20QA%20%C4%91%E1%BB%99c%20l%E1%BA%ADp%20Calendar%20Engine%20v%C3%A0%20provenance%20(done).md)
+  - [Q02 Viết-chạy integration và E2E cho navigation (done).md](./Q02%20Vi%E1%BA%BFt-ch%E1%BA%A1y%20integration%20v%C3%A0%20E2E%20cho%20navigation%20(done).md)
+- `inprogress`: [Q03 Viết-chạy E2E đổi ngày và ngày lễ.md](./Q03%20Vi%E1%BA%BFt-ch%E1%BA%A1y%20E2E%20%C4%91%E1%BB%95i%20ng%C3%A0y%20v%C3%A0%20ng%C3%A0y%20l%E1%BB%85.md) (`IN_PROGRESS`)
+- `open`: `Q04` – `X11` (23 task còn lại)
