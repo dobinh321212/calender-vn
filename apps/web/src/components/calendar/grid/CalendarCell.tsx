@@ -117,7 +117,8 @@ export function CalendarCell({
 
   const content = (
     <>
-      <span className="lv-cell__top">
+      <span className="lv-sr-only">{ariaLabel}</span>
+      <span className="lv-cell__top" aria-hidden="true">
         <span className={solarClasses}>{cell.solar.day}</span>
         {isToday && !isDisabled ? (
           <span className="lv-cell__today-tag">
@@ -127,7 +128,7 @@ export function CalendarCell({
         ) : null}
       </span>
 
-      <span className="lv-cell__bottom">
+      <span className="lv-cell__bottom" aria-hidden="true">
         {cell.lunar !== null ? (
           <span className="lv-cell__lunar-wrap">
             <span className="lv-cell__lunar lv-tabular">{lunarLabel}</span>
@@ -216,7 +217,6 @@ export function CalendarCell({
         href={href}
         tabIndex={tabIndex}
         className={cellClasses}
-        aria-label={ariaLabel}
         aria-current={isToday ? "date" : undefined}
         title={markerMeta ? markerMeta.ariaSummary : undefined}
         data-lv-cell-state={visualState}
@@ -235,7 +235,6 @@ export function CalendarCell({
       type="button"
       tabIndex={tabIndex}
       className={cellClasses}
-      aria-label={ariaLabel}
       aria-current={isToday ? "date" : undefined}
       aria-pressed={isSelected ? "true" : "false"}
       title={markerMeta ? markerMeta.ariaSummary : undefined}

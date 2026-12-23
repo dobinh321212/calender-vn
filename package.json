@@ -29,6 +29,7 @@
     "calendar:rollback": "pnpm --filter @lich-viet/web calendar:rollback"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.25.0",
     "@playwright/test": "^1.52.0",
     "@types/node": "^22.15.0",

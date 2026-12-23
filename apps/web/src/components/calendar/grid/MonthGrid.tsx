@@ -140,7 +140,7 @@ export function MonthGrid({
           ))}
         </div>
 
-        <div className="lv-grid__weeks">
+        <div role="rowgroup" className="lv-grid__weeks">
           {grid.weeks.map((week, weekIndex) => (
             <div key={weekIndex} role="row" className="lv-grid__week">
               {week.map((cell, dayOffset) => {

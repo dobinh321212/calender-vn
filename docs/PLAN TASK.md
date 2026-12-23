@@ -736,7 +736,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q03 — Viết/chạy E2E đổi ngày và ngày lễ
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W11,W12,C12,G01
 - **Công việc:** Hai chiều, regular/leap, invalid, bound, submit/copy/link, holiday filters, source missing.
 - **Đầu ra:** apps/web/tests/e2e/converter-holidays.spec.ts; report
@@ -744,7 +744,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q04 — Kiểm thử timezone và cache rollover
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W02,W14,G01
 - **Công việc:** Simulate before/after 00:00 VN, browser/server tz khác, warm/cold cache, fixed dates, rule-version deployment.
 - **Đầu ra:** apps/web/tests/e2e/clock-cache.spec.ts; report
@@ -752,7 +752,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q05 — Visual QA mọi màn hình responsive
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** Q02,Q03,U13
 - **Công việc:** Browser screenshots desktop/tablet/mobile; compare approved mockups; inspect 360,390,768,1024,1440, long text, zoom, leap/empty/error.
 - **Đầu ra:** docs/test/screenshots/; docs/test/reports/visual-qa.md
@@ -760,7 +760,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q06 — Accessibility QA
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** Q05
 - **Công việc:** Scan + manual keyboard, focus, screen-reader labels, contrast, touch target, semantic, reduced motion, 200% zoom.
 - **Đầu ra:** docs/test/reports/a11y.md; automated findings

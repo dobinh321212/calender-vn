@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** Q — Quality Assurance & UAT Preparation (9 task)
 - **Mục tiêu Phase:** Kiểm thử chức năng, dữ liệu, giao diện, accessibility, SEO, bảo mật và regression.
-- **Status:** `inprogress` (`IN_PROGRESS`)
+- **Status:** `done` (`DONE`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** W11,W12,C12,G01
 
@@ -16,9 +16,9 @@
   - [docs/00-product-brief.md](../docs/00-product-brief.md) (Phạm vi MVP đã chốt)
 
 ## 3. Acceptance Criteria (Tiêu chí nghiệm thu)
-- [ ] TC-008–012 pass.
-- [ ] expected từ fixtures.
-- [ ] không tự điều chỉnh expected khi fail.
+- [x] TC-008–012 pass.
+- [x] expected từ fixtures.
+- [x] không tự điều chỉnh expected khi fail.
 
 ## 4. Ràng buộc & Quy trình thực hiện
 - **Trước khi làm (DoR):** Kiểm tra các task phụ thuộc đã `done`; lập kế hoạch thực hiện chi tiết và **dừng chờ Chủ dự án duyệt plan**.
@@ -27,3 +27,4 @@
 
 ## 6. Nhật ký & Kết quả nghiệm thu
 - *Đang thực hiện (`IN_PROGRESS`, `2026-12-23`): Dependencies `W11`, `W12`, `C12`, `Q01`, `G01` đã `DONE`. Giao Developer Agent viết & chạy `apps/web/tests/e2e/converter-holidays.spec.ts` bao phủ `TC-008`–`TC-012` trên Playwright Docker-first (`5` viewports) đối chiếu expected từ fixtures độc lập và xuất báo cáo `docs/test/reports/converter-holidays-e2e.md`.*
+- *Nghiệm thu độc lập (`DONE`, `2026-12-23`):* **Reviewer Agent (`4b3bbeb7`) kiểm định độc lập Vòng 1/3 `APPROVED`** (`3/3` AC pass, `0` Blocker/Major/Minor; `25/25` tests `converter-holidays.spec.ts` pass trên 5 viewports, nạp `27` fixture case IDs trực tiếp từ `6` tệp fixture độc lập, `8/8` SHA-256 `manifest.json` nguyên vẹn, `pnpm check` & `calendar:validate` exit `0`, `15/15` links hợp lệ). Coordinator chuyển `Q03` sang `DONE`, mở khóa `Q04`.

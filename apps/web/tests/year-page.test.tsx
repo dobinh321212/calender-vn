@@ -601,21 +601,21 @@ describe("OpenAPI REST Route Handler (/api/v1/calendar/years/[year])", () => {
   });
 });
 
-describe("W09 SCR-04 Responsive CSS Contract (360–1440px)", () => {
-  it("defines 1-col mobile, 2-col (>=640px), 3-col (>=900px), 4x3 desktop (>=1120px) grid and hidden AST-MOTIF-01 under 768px", () => {
+describe("W09/Q05 SCR-04 Responsive CSS Contract (360–1440px per responsive-a11y.md §3.2)", () => {
+  it("defines 1-col (<385px / 360px), 2-col (>=385px / 390px), 3-col (>=768px), 4x3 desktop (>=1024px) grid and hidden AST-MOTIF-01 under 768px", () => {
     const globalsCss = fs.readFileSync(path.join(WEB_ROOT, "src/styles/globals.css"), "utf8");
 
     expect(globalsCss).toMatch(
       /\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*min-width:\s*0;/s,
     );
     expect(globalsCss).toMatch(
-      /@media\s*\(min-width:\s*640px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s,
+      /@media\s*\(min-width:\s*385px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s,
     );
     expect(globalsCss).toMatch(
-      /@media\s*\(min-width:\s*900px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s,
+      /@media\s*\(min-width:\s*768px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s,
     );
     expect(globalsCss).toMatch(
-      /@media\s*\(min-width:\s*1120px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/s,
+      /@media\s*\(min-width:\s*1024px\)\s*\{\s*\.lv-year-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/s,
     );
     expect(globalsCss).toContain(".lv-year-overview__motif");
     expect(globalsCss).toContain(".lv-year-highlights");

@@ -626,7 +626,13 @@ body {
   border: 1px solid var(--lv-color-border-subtle);
   border-radius: var(--lv-radius-md);
   box-shadow: var(--lv-shadow-card);
-  padding: var(--lv-space-2) var(--lv-space-3);
+  padding: var(--lv-space-2);
+}
+
+@media (min-width: 640px) {
+  .lv-date-nav {
+    padding: var(--lv-space-2) var(--lv-space-3);
+  }
 }
 
 .lv-date-nav--compact {
@@ -644,18 +650,26 @@ body {
 @media (min-width: 640px) {
   .lv-date-nav__bar {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--lv-space-3);
+    gap: var(--lv-space-2) var(--lv-space-3);
   }
 }
 
 .lv-date-nav__primary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--lv-space-2);
+  gap: 6px;
   min-width: 0;
   flex: 1 1 auto;
+}
+
+@media (min-width: 640px) {
+  .lv-date-nav__primary {
+    gap: var(--lv-space-2);
+  }
 }
 
 .lv-date-nav__btn {
@@ -706,7 +720,7 @@ body {
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .lv-date-nav__btn-text {
     display: inline;
   }
@@ -716,23 +730,31 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--lv-space-2);
-  flex: 1 1 auto;
+  gap: 6px;
+  flex: 1 1 8.5rem;
   min-width: 0;
   min-height: var(--lv-touch-min);
-  padding: 0 var(--lv-space-3);
+  padding: 0 var(--lv-space-2);
   border-radius: var(--lv-radius-sm);
   border: 1px solid var(--lv-color-border-control);
   background-color: var(--lv-color-surface-muted);
   color: var(--lv-color-text-primary);
   font-family: inherit;
-  font-size: var(--lv-type-body);
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
   transition:
     background-color var(--lv-transition-fast),
     border-color var(--lv-transition-fast),
     color var(--lv-transition-fast);
+}
+
+@media (min-width: 640px) {
+  .lv-date-nav__trigger {
+    gap: var(--lv-space-2);
+    padding: 0 var(--lv-space-3);
+    font-size: var(--lv-type-body);
+  }
 }
 
 .lv-date-nav__trigger:hover {
@@ -1976,10 +1998,17 @@ body {
   border: 1px solid var(--lv-color-border-subtle);
   border-radius: var(--lv-radius-lg);
   box-shadow: var(--lv-shadow-card);
-  padding: var(--lv-space-3);
+  padding: var(--lv-space-3) 4px;
   display: flex;
   flex-direction: column;
   gap: var(--lv-space-3);
+}
+
+@media (min-width: 385px) {
+  .lv-month-grid,
+  .lv-compact-grid {
+    padding: var(--lv-space-3);
+  }
 }
 
 @media (min-width: 768px) {
@@ -2623,6 +2652,22 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--lv-space-1);
+}
+
+@media (min-width: 385px) and (max-width: 767px) {
+  .lv-mini-month {
+    padding: 6px 4px 10px;
+  }
+
+  .lv-mini-month__weekdays,
+  .lv-mini-month__days {
+    gap: 1px;
+  }
+
+  .lv-mini-month__link {
+    padding: 4px;
+    font-size: 0.9375rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -3367,16 +3412,8 @@ body {
 }
 
 .lv-detail-panel__motif {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .lv-detail-panel__motif {
-    display: block;
-    top: 10px;
-    right: 10px;
-    opacity: 0.14;
-  }
+  top: 10px;
+  right: 10px;
 }
 
 .lv-detail-panel__header {
@@ -3929,11 +3966,11 @@ body {
   color: var(--lv-color-text-accent);
 }
 
-/* 12-Month Responsive Grid:
- * - Mobile (< 640px, includes 360px & 390px): 1 column for clear readability & 0 overflow
- * - Tablet (>= 640px): 2 columns
- * - Small Desktop (>= 900px): 3 columns
- * - Desktop (>= 1120px): 4 columns x 3 rows
+/* 12-Month Responsive Grid (per responsive-a11y.md §3.2 & AST-U07-02):
+ * - Narrow Mobile (< 385px, 360px): 1 column x 12 cards (keeps font >= 12px & 0 overflow)
+ * - Standard Mobile (>= 385px, 390px): 2 columns x 6 rows
+ * - Tablet (>= 768px): 3 columns x 4 rows
+ * - Desktop (>= 1024px & 1440px): 4 columns x 3 rows
  */
 .lv-year-grid {
   display: grid;
@@ -3943,22 +3980,29 @@ body {
   min-width: 0;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 385px) {
   .lv-year-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--lv-space-4);
+    gap: var(--lv-space-2);
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .lv-year-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--lv-space-3);
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1024px) {
   .lv-year-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--lv-space-3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .lv-year-grid {
     gap: var(--lv-space-5);
   }
 }
@@ -4399,7 +4443,7 @@ body {
 
 @media (min-width: 640px) {
   .lv-converter__fields {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr) minmax(0, 0.95fr);
     gap: var(--lv-space-4);
   }
 }
@@ -5321,7 +5365,7 @@ body {
 
 @media (max-width: 639px) {
   .lv-holidays-item-card {
-    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       "date body"
       "date aside";
@@ -5332,26 +5376,27 @@ body {
 .lv-holidays-item-card__date {
   grid-area: date;
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  min-width: 68px;
+  min-width: 86px;
   padding: 6px 8px;
   border-radius: var(--lv-radius-sm);
   border: 1px solid var(--lv-color-border-subtle);
   background-color: var(--lv-color-surface-muted);
   color: var(--lv-color-text-primary);
-  font-size: var(--lv-type-label);
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.25;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
   .lv-holidays-item-card__date {
-    flex-direction: row;
     min-width: 112px;
     padding: 8px 12px;
+    font-size: var(--lv-type-label);
   }
 }
 

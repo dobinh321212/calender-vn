@@ -243,7 +243,7 @@ export function DateNavigator(props: DateNavigatorProps) {
             aria-haspopup="dialog"
             aria-expanded={isPickerOpen}
             aria-controls={dialogId}
-            aria-label={`Mở bảng chọn ${mode === "day" ? "ngày" : mode === "month" ? "tháng" : "năm"} (${state.currentLabel})`}
+            aria-label={`${triggerText} — Mở bảng chọn ${mode === "day" ? "ngày" : mode === "month" ? "tháng" : "năm"}`}
             onClick={() => (isPickerOpen ? closePicker(true) : openPicker())}
           >
             <Calendar

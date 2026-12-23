@@ -1,6 +1,7 @@
 import type { NextResponse } from "next/server";
 import { z } from "zod";
-import { getSafeEdgeTtlUntilVietnamMidnight, getVietnamToday } from "@/lib/date";
+import { getVietnamToday } from "@/lib/date";
+import { buildDateDependentCacheControl } from "@/lib/seo";
 import { getMonthGridBySolar } from "@/server/calendar";
 import {
   buildApiErrorResponse,
@@ -32,16 +33,7 @@ function buildMonthCacheControl(year: number, month: number): string {
   const vnToday = getVietnamToday(now);
   const isPastMonth = year < vnToday.year || (year === vnToday.year && month < vnToday.month);
 
-  if (isPastMonth) {
-    return "public, max-age=300, s-maxage=3600, stale-while-revalidate=60";
-  }
-
-  const safeEdgeTtl = getSafeEdgeTtlUntilVietnamMidnight(now, 3600);
-  if (safeEdgeTtl <= 0) {
-    return "no-store, must-revalidate";
-  }
-
-  return `public, max-age=60, s-maxage=${safeEdgeTtl}, must-revalidate`;
+  return buildDateDependentCacheControl(isPastMonth, now, 3600);
 }
 
 export async function GET(request: Request): Promise<NextResponse> {

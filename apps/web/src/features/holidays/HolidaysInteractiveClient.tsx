@@ -527,6 +527,12 @@ export function HolidaysInteractiveClient({
           </div>
         ) : null}
 
+        <p className="lv-sr-only" aria-live="polite" aria-atomic="true">
+          {isLoading
+            ? `Đang tải danh sách ngày lễ năm ${year}...`
+            : `Đang hiển thị ${visibleItems.length} sự kiện năm ${year}${includeMonthly ? " (bao gồm Mùng 1 và Rằm âm lịch)" : ""}.`}
+        </p>
+
         <div
           className="lv-holidays-results"
           aria-busy={isLoading ? "true" : undefined}

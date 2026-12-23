@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 - **Phase:** Q — Quality Assurance & UAT Preparation (9 task)
 - **Mục tiêu Phase:** Kiểm thử chức năng, dữ liệu, giao diện, accessibility, SEO, bảo mật và regression.
-- **Status:** `open`
+- **Status:** `inprogress` (`IN_PROGRESS`)
 - **Priority:** `P0` | **Size:** `M`
 - **Depends on:** Q05
 
@@ -25,4 +25,4 @@
 - **Ràng buộc Giai đoạn Dev/QA:** Chỉ thực hiện khi `G02` (Design Gate) đã `done`; chạy kiểm tra thật (`typecheck`, `lint`, `test`, `build`) và đính kèm bằng chứng trước khi chuyển `done`.
 
 ## 6. Nhật ký & Kết quả nghiệm thu
-- *Chưa thực hiện (`open`).*
+- *Đang thực hiện (`IN_PROGRESS`, `2026-12-23`): Dependencies `Q05` đã `DONE`. Giao Developer Agent triển khai `apps/web/tests/e2e/a11y.spec.ts` (WCAG 2.2 AA automated scan + keyboard-only walkthrough, focus visible/trap/restore, roving tabindex `SCR-03`, 12 tab stops `SCR-04`, converter `422` auto-focus `SCR-05`, WCAG contrast `>= 4.5:1` / `>= 3.0:1`, use of color, touch target `>= 44×44px`, `prefers-reduced-motion: reduce`, `200%` zoom, heading hierarchy, `aria-live`) bao phủ `TC-014`/`TC-015`/`TC-016`/`TC-022`, sửa mọi lỗi A11y nghiêm trọng nếu có và xuất báo cáo `docs/test/reports/a11y.md`.*

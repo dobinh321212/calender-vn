@@ -78,6 +78,12 @@ export function SelectedDayDetailPanel({
         {dayInfo.isToday ? <span className="lv-day-hero__today-badge">Hôm nay</span> : null}
       </header>
 
+      <p className="lv-sr-only" aria-live="polite" aria-atomic="true">
+        {isLoading
+          ? `Đang tải thông tin chi tiết ngày ${solarDdMmYyyy}...`
+          : `Chi tiết ${weekdayLabel}, ${solarDdMmYyyy}, Âm lịch ${lunarSubtitle}.`}
+      </p>
+
       <div className="lv-detail-panel__solar">
         <span
           className={`lv-detail-panel__day lv-tabular${
@@ -140,7 +146,7 @@ export function SelectedDayDetailPanel({
 
       <section className="lv-detail-panel__culture" aria-label="Thông tin văn hóa tham khảo">
         {isLoading ? (
-          <div className="lv-detail-panel__skeleton" role="status" aria-live="polite">
+          <div className="lv-detail-panel__skeleton" role="status">
             <span className="lv-sr-only">Đang tải thông tin chi tiết ngày...</span>
             <div className="lv-detail-panel__skeleton-line lv-detail-panel__skeleton-line--wide" />
             <div className="lv-detail-panel__skeleton-line" />

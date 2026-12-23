@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createCalendarService } from "@/server/calendar";
 import {
   buildMysqlUrlForUser,
   buildRootMysqlUrlFromEnv,
@@ -559,6 +560,113 @@ describe("MySQL 8.4 + Prisma 7 Integration Suite (T-DB-01 .. T-DB-07)", () => {
       expect(dbs.length).toBe(0);
     } finally {
       await rootPrisma.$disconnect();
+    }
+  });
+
+  it("T-DB-08 (Q04): switches v2026.2 <-> v2026.1 with invalidateSnapshotCache() immediately and guarantees zero version mixing", async () => {
+    const roRepo = new PrismaMySqlRuleRepository(roPrisma);
+    let currentMs = Date.parse("2026-02-17T03:00:00.000Z"); // 2026-02-17 10:00:00 VN
+    const service = createCalendarService({
+      repository: roRepo,
+      nowProvider: () => new Date(currentMs),
+      snapshotProbeTtlMs: 30_000,
+    });
+
+    try {
+      // 1. Warm L1 snapshot cache on v2026.2 (FR-07 verified)
+      const warmHome = await service.getHomeView(new Date(currentMs));
+      expect(warmHome.ok).toBe(true);
+      if (!warmHome.ok) return;
+      expect(warmHome.data.meta.rulesVersion).toBe("v2026.2");
+      expect(warmHome.data.data.meta.rulesVersion).toBe("v2026.2");
+      expect(warmHome.data.data.today.dayInfo.rulesVersion).toBe("v2026.2");
+      expect(warmHome.data.data.monthGrid.rulesVersion).toBe("v2026.2");
+      expect(warmHome.data.data.today.dayInfo.canChi.status).toBe("verified");
+      for (const holiday of warmHome.data.data.upcomingHolidays) {
+        expect(holiday.rulesVersion).toBe("v2026.2");
+      }
+
+      // 2. Atomically switch active_rule_version in MySQL from v2026.2 -> v2026.1
+      const switchToV1 = await publishCalendarVersion(migratorPrisma, {
+        version: "v2026.1",
+        activatedBy: "test:q04-switch-v1",
+      });
+      expect(switchToV1.version).toBe("v2026.1");
+      expect(switchToV1.previousVersion).toBe("v2026.2");
+
+      // Within 30s probe window BEFORE invalidation: serves cohesive v2026.2 snapshot (zero mixing)
+      currentMs += 5_000;
+      const beforeInvalidate = await service.getHomeView(new Date(currentMs));
+      expect(beforeInvalidate.ok).toBe(true);
+      if (!beforeInvalidate.ok) return;
+      expect(beforeInvalidate.data.meta.rulesVersion).toBe("v2026.2");
+      expect(beforeInvalidate.data.data.today.dayInfo.rulesVersion).toBe("v2026.2");
+      expect(beforeInvalidate.data.data.today.dayInfo.canChi.status).toBe("verified");
+
+      // 3. Call invalidateSnapshotCache() (same mechanism as POST /api/internal/revalidate)
+      service.invalidateSnapshotCache();
+
+      // Immediately switches atomically to v2026.1 across meta, today, dayInfo, monthGrid, and holidays
+      const afterInvalidateV1 = await service.getHomeView(new Date(currentMs));
+      expect(afterInvalidateV1.ok).toBe(true);
+      if (!afterInvalidateV1.ok) return;
+      expect(afterInvalidateV1.data.meta.rulesVersion).toBe("v2026.1");
+      expect(afterInvalidateV1.data.data.meta.rulesVersion).toBe("v2026.1");
+      expect(afterInvalidateV1.data.data.today.dayInfo.rulesVersion).toBe("v2026.1");
+      expect(afterInvalidateV1.data.data.monthGrid.rulesVersion).toBe("v2026.1");
+      expect(afterInvalidateV1.data.data.today.dayInfo.canChi.status).toBe("unavailable");
+      expect(afterInvalidateV1.data.data.today.dayInfo.solarTerm.status).toBe("unavailable");
+      expect(afterInvalidateV1.data.data.today.dayInfo.auspiciousHours.status).toBe("unavailable");
+      for (const holiday of afterInvalidateV1.data.data.upcomingHolidays) {
+        expect(holiday.rulesVersion).toBe("v2026.1");
+      }
+
+      // 4. Atomic rollback back to v2026.2 (keeping v2026.1 published) + invalidateSnapshotCache()
+      const rollbackToV2 = await rollbackCalendarVersion(migratorPrisma, {
+        retireCurrent: false,
+        activatedBy: "test:q04-rollback-v2",
+      });
+      expect(rollbackToV2.rolledBackFrom).toBe("v2026.1");
+      expect(rollbackToV2.activeVersion).toBe("v2026.2");
+
+      service.invalidateSnapshotCache();
+
+      const afterRollbackV2 = await service.getHomeView(new Date(currentMs));
+      expect(afterRollbackV2.ok).toBe(true);
+      if (!afterRollbackV2.ok) return;
+      expect(afterRollbackV2.data.meta.rulesVersion).toBe("v2026.2");
+      expect(afterRollbackV2.data.data.meta.rulesVersion).toBe("v2026.2");
+      expect(afterRollbackV2.data.data.today.dayInfo.rulesVersion).toBe("v2026.2");
+      expect(afterRollbackV2.data.data.monthGrid.rulesVersion).toBe("v2026.2");
+      expect(afterRollbackV2.data.data.today.dayInfo.canChi.status).toBe("verified");
+      for (const holiday of afterRollbackV2.data.data.upcomingHolidays) {
+        expect(holiday.rulesVersion).toBe("v2026.2");
+      }
+    } finally {
+      // Always guarantee v2026.2 is active in MySQL after test completion
+      const v2Row = await migratorPrisma.ruleVersion.findUniqueOrThrow({
+        where: { version: "v2026.2" },
+      });
+      await migratorPrisma.activeRuleVersion.upsert({
+        where: { singletonKey: 1 },
+        create: {
+          singletonKey: 1,
+          ruleVersionId: v2Row.id,
+          previousVersionId: null,
+          activatedBy: "test:q04-cleanup",
+        },
+        update: {
+          ruleVersionId: v2Row.id,
+          previousVersionId: null,
+          activatedBy: "test:q04-cleanup",
+        },
+      });
+      const finalHealth = await roRepo.healthCheck();
+      expect(finalHealth).toEqual({
+        ok: true,
+        mode: "mysql",
+        activeVersion: "v2026.2",
+      });
     }
   });
 });

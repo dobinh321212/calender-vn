@@ -24,7 +24,7 @@ function buildYearCacheControl(year: number): string {
   const now = new Date();
   const vnToday = getVietnamToday(now);
 
-  return buildDateDependentCacheControl(year !== vnToday.year, now, 3600);
+  return buildDateDependentCacheControl(year < vnToday.year, now, 3600);
 }
 
 export async function GET(

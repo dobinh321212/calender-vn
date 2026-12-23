@@ -137,11 +137,13 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     const { consoleErrors, pageErrors, hydrationErrors } = attachConsoleGuards(page);
 
     try {
+      const case1901Min = getFixtureCase(LUNAR_BOUNDARY_CASES, "FIX-LUN-BND-SOLMIN");
       const case1985 = getFixtureCase(LUNAR_VNCN_CASES, "FIX-VNCN-1985-TET");
       const case2007 = getFixtureCase(LUNAR_VNCN_CASES, "FIX-VNCN-2007-TET");
+      const case2100Max = getFixtureCase(LUNAR_BOUNDARY_CASES, "FIX-LUN-BND-SOLMAX");
       const case2033 = getFixtureCase(LUNAR_LEAP_CASES, "FIX-LEAP-2033-M11-LEAP-START");
 
-      const fixtures = [case1985, case2007, case2033] as const;
+      const fixtures = [case1901Min, case1985, case2007, case2100Max, case2033] as const;
 
       const response = await page.goto("/doi-ngay-am-duong", { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
@@ -448,7 +450,16 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     expect(getFixtureCase(SOLAR_BOUNDARY_CASES, "FIX-SOL-LEAP-1900").expected.code).toBe(
       "INVALID_DATE",
     );
+    expect(getFixtureCase(SOLAR_BOUNDARY_CASES, "FIX-SOL-RNG-BELOW").expected.code).toBe(
+      "OUT_OF_SUPPORTED_RANGE",
+    );
+    expect(getFixtureCase(SOLAR_BOUNDARY_CASES, "FIX-SOL-RNG-ABOVE").expected.code).toBe(
+      "OUT_OF_SUPPORTED_RANGE",
+    );
     expect(getFixtureCase(LUNAR_BOUNDARY_CASES, "FIX-LUN-BND-OOR-YEAR-LOW").expected.code).toBe(
+      "OUT_OF_SUPPORTED_RANGE",
+    );
+    expect(getFixtureCase(LUNAR_BOUNDARY_CASES, "FIX-LUN-BND-OOR-YEAR-HIGH").expected.code).toBe(
       "OUT_OF_SUPPORTED_RANGE",
     );
     expect(getFixtureCase(LUNAR_LEAP_CASES, "FIX-LEAP-2033-M11-LEAP-DAY30-INV").expected.code).toBe(
@@ -456,6 +467,9 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     );
     expect(getFixtureCase(QA_REG_CASES, "QA-LEAP-INV-2026-M06").expected.code).toBe(
       "INVALID_LEAP_MONTH",
+    );
+    expect(getFixtureCase(QA_REG_CASES, "QA-LEAP-REJECT-MONTH13").expected.code).toBe(
+      "INVALID_DATE",
     );
 
     // 1. Direct API contract verification (422 error codes + no silent normalization)
@@ -470,6 +484,14 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
         expectedCode: "INVALID_DATE",
       },
       {
+        url: "/api/v1/calendar/convert/solar-to-lunar?date=1900-12-31",
+        expectedCode: "OUT_OF_SUPPORTED_RANGE",
+      },
+      {
+        url: "/api/v1/calendar/convert/solar-to-lunar?date=2101-01-01",
+        expectedCode: "OUT_OF_SUPPORTED_RANGE",
+      },
+      {
         url: "/api/v1/calendar/convert/solar-to-lunar?date=1850-01-15",
         expectedCode: "OUT_OF_SUPPORTED_RANGE",
       },
@@ -479,6 +501,10 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
       },
       {
         url: "/api/v1/calendar/convert/lunar-to-solar?year=2026&month=6&day=1&isLeapMonth=1",
+        expectedCode: "INVALID_LEAP_MONTH",
+      },
+      {
+        url: "/api/v1/calendar/convert/lunar-to-solar?year=2033&month=11&day=1",
         expectedCode: "INVALID_LEAP_MONTH",
       },
       {
@@ -519,15 +545,20 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     await expect(page.locator('input[name="day"]')).toHaveAttribute("aria-invalid", "true");
     await expect(page.locator('input[name="day"]')).toBeFocused();
 
-    // 2c. 15/01/1850 -> out-of-range, keeps 1850, year focused
-    await fillSolarInputsAndSubmit(page, { day: "15", month: "1", year: "1850" });
-    await expect(page.locator("[data-lv-converter-state='out-of-range']")).toBeVisible();
-    await expect(page.locator('input[name="year"]')).toHaveValue("1850");
-    await expect(page.locator('input[name="year"]')).toHaveAttribute("aria-invalid", "true");
-    await expect(page.locator('input[name="year"]')).toBeFocused();
-    await expect(page.locator("[data-lv-converter-result='out-of-range']")).toContainText(
-      "1901–2100",
-    );
+    // 2c. Exact out-of-range years 1900 & 2101 -> keeps input, year focused, states 1901–2100
+    for (const oor of [
+      { day: "31", month: "12", year: "1900" },
+      { day: "1", month: "1", year: "2101" },
+    ] as const) {
+      await fillSolarInputsAndSubmit(page, oor);
+      await expect(page.locator("[data-lv-converter-state='out-of-range']")).toBeVisible();
+      await expect(page.locator('input[name="year"]')).toHaveValue(oor.year);
+      await expect(page.locator('input[name="year"]')).toHaveAttribute("aria-invalid", "true");
+      await expect(page.locator('input[name="year"]')).toBeFocused();
+      await expect(page.locator("[data-lv-converter-result='out-of-range']")).toContainText(
+        "1901–2100",
+      );
+    }
 
     // 3. Stale clearing (CONV-01): edit input, switch tab, Reset
     await fillSolarInputsAndSubmit(page, { day: "21", month: "1", year: "1985" });
@@ -737,6 +768,7 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     await page.locator("[data-lv-holidays-toggle='include-monthly']").check();
     await monthlyApiPromise;
     await expect(page).toHaveURL(/\/ngay-le\/2026\?category=tradition&includeMonthly=1$/);
+    await expect(page.locator("[data-holiday-variant='monthly-observance']").first()).toBeVisible();
     expect(
       await page.locator("[data-holiday-variant='monthly-observance']").count(),
     ).toBeGreaterThan(0);
@@ -757,17 +789,23 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     await expect(page).toHaveURL(/\/lich-ngay\/2026-08-22$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("22/08/2026");
 
-    // 3. /ngay-le/1995: pre-2007 Gio To Hung Vuong MUST NOT be marked official-day-off
+    // 3. /ngay-le/1995: pre-2007 Gio To Hung Vuong MUST NOT be marked official-day-off, and no-override warning shows
     const res1995 = await page.goto("/ngay-le/1995", { waitUntil: "networkidle" });
     expect(res1995?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("1995");
+    await expect(page.locator("[data-lv-holidays-banner='no-official-overrides']")).toBeVisible();
     await expect(page.locator("[data-lv-holiday-rule='vn-gio-to-hung-vuong']")).toHaveCount(0);
     const holidayGroups1995 = await page.locator(".lv-holidays-groups").innerText();
     expect(holidayGroups1995).not.toContain("Giỗ Tổ Hùng Vương");
 
-    // Contrast with 2007 (effectiveFromYear: 2007)
+    // Contrast with 2007 (effectiveFromYear: 2007 & Tet 2007 VN-vs-CN 2007-02-17)
     const res2007 = await page.goto("/ngay-le/2007", { waitUntil: "networkidle" });
     expect(res2007?.status()).toBe(200);
+    const tet2007 = page.locator(
+      `a.lv-holidays-item-card[data-lv-holiday-rule="vn-tet-nguyen-dan"][href="/lich-ngay/2007-02-17"]`,
+    );
+    await expect(tet2007).toBeVisible();
+    await expect(tet2007).toContainText("17/02/2007");
     const gioTo2007 = page.locator("[data-lv-holiday-rule='vn-gio-to-hung-vuong']");
     await expect(gioTo2007).toHaveAttribute(
       "href",
@@ -776,6 +814,10 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     await expect(gioTo2007.locator("[data-holiday-variant='official-day-off']")).toBeVisible();
 
     // 4. /ngay-le/2030: warning banner for missing official overrides, zero fabricated swaps
+    const fixNoOvr2030 = getFixtureCase(QA_REG_CASES, "QA-HOL-NO-OVR-2030").expected as {
+      readonly hasOfficialOverridesForYear: boolean;
+    };
+    expect(fixNoOvr2030.hasOfficialOverridesForYear).toBe(false);
     const res2030 = await page.goto("/ngay-le/2030", { waitUntil: "networkidle" });
     expect(res2030?.status()).toBe(200);
     await expect(page.locator("[data-lv-holidays-banner='no-official-overrides']")).toBeVisible();
@@ -843,10 +885,27 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test("TC-012 (FR-07 Unavailable & Partial Verified Isolation): keeps DATA-CORE 200 OK intact and renders neutral verification state linking to /gioi-thieu#van-hoa without touching shared DB", async ({
+  test("TC-012 (FR-07 Verified on v2026.2 + Unavailable & Partial Verified Isolation): verifies v2026.2 SourceNote & disclaimer, and keeps DATA-CORE 200 OK intact when unavailable without touching shared DB", async ({
     page,
   }) => {
     const { consoleErrors, pageErrors, hydrationErrors } = attachConsoleGuards(page);
+
+    const fr07VerifiedTet2026 = getFixtureCase(QA_REG_CASES, "QA-FR07-V2026-2-TET-2026");
+    const verifiedExp = fr07VerifiedTet2026.expected as {
+      readonly canChi: { readonly year: string; readonly month: string; readonly day: string };
+      readonly solarTerm: { readonly name: string; readonly startedOn: SolarDateFixture };
+      readonly auspiciousHoursSegmentCount: number;
+      readonly disclaimer: string;
+    };
+    const fr07UnavailV1 = getFixtureCase(QA_REG_CASES, "QA-FR07-V2026-1-UNAVAILABLE");
+    expect(
+      (fr07UnavailV1.expected as { readonly culturalStatus: Record<string, string> })
+        .culturalStatus,
+    ).toEqual({
+      canChi: "unavailable",
+      solarTerm: "unavailable",
+      auspiciousHours: "unavailable",
+    });
 
     const fr07Unavail = getFixtureCase(FR07_UNAVAIL_CASES, "FIX-FR07-UNAVAIL-DEFAULT");
     const coreExp = fr07Unavail.expected.core as {
@@ -855,6 +914,37 @@ test.describe("Q03 Converter & Holidays E2E Suite (TC-008..TC-012)", () => {
       readonly weekday: number;
     };
     const coreIso = formatIso(coreExp.solar);
+
+    // 0. Real active v2026.2 SSR page (/lich-ngay/2026-02-17): verified FR-07 + SourceNote + disclaimer
+    const verifiedDayRes = await page.goto(`/lich-ngay/${coreIso}`, { waitUntil: "networkidle" });
+    expect(verifiedDayRes?.status()).toBe(200);
+    await expect(page.locator("[data-lv-screen='SCR-02']")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("17/02/2026");
+    const dayCard = page.locator(".lv-day-card");
+    await expect(dayCard).toContainText("Ngày 01 tháng 01 năm 2026");
+    await expect(dayCard).toContainText(verifiedExp.canChi.year);
+    await expect(dayCard).toContainText(verifiedExp.canChi.month);
+    await expect(dayCard).toContainText(verifiedExp.canChi.day);
+    await expect(dayCard).toContainText(verifiedExp.solarTerm.name);
+    await expect(dayCard).toContainText(formatDdMmYyyy(verifiedExp.solarTerm.startedOn));
+
+    const hourTable = page.locator(".lv-hour-table");
+    await expect(hourTable).toBeVisible();
+    await expect(hourTable.locator("tbody tr")).toHaveCount(
+      verifiedExp.auspiciousHoursSegmentCount,
+    );
+    await expect(hourTable).toContainText("00:00–01:00");
+    await expect(hourTable).toContainText("23:00–24:00");
+
+    const sourceNote = page.locator(".lv-source-note");
+    await expect(sourceNote).toContainText("v2026.2");
+    await expect(sourceNote).toContainText(verifiedExp.disclaimer);
+    await expect(sourceNote.locator(".lv-source-note__item").first()).toBeVisible();
+
+    const verifiedBodyText = await page.locator("main").innerText();
+    expect(verifiedBodyText).not.toContain("Việc nên làm");
+    expect(verifiedBodyText).not.toContain("Việc kiêng kỵ");
+    await assertNoHorizontalOverflow(page, "TC-012 verified /lich-ngay/2026-02-17");
 
     // 1. Month view (/lich-thang/2026/02) isolating API responses for 2026-02-17 (All Unavailable) and 2026-02-18 (Partial Verified)
     await page.route("**/api/v1/calendar/days/2026-02-17", async (route) => {
