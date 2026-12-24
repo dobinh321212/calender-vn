@@ -6,6 +6,7 @@ import {
   validateRequestUrlSafety,
 } from "@/lib/security";
 import { resolveAllowIndexing } from "@/lib/seo";
+import { getCalendarMeta } from "@/server/calendar";
 
 export const config = {
   matcher: [
@@ -13,7 +14,63 @@ export const config = {
   ],
 };
 
-function nextWithRobotsPolicy(request: NextRequest): NextResponse {
+function createProxyRequestId(): string {
+  try {
+    return `req-${crypto.randomUUID()}`;
+  } catch {
+    return `req-${Date.now().toString(36)}`;
+  }
+}
+
+function isCalendarDataRoute(pathname: string): boolean {
+  return (
+    pathname === "/" ||
+    pathname === "/doi-ngay-am-duong" ||
+    pathname === "/gioi-thieu" ||
+    pathname === "/lich-ngay" ||
+    pathname.startsWith("/lich-ngay/") ||
+    pathname === "/lich-thang" ||
+    pathname.startsWith("/lich-thang/") ||
+    pathname === "/lich-nam" ||
+    pathname.startsWith("/lich-nam/") ||
+    pathname === "/ngay-le" ||
+    pathname.startsWith("/ngay-le/")
+  );
+}
+
+function rewriteStatus503(request: NextRequest, requestId: string): NextResponse {
+  const targetUrl = request.nextUrl.clone();
+  targetUrl.pathname = "/trang-thai/unavailable";
+  targetUrl.search = "";
+
+  const configuredHost = process.env.HOSTNAME?.trim();
+  if (configuredHost && configuredHost !== "0.0.0.0" && configuredHost !== "::") {
+    targetUrl.hostname = configuredHost;
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-request-id", requestId);
+
+  return NextResponse.rewrite(targetUrl, {
+    request: { headers: requestHeaders },
+    status: 503,
+    headers: {
+      ...buildSecurityHeaders(),
+      "X-Robots-Tag": "noindex, nofollow",
+      "Cache-Control": "no-store, must-revalidate",
+      "X-Request-Id": requestId,
+    },
+  });
+}
+
+async function nextWithRobotsPolicy(request: NextRequest): Promise<NextResponse> {
+  if (isCalendarDataRoute(request.nextUrl.pathname)) {
+    const metaRes = await getCalendarMeta().catch(() => null);
+    if (!metaRes || !metaRes.ok) {
+      return rewriteStatus503(request, createProxyRequestId());
+    }
+  }
+
   const response = NextResponse.next();
   applySecurityHeaders(response.headers);
 
@@ -89,8 +146,10 @@ function safeDecodeSegment(raw: string): string | null {
  * 2. Rewrites malformed, impossible Gregorian, and out-of-range `/lich-ngay/*`,
  *    `/lich-thang/*`, `/lich-nam/*`, and `/ngay-le/*` routes to `SCR-07` with HTTP `404`
  *    alongside full SSR `<body>` HTML (`TC-017`, `D-S12-01`).
+ * 3. Rewrites calendar-data routes to `SCR-07` (`/trang-thai/unavailable`) with HTTP `503`,
+ *    `noindex, nofollow`, and `no-store` when `RuleRepository` / DB is unavailable and no LKG is active (`TC-020`).
  */
-export function proxy(request: NextRequest): NextResponse {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
 
   if (
@@ -101,6 +160,10 @@ export function proxy(request: NextRequest): NextResponse {
     pathname.startsWith("/_next/")
   ) {
     return NextResponse.next();
+  }
+
+  if (pathname === "/trang-thai" || pathname.startsWith("/trang-thai/")) {
+    return rewriteStatus404(request, "/lich-ngay", "invalid-date");
   }
 
   const urlSafety = validateRequestUrlSafety(`${pathname}${search}`);

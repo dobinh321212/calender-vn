@@ -463,14 +463,14 @@ describe("SCR-04 Year Page SSR, Redirects, Leap Years & Zero N+1", () => {
 
   it("rewrites invalid/malformed/out-of-range /lich-nam/* requests in proxy.ts with HTTP 404 + full SSR status route", async () => {
     expect(
-      proxy(new NextRequest("http://localhost:3000/lich-nam/2026")).headers.get(
+      (await proxy(new NextRequest("http://localhost:3000/lich-nam/2026"))).headers.get(
         "x-middleware-next",
       ),
     ).toBe("1");
 
     // Out-of-range (1900 century non-leap & 2101) -> 404 rewrite to /lich-nam/trang-thai/out-of-range
     for (const oorPath of ["/lich-nam/1900", "/lich-nam/2101"]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${oorPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${oorPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain(
@@ -486,7 +486,7 @@ describe("SCR-04 Year Page SSR, Redirects, Leap Years & Zero N+1", () => {
       "/lich-nam/2026/01",
       "/lich-nam/trang-thai/out-of-range",
     ]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${badPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${badPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain(

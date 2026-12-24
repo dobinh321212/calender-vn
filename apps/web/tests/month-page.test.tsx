@@ -450,19 +450,19 @@ describe("SCR-03 Month Page SSR, Redirects, Query ?day=DD & SEO", () => {
   it("rewrites invalid/malformed/out-of-range /lich-thang/* requests in proxy.ts with HTTP 404 + full SSR status route", async () => {
     // Valid padded & unpadded months pass through
     expect(
-      proxy(new NextRequest("http://localhost:3000/lich-thang/2026/12")).headers.get(
+      (await proxy(new NextRequest("http://localhost:3000/lich-thang/2026/12"))).headers.get(
         "x-middleware-next",
       ),
     ).toBe("1");
     expect(
-      proxy(new NextRequest("http://localhost:3000/lich-thang/2026/3")).headers.get(
+      (await proxy(new NextRequest("http://localhost:3000/lich-thang/2026/3"))).headers.get(
         "x-middleware-next",
       ),
     ).toBe("1");
 
     // Out-of-range -> 404 rewrite to /lich-thang/trang-thai/out-of-range
     for (const oorPath of ["/lich-thang/1900/12", "/lich-thang/2101/01", "/lich-thang/1900"]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${oorPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${oorPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain(
@@ -478,7 +478,7 @@ describe("SCR-03 Month Page SSR, Redirects, Query ?day=DD & SEO", () => {
       "/lich-thang/abc/12",
       "/lich-thang/trang-thai/out-of-range",
     ]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${badPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${badPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain(

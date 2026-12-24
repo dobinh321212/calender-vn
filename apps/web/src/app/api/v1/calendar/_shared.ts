@@ -108,9 +108,26 @@ function extractPathAndSearchForGuard(request: Request): string {
   }
 }
 
+function findDuplicateQueryKey(request: Request): string | null {
+  try {
+    const parsed = new URL(request.url);
+    const seen = new Set<string>();
+    for (const key of parsed.searchParams.keys()) {
+      if (seen.has(key)) {
+        return key;
+      }
+      seen.add(key);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Enforces URL length/character abuse validation and per-client sliding-window
- * rate limiting (`429 RATE_LIMITED` + `Retry-After`) across `/api/v1/calendar/*`.
+ * Enforces URL length/character abuse validation, rejects repeated query params (`SEC-01`),
+ * and enforces per-client sliding-window rate limiting (`429 RATE_LIMITED` + `Retry-After`)
+ * across `/api/v1/calendar/*`.
  */
 export function guardCalendarApiRequest(
   request: Request | undefined,
@@ -141,6 +158,14 @@ export function guardCalendarApiRequest(
       "INVALID_QUERY_PARAM",
       "Đường dẫn hoặc tham số truy vấn vượt quá giới hạn cho phép hoặc chứa ký tự không hợp lệ.",
     );
+  }
+
+  const duplicateKey = findDuplicateQueryKey(request);
+  if (duplicateKey !== null) {
+    const message = "Tham số truy vấn không được phép lặp lại.";
+    return buildApiErrorResponse(422, requestId, "INVALID_QUERY_PARAM", message, {
+      [duplicateKey]: message,
+    });
   }
 
   const decision = checkApiRateLimit(request, "api-calendar");

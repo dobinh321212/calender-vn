@@ -1296,88 +1296,97 @@ export function createCalendarService(options: CalendarServiceOptions = {}): Cal
   return service;
 }
 
-const defaultCalendarService = createCalendarService();
+const globalForCalendarService = globalThis as unknown as {
+  __lichVietDefaultCalendarService?: CalendarService;
+};
+
+function getDefaultCalendarService(): CalendarService {
+  if (!globalForCalendarService.__lichVietDefaultCalendarService) {
+    globalForCalendarService.__lichVietDefaultCalendarService = createCalendarService();
+  }
+  return globalForCalendarService.__lichVietDefaultCalendarService;
+}
 
 export function getCalendarMeta() {
-  return defaultCalendarService.getCalendarMeta();
+  return getDefaultCalendarService().getCalendarMeta();
 }
 
 export function getDayInfoForToday() {
-  return defaultCalendarService.getDayInfoForToday();
+  return getDefaultCalendarService().getDayInfoForToday();
 }
 
 export function getDayInfoBySolar(solar: SolarDate) {
-  return defaultCalendarService.getDayInfoBySolar(solar);
+  return getDefaultCalendarService().getDayInfoBySolar(solar);
 }
 
 export function getDayViewBySolar(solar: SolarDate) {
-  return defaultCalendarService.getDayViewBySolar(solar);
+  return getDefaultCalendarService().getDayViewBySolar(solar);
 }
 
 export function getMonthGridBySolar(year: number, month: number) {
-  return defaultCalendarService.getMonthGridBySolar(year, month);
+  return getDefaultCalendarService().getMonthGridBySolar(year, month);
 }
 
 export function getMonthView(year: number, month: number, selectedDayInput?: number | null) {
-  return defaultCalendarService.getMonthView(year, month, selectedDayInput);
+  return getDefaultCalendarService().getMonthView(year, month, selectedDayInput);
 }
 
 export function getYearOverviewByYear(year: number) {
-  return defaultCalendarService.getYearOverviewByYear(year);
+  return getDefaultCalendarService().getYearOverviewByYear(year);
 }
 
 export function getYearView(year: number) {
-  return defaultCalendarService.getYearView(year);
+  return getDefaultCalendarService().getYearView(year);
 }
 
 export function getHolidaysByYear(solarYear: number, query?: HolidaysYearQuery) {
-  return defaultCalendarService.getHolidaysByYear(solarYear, query);
+  return getDefaultCalendarService().getHolidaysByYear(solarYear, query);
 }
 
 export function getHolidaysView(solarYear: number, options?: HolidaysViewOptions) {
-  return defaultCalendarService.getHolidaysView(solarYear, options);
+  return getDefaultCalendarService().getHolidaysView(solarYear, options);
 }
 
 export function getUpcomingHolidays(fromSolar?: SolarDate, options?: UpcomingHolidaysOptions) {
-  return defaultCalendarService.getUpcomingHolidays(fromSolar, options);
+  return getDefaultCalendarService().getUpcomingHolidays(fromSolar, options);
 }
 
 export function getHomeView(now?: Date) {
-  return defaultCalendarService.getHomeView(now);
+  return getDefaultCalendarService().getHomeView(now);
 }
 
 export function convertSolarToLunar(solar: SolarDate) {
-  return defaultCalendarService.convertSolarToLunar(solar);
+  return getDefaultCalendarService().convertSolarToLunar(solar);
 }
 
 export function convertSolarToLunarView(input: SolarDate) {
-  return defaultCalendarService.convertSolarToLunarView(input);
+  return getDefaultCalendarService().convertSolarToLunarView(input);
 }
 
 export function convertLunarToSolar(lunar: LunarDate) {
-  return defaultCalendarService.convertLunarToSolar(lunar);
+  return getDefaultCalendarService().convertLunarToSolar(lunar);
 }
 
 export function convertLunarToSolarView(input: LunarDate) {
-  return defaultCalendarService.convertLunarToSolarView(input);
+  return getDefaultCalendarService().convertLunarToSolarView(input);
 }
 
 export function getLunarMonthOptions(lunarYear: number) {
-  return defaultCalendarService.getLunarMonthOptions(lunarYear);
+  return getDefaultCalendarService().getLunarMonthOptions(lunarYear);
 }
 
 export function getLunarMonthOptionsView(lunarYear: number) {
-  return defaultCalendarService.getLunarMonthOptionsView(lunarYear);
+  return getDefaultCalendarService().getLunarMonthOptionsView(lunarYear);
 }
 
 export function getSitemapDataset() {
-  return defaultCalendarService.getSitemapDataset();
+  return getDefaultCalendarService().getSitemapDataset();
 }
 
 export function getCalendarHealthStatus() {
-  return defaultCalendarService.getHealthStatus();
+  return getDefaultCalendarService().getHealthStatus();
 }
 
 export function invalidateCalendarSnapshotCache() {
-  defaultCalendarService.invalidateSnapshotCache();
+  getDefaultCalendarService().invalidateSnapshotCache();
 }

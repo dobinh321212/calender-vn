@@ -760,7 +760,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q06 — Accessibility QA
 
-- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** Q05
 - **Công việc:** Scan + manual keyboard, focus, screen-reader labels, contrast, touch target, semantic, reduced motion, 200% zoom.
 - **Đầu ra:** docs/test/reports/a11y.md; automated findings
@@ -768,7 +768,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q07 — SEO và hiệu năng QA
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W14,Q02
 - **Công việc:** Inspect HTML/metadata/canonical/robots/sitemap/404; đo production build Lighthouse, Web Vitals lab và TTFB cache hit/cold theo profile; tối ưu có đo.
 - **Đầu ra:** docs/test/reports/seo-performance.md
@@ -776,7 +776,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q08 — Security/privacy QA và error test
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** DONE | **Priority:** P0 | **Size:** M
 - **Depends on:** W15,Q02,Q03
 - **Công việc:** Test route fuzz/out-of-range, injection/content escape, secrets, logs, dependencies, 5xx safe fallback, staging access; không thêm dữ liệu cá nhân.
 - **Đầu ra:** docs/test/reports/security.md
@@ -784,7 +784,7 @@ Mỗi task có mã, priority, size, prerequisite, công việc, đầu ra dự k
 
 #### Q09 — Sửa lỗi, regression và nghiệm thu MVP
 
-- **Status:** TODO | **Priority:** P0 | **Size:** M
+- **Status:** IN_PROGRESS | **Priority:** P0 | **Size:** M
 - **Depends on:** Q01,Q02,Q03,Q04,Q05,Q06,Q07,Q08
 - **Công việc:** Triage blocker/high, sửa từng bug, chạy lại test impacted/full CI, traceability FR/AC/NFR, cập nhật docs.
 - **Đầu ra:** docs/reviews/mvp-acceptance.md; bug-log.md; CI evidence

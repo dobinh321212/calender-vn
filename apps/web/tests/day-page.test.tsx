@@ -490,15 +490,15 @@ describe("SCR-02 Day Detail Route (/lich-ngay/[date] & /lich-ngay)", () => {
 
   it("rewrites invalid/malformed/out-of-range /lich-ngay/* requests in proxy.ts with HTTP 404 + full SSR status route", async () => {
     // Valid date passes through
-    const validRes = proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-12-25"));
+    const validRes = await proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-12-25"));
     expect(validRes.headers.get("x-middleware-next")).toBe("1");
 
     // Trailing slash lets Next.js 308 redirect run
-    const slashRes = proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-12-25/"));
+    const slashRes = await proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-12-25/"));
     expect(slashRes.headers.get("x-middleware-next")).toBe("1");
 
     // Out-of-range rewrites with status 404 + noindex to trang-thai/out-of-range
-    const oorRes = proxy(new NextRequest("http://localhost:3000/lich-ngay/1900-12-31"));
+    const oorRes = await proxy(new NextRequest("http://localhost:3000/lich-ngay/1900-12-31"));
     expect(oorRes.status).toBe(404);
     expect(oorRes.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
     expect(oorRes.headers.get("x-middleware-rewrite")).toContain(
@@ -511,7 +511,7 @@ describe("SCR-02 Day Detail Route (/lich-ngay/[date] & /lich-ngay)", () => {
       "/lich-ngay/2026-2-5",
       "/lich-ngay/trang-thai/out-of-range",
     ]) {
-      const badRes = proxy(new NextRequest(`http://localhost:3000${badPath}`));
+      const badRes = await proxy(new NextRequest(`http://localhost:3000${badPath}`));
       expect(badRes.status).toBe(404);
       expect(badRes.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(badRes.headers.get("x-middleware-rewrite")).toContain(

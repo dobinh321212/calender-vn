@@ -1,8 +1,12 @@
+import type { Result, RuleRepository, RuleSnapshot } from "@lich-viet/calendar-engine";
 import { NextRequest } from "next/server";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../next.config";
+import { GET as getLunarToSolarRoute } from "@/app/api/v1/calendar/convert/lunar-to-solar/route";
 import { GET as getSolarToLunarRoute } from "@/app/api/v1/calendar/convert/solar-to-lunar/route";
 import { GET as getDayApiRoute } from "@/app/api/v1/calendar/days/[date]/route";
+import GlobalError from "@/app/error";
 import { GET as getHealthzRoute } from "@/app/healthz/route";
 import {
   buildContentSecurityPolicy,
@@ -11,6 +15,8 @@ import {
   validateRequestUrlSafety,
 } from "@/lib/security";
 import { proxy } from "@/proxy";
+import { createCalendarService, LKG_MAX_AGE_MS } from "@/server/calendar";
+import { FileRuleRepository, resolveDefaultCalendarDataDir } from "@/server/db";
 import {
   formatStructuredLogRecord,
   logEvent,
@@ -25,6 +31,19 @@ import {
   extractClientIpFromHeaders,
   resetApiRateLimiter,
 } from "@/server/security";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    refresh: vi.fn(),
+  }),
+  usePathname: () => "/",
+  useParams: () => ({}),
+}));
 
 const TRACKED_ENV_KEYS = [
   "APP_ENV",
@@ -340,7 +359,7 @@ describe("W15 — Security headers, CSP, rate limiting, log redaction & abuse re
 
     it("attaches security headers & CSP via proxy.ts and invariant headers via next.config.ts", async () => {
       process.env.APP_ENV = "local";
-      const localRes = proxy(new NextRequest("http://localhost:3000/"));
+      const localRes = await proxy(new NextRequest("http://localhost:3000/"));
       expect(localRes.headers.get("X-Content-Type-Options")).toBe("nosniff");
       expect(localRes.headers.get("X-Frame-Options")).toBe("DENY");
       expect(localRes.headers.get("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
@@ -352,7 +371,7 @@ describe("W15 — Security headers, CSP, rate limiting, log redaction & abuse re
 
       process.env.APP_ENV = "production";
       process.env.ALLOW_INDEXING = "false";
-      const prodRes = proxy(new NextRequest("https://lichviet.example/"));
+      const prodRes = await proxy(new NextRequest("https://lichviet.example/"));
       expect(prodRes.headers.get("Strict-Transport-Security")).toBe(
         "max-age=31536000; includeSubDomains",
       );
@@ -384,10 +403,10 @@ describe("W15 — Security headers, CSP, rate limiting, log redaction & abuse re
       expect(validateRequestUrlSafety("/lich-ngay/2026-12-18?day=18")).toEqual({ ok: true });
     });
 
-    it("rewrites abusive long routes in proxy.ts gracefully to 404 SCR-07 with security headers", () => {
+    it("rewrites abusive long routes in proxy.ts gracefully to 404 SCR-07 with security headers", async () => {
       process.env.APP_ENV = "local";
       const abusiveUrl = `http://localhost:3000/lich-ngay/${"x".repeat(550)}`;
-      const res = proxy(new NextRequest(abusiveUrl));
+      const res = await proxy(new NextRequest(abusiveUrl));
 
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
@@ -419,6 +438,120 @@ describe("W15 — Security headers, CSP, rate limiting, log redaction & abuse re
       const res = await getHealthzRoute();
       expect(res.status).toBe(200);
       expect(res.headers.get("Cache-Control")).toBe("no-store");
+    });
+
+    it("rejects repeated query parameters (?day=1&day=2, ?date=...&date=...) with 422 INVALID_QUERY_PARAM", async () => {
+      const dupLunar = await getLunarToSolarRoute(
+        new Request(
+          "http://localhost:3000/api/v1/calendar/convert/lunar-to-solar?year=2026&month=1&day=1&day=2&isLeapMonth=0",
+        ),
+      );
+      expect(dupLunar.status).toBe(422);
+      const dupLunarBody = (await dupLunar.json()) as {
+        error: { code: string; fields?: Record<string, string> };
+      };
+      expect(dupLunarBody.error.code).toBe("INVALID_QUERY_PARAM");
+      expect(dupLunarBody.error.fields?.day).toBeTruthy();
+
+      const dupSolar = await getSolarToLunarRoute(
+        new Request(
+          "http://localhost:3000/api/v1/calendar/convert/solar-to-lunar?date=2026-01-01&date=2026-01-02",
+        ),
+      );
+      expect(dupSolar.status).toBe(422);
+      const dupSolarBody = (await dupSolar.json()) as {
+        error: { code: string; fields?: Record<string, string> };
+      };
+      expect(dupSolarBody.error.code).toBe("INVALID_QUERY_PARAM");
+      expect(dupSolarBody.error.fields?.date).toBeTruthy();
+    });
+
+    it("rejects direct /trang-thai/unavailable access with 404 rewrite", async () => {
+      const res = await proxy(new NextRequest("http://localhost:3000/trang-thai/unavailable"));
+      expect(res.status).toBe(404);
+      expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    });
+
+    it("serves LKG within 15-minute grace window and transitions cleanly to 503 DATA_UNAVAILABLE after expiry", async () => {
+      const fileRepo = new FileRuleRepository(resolveDefaultCalendarDataDir());
+      let dbDown = false;
+      let nowMs = Date.parse("2026-12-24T03:00:00.000Z");
+
+      const flakyRepo: RuleRepository = {
+        getActivePublishedSnapshot: async (): Promise<Result<RuleSnapshot>> => {
+          if (dbDown) {
+            return { ok: false, code: "DATA_UNAVAILABLE", message: "MySQL ECONNREFUSED" };
+          }
+          return fileRepo.getActivePublishedSnapshot();
+        },
+        getSnapshotByVersion: (v) => fileRepo.getSnapshotByVersion(v),
+        listPublishedVersions: () => fileRepo.listPublishedVersions(),
+        healthCheck: async () =>
+          dbDown
+            ? { ok: false, mode: "mysql", errorCode: "DATA_UNAVAILABLE" }
+            : { ok: true, mode: "mysql", activeVersion: "v2026.2" },
+      };
+
+      const service = createCalendarService({
+        repository: flakyRepo,
+        nowProvider: () => new Date(nowMs),
+        lkgMaxAgeMs: LKG_MAX_AGE_MS,
+        snapshotProbeTtlMs: 30_000,
+      });
+
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      const errSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+      // 1. Warm cache when DB is up
+      const initial = await service.getCalendarMeta();
+      expect(initial.ok).toBe(true);
+
+      // 2. DB goes down -> after 30s probe TTL, falls back to LKG (degraded = true, health = 200 degraded)
+      dbDown = true;
+      nowMs += 35_000;
+      const withinGrace = await service.getCalendarMeta();
+      expect(withinGrace.ok).toBe(true);
+      if (withinGrace.ok) {
+        expect(withinGrace.data.meta.degraded).toBe(true);
+      }
+      const degradedHealth = await service.getHealthStatus();
+      expect(degradedHealth.status).toBe("degraded");
+      expect(degradedHealth.reason).toBe("lkg-active");
+      expect(warnSpy).toHaveBeenCalled();
+
+      // 3. Past 15-minute LKG grace window -> DATA_UNAVAILABLE (503) without leaking internal DB errors
+      nowMs += LKG_MAX_AGE_MS + 1_000;
+      const expired = await service.getCalendarMeta();
+      expect(expired.ok).toBe(false);
+      if (!expired.ok) {
+        expect(expired.code).toBe("DATA_UNAVAILABLE");
+        expect(expired.message).not.toMatch(/ECONNREFUSED|mysql|prisma|SELECT/i);
+      }
+      const unavailHealth = await service.getHealthStatus();
+      expect(unavailHealth.status).toBe("unavailable");
+      expect(errSpy).toHaveBeenCalled();
+    });
+
+    it("renders GlobalError (500) SCR-07 safely without exposing error message, stack, or SQL", () => {
+      const secretError = Object.assign(
+        new Error(
+          "PrismaClientKnownRequestError: SELECT * FROM holiday_rules WHERE mysql://root:pass@mysql:3306",
+        ),
+        {
+          digest: "12345",
+          stack: "Error: leak\n    at /workspace/apps/web/src/server/db/prisma.ts:10:1",
+        },
+      );
+      const html = renderToStaticMarkup(
+        GlobalError({ error: secretError, reset: () => undefined }),
+      );
+      expect(html).toContain('data-lv-screen="SCR-07"');
+      expect(html).toContain('data-lv-error-kind="unexpected-500"');
+      expect(html).toContain("Đã xảy ra sự cố hệ thống");
+      expect(html).not.toContain("PrismaClientKnownRequestError");
+      expect(html).not.toContain("SELECT");
+      expect(html).not.toContain("mysql://");
+      expect(html).not.toContain("prisma.ts");
     });
   });
 });

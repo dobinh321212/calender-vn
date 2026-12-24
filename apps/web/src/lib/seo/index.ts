@@ -76,7 +76,10 @@ export function isPublicIndexingEnabled(
 }
 
 /**
- * Generates `/robots.txt` body according to `S12` §5.4 and W14 policy.
+ * Generates `/robots.txt` body according to `S12` §5.4 (`routing-seo.md`):
+ * intentionally does NOT disallow `/_next/static/`, `/lich-ngay/`, or `/*?*`
+ * so Googlebot can fetch CSS/JS and read `noindex, follow` + `canonical` on
+ * query variants (`?day=`, `?category=`).
  */
 export function buildRobotsTxt(
   indexingEnabled: boolean,
@@ -92,7 +95,6 @@ export function buildRobotsTxt(
     "Allow: /",
     "Disallow: /api/",
     "Disallow: /healthz",
-    "Disallow: /*?*",
     `Sitemap: ${origin}/sitemap.xml`,
     "",
   ].join("\n");

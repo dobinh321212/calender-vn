@@ -218,7 +218,8 @@ describe("W14 — SEO helpers, robots.txt, Sitemap XML, proxy & caching", () => 
       expect(prodRobots).toContain("Allow: /");
       expect(prodRobots).toContain("Disallow: /api/");
       expect(prodRobots).toContain("Disallow: /healthz");
-      expect(prodRobots).toContain("Disallow: /*?*");
+      expect(prodRobots).not.toContain("Disallow: /*?*");
+      expect(prodRobots).not.toContain("Disallow: /_next/static/");
       expect(prodRobots).toContain("Sitemap: https://lichviet.example/sitemap.xml");
     });
   });
@@ -267,7 +268,8 @@ describe("W14 — SEO helpers, robots.txt, Sitemap XML, proxy & caching", () => 
       expect(res.headers.get("X-Robots-Tag")).toBeNull();
       expect(text).toContain("Allow: /");
       expect(text).toContain("Disallow: /api/");
-      expect(text).toContain("Disallow: /*?*");
+      expect(text).toContain("Disallow: /healthz");
+      expect(text).not.toContain("Disallow: /*?*");
       expect(text).toContain("Sitemap: https://lichviet.example/sitemap.xml");
     });
   });
@@ -447,7 +449,7 @@ describe("W14 — SEO helpers, robots.txt, Sitemap XML, proxy & caching", () => 
       expect(proxyConfig.matcher[0]).toContain("healthz");
     });
 
-    it("attaches X-Robots-Tag: noindex, nofollow on public routes when non-prod or ALLOW_INDEXING=false", () => {
+    it("attaches X-Robots-Tag: noindex, nofollow on public routes when non-prod or ALLOW_INDEXING=false", async () => {
       process.env.APP_ENV = "staging";
       process.env.ALLOW_INDEXING = "false";
 
@@ -462,35 +464,37 @@ describe("W14 — SEO helpers, robots.txt, Sitemap XML, proxy & caching", () => 
         "/lich-nam/2026",
         "/ngay-le/2026",
       ]) {
-        const res = proxy(new NextRequest(`http://localhost:3000${path}`));
+        const res = await proxy(new NextRequest(`http://localhost:3000${path}`));
         expect(res.headers.get("x-middleware-next")).toBe("1");
         expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       }
     });
 
-    it("omits X-Robots-Tag on clean production pages and sets noindex, follow on query variants while preserving 404 SCR-07 rewrites", () => {
+    it("omits X-Robots-Tag on clean production pages and sets noindex, follow on query variants while preserving 404 SCR-07 rewrites", async () => {
       process.env.APP_ENV = "production";
       process.env.ALLOW_INDEXING = "true";
 
-      const cleanHome = proxy(new NextRequest("http://localhost:3000/"));
+      const cleanHome = await proxy(new NextRequest("http://localhost:3000/"));
       expect(cleanHome.headers.get("X-Robots-Tag")).toBeNull();
 
-      const dayQuery = proxy(new NextRequest("http://localhost:3000/lich-thang/2026/12?day=18"));
+      const dayQuery = await proxy(
+        new NextRequest("http://localhost:3000/lich-thang/2026/12?day=18"),
+      );
       expect(dayQuery.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 
-      const categoryQuery = proxy(
+      const categoryQuery = await proxy(
         new NextRequest("http://localhost:3000/ngay-le/2026?category=public-holiday"),
       );
       expect(categoryQuery.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 
-      const invalidDay = proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-02-31"));
+      const invalidDay = await proxy(new NextRequest("http://localhost:3000/lich-ngay/2026-02-31"));
       expect(invalidDay.status).toBe(404);
       expect(invalidDay.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(invalidDay.headers.get("x-middleware-rewrite")).toContain(
         "/lich-ngay/trang-thai/invalid-date",
       );
 
-      const oorDay = proxy(new NextRequest("http://localhost:3000/lich-ngay/1850-01-01"));
+      const oorDay = await proxy(new NextRequest("http://localhost:3000/lich-ngay/1850-01-01"));
       expect(oorDay.status).toBe(404);
       expect(oorDay.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(oorDay.headers.get("x-middleware-rewrite")).toContain(

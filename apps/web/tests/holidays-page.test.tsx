@@ -531,14 +531,18 @@ describe("SCR-06 Holidays Page SSR, Filters, Overrides & SEO", () => {
 
   it("rewrites invalid/malformed/out-of-range /ngay-le/* requests in proxy.ts with HTTP 404 + full SSR status route", async () => {
     expect(
-      proxy(new NextRequest("http://localhost:3000/ngay-le")).headers.get("x-middleware-next"),
+      (await proxy(new NextRequest("http://localhost:3000/ngay-le"))).headers.get(
+        "x-middleware-next",
+      ),
     ).toBe("1");
     expect(
-      proxy(new NextRequest("http://localhost:3000/ngay-le/2026")).headers.get("x-middleware-next"),
+      (await proxy(new NextRequest("http://localhost:3000/ngay-le/2026"))).headers.get(
+        "x-middleware-next",
+      ),
     ).toBe("1");
 
     for (const oorPath of ["/ngay-le/1900", "/ngay-le/2101"]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${oorPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${oorPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain("/ngay-le/trang-thai/out-of-range");
@@ -551,7 +555,7 @@ describe("SCR-06 Holidays Page SSR, Filters, Overrides & SEO", () => {
       "/ngay-le/2026/01",
       "/ngay-le/trang-thai/out-of-range",
     ]) {
-      const res = proxy(new NextRequest(`http://localhost:3000${badPath}`));
+      const res = await proxy(new NextRequest(`http://localhost:3000${badPath}`));
       expect(res.status).toBe(404);
       expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       expect(res.headers.get("x-middleware-rewrite")).toContain("/ngay-le/trang-thai/invalid-date");
